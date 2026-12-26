@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冬季地图 · 游戏内光照对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101315;color:#f2f1e8;font:16px/1.7 system-ui,"Microsoft Yahei",sans-serif}
+main{max-width:1216px;margin:0 auto;padding:4vh 4vw}h1{font-size:clamp(25px,3.2vw,42px);margin:6px 0;line-height:1.35}small,footer,p{color:#afbbb9}
+small,code{font:14px/1.7 Consolas,monospace;overflow-wrap:anywhere}small{color:#bcd4bc}p{margin:.5rem 0 1.3rem}
+nav{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}button{font:inherit;padding:5px 16px;border:1px solid #454f4d;background:#1b2123;color:#d6dedb;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#c1dcc7;color:#16281e;border-color:#c1dcc7}
+section{position:relative;background:black;aspect-ratio:16/9;overflow:hidden;border-radius:8px;--split:50%}
+img{position:absolute;width:100%;height:100%;inset:0;display:none}img.on{display:block}img.cut{clip-path:inset(0 0 0 var(--split))}
+label{display:flex;gap:1em;justify-content:center;align-items:center;margin:12px 0 16px}input{accent-color:#bfdcc5;cursor:ew-resize;width:65%}
+#seam{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:#f2f1e8;pointer-events:none}
+span{position:absolute;top:12px;padding:3px 10px;background:#0a1113d9;border-radius:4px;font-size:.9rem}#left{left:12px}#right{right:12px}
+footer{font-size:.88rem;border-top:1px solid #35413e;padding:1rem 0}b{color:#c1dcc7}code{display:block;font-size:12px}#photos{touch-action:pan-y;cursor:ew-resize}
+</style>
+<main>
+<small>retreat_winter_little_2 · Bannerlord v1.5.7</small>
+<h1>任务里的烘焙光照</h1>
+<p>拖动分隔线，比较同一机位未加载光照和加载光照的画面。点击下方按钮切换机位。</p>
+<nav aria-label="机位"><button aria-pressed="true">游戏 · 室内原始氛围</button><button aria-pressed="false">游戏 · 室内白天</button><button aria-pressed="false">游戏 · 室外木桥</button>__PREVIEW__</nav>
+<section id="photos">
+<!-- CAPTURES -->
+<div id="seam"></div><span id="left">未加载光照</span><span id="right">已加载光照</span>
+</section>
+<label>全看烘焙<input id="slider" aria-label="左右画面对照" type="range" min="0" max="100" value="50">全看原图</label>
+<p id="caption" aria-live="polite"></p>
+<footer id="retail">前三个机位均在正式游戏客户端运行，未加载 ForgeLink 或本地 PRT5 文件。使用同一地图副本、机位与天气。隔离场景仅保留显示所需的资源，测试不涉及玩法脚本或多人连接。<br>__DETAILS__<code>prt_data.bin · SHA-256 · __SHA__</code></footer>
+<footer id="preview" hidden>两次编辑器任务都从已有光照的地图副本启动。左图未加载 ForgeLink，右图由 ForgeLink 在任务开始前补齐临时光照。<code>原地图 prt_data.bin · SHA-256 · __PREVIEW_HASH__</code></footer>
+</main>
+<script>
+const frames=[...document.images],tabs=[...document.querySelectorAll("button")],photos=document.querySelector("#photos"),slider=document.querySelector("#slider")
+const notes=["原始氛围下，墙面取样区域的平均画面亮度从 <b>__OFF__</b> 变为 <b>__ON__</b>（0–255）。观察火盆附近的墙面、木桶和麻袋。__TARGET__","同一块墙面在白天的平均亮度从 <b>__DAY_OFF__</b> 变为 <b>__DAY_ON__</b>（0–255）。注意门缝和楼梯下方的遮光。","对比桥下、墙面与背光区域。两侧都开启了引擎实时投影，清晰的太阳投影仍随太阳方向变化。","编辑器进入任务时会另建 <b>temp_mission_scene</b>。左侧临时目录只有光照开关，缺少光照文件。右侧使用同一份原地图的光照数据，可观察左边石墙和木棚下方的变化。"]
+function split(value){
+  slider.value=Math.max(0,Math.min(100,value))
+  photos.style.setProperty("--split",slider.value+"%")
+  document.querySelector("#left").hidden=slider.value<20
+  document.querySelector("#right").hidden=slider.value>80
+}
+function choose(i){
+  photos.style.aspectRatio=i===3?"926/622":"16/9"
+  document.querySelector("#preview").hidden=i!==3
+  document.querySelector("#retail").hidden=i===3
+  tabs.forEach((button,j)=>button.setAttribute("aria-pressed",i===j))
+  frames.forEach((img,j)=>img.className=j===i*2?"on":j===i*2+1?"on cut":"")
+  document.querySelector("#caption").innerHTML=notes[i]
+}
+function drag(event){const box=photos.getBoundingClientRect();split(100*(event.clientX-box.left)/box.width)}
+photos.onpointerdown=event=>{photos.setPointerCapture(event.pointerId);drag(event)}
+photos.onpointermove=event=>{if(photos.hasPointerCapture(event.pointerId))drag(event)}
+photos.ondragstart=()=>false
+slider.oninput=()=>split(slider.value)
+tabs.forEach((button,i)=>button.onclick=()=>choose(i))
+choose(tabs.length===4?3:0)
+</script>
+</html>

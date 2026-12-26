@@ -1,0 +1,9 @@
+<Module>
+  <Name value="ForgeLink Terrain Scratch Probe"/><Id value="ForgeLinkTerrainScratchProbe"/><Version value="v0.1.0"/>
+  <SingleplayerModule value="true"/><MultiplayerModule value="false"/>
+  <DependedModules><DependedModule Id="Native"/></DependedModules>
+  <SubModules><SubModule><Name value="ForgeLink Terrain Scratch Probe"/><DLLName value="ForgeLink.TerrainScratchProbe.dll"/>
+    <SubModuleClassType value="ForgeLink.TerrainScratchProbe.SubModule"/>
+    <Tags><Tag key="DedicatedServerType" value="none"/><Tag key="IsNoRenderModeElement" value="false"/></Tags>
+  </SubModule></SubModules>
+</Module>

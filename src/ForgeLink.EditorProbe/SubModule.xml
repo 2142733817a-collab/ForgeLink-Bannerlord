@@ -1,0 +1,14 @@
+<Module>
+  <Name value="ForgeLink Editor Probe"/>
+  <Id value="ForgeLinkEditorProbe"/>
+  <Version value="v0.1.1"/>
+  <SingleplayerModule value="true"/>
+  <MultiplayerModule value="false"/>
+  <DependedModules><DependedModule Id="Native"/></DependedModules>
+  <SubModules><SubModule>
+    <Name value="ForgeLink Editor Probe"/>
+    <DLLName value="ForgeLink.EditorProbe.dll"/>
+    <SubModuleClassType value="ForgeLink.EditorProbe.SubModule"/>
+    <Tags><Tag key="DedicatedServerType" value="none"/><Tag key="IsNoRenderModeElement" value="false"/></Tags>
+  </SubModule></SubModules>
+</Module>

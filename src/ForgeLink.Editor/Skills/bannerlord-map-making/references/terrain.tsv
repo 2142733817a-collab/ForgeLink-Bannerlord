@@ -1,0 +1,11 @@
+kind	name	details	source
+terrain-template	default	flora=false; physics=soil; scale=5.000, 5.000; diffuse=editor_grid_8; normal=none; area=none; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	rock_cliff	flora=false; physics=stone; scale=5.000, 5.000; diffuse=rock_cliff_b_d; normal=rock_cliff_b_n; area=none; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	desert_a	flora=false; physics=sand; scale=5.000, 5.000; diffuse=desert_floor_a; normal=desert_floor_a_n; area=desert_floor_a; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	desert_cliff	flora=false; physics=stone; scale=5.000, 5.000; diffuse=cliff_c_d; normal=cliff_c_n; area=desert_floor_a; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	desert_b	flora=false; physics=sand; scale=5.000, 5.000; diffuse=desert_floor_b; normal=desert_floor_b_n; area=desert_floor_a; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	soil_b	flora=false; physics=soil; scale=5.000, 5.000; diffuse=ground_soil_b_d; normal=ground_soil_b_n; area=desert_floor_a; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	flora_habitat_a	flora=false; physics=grass; scale=5.000, 5.000; diffuse=ground_grass_c_d; normal=ground_grass_c_n; area=none; splat=none; meshes=flora_grass_a_non_shadow,flora_green__mix,flora_plant__mix,tree_high__mix,flora_green__mix_flower	Native/ModuleData/terrain_materials.xml
+terrain-template	em f sum	flora=false; physics=soil; scale=3.600, 3.600; diffuse=ground_grass_soil_a_d; normal=ground_grass_soil_a_n; area=black_terrain; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	summerFpreset	flora=false; physics=soil; scale=3.600, 3.600; diffuse=ground_grass_soil_a_d; normal=ground_grass_soil_a_n; area=black_terrain; splat=none	Native/ModuleData/terrain_materials.xml
+terrain-template	mud_cliff	flora=false; physics=stone; scale=5.000, 5.000; diffuse=ground_soil_b_d; normal=ground_earth_bump; area=ground_soil_b_d; splat=none	Native/ModuleData/terrain_materials.xml

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Compile Include="../../src/ForgeLink.Editor/Network.cs" Link="Network.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/SteamRoomCode.cs" Link="SteamRoomCode.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/GuestReconnect.cs" Link="GuestReconnect.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/Session.cs" Link="Session.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrefabNames.cs" Link="PrefabNames.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PlacementHistory.cs" Link="PlacementHistory.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/MaterialSynchronizer.cs" Link="MaterialSynchronizer.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/MaterialWire.cs" Link="MaterialWire.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/ObjectIdentity.cs" Link="ObjectIdentity.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/SkippedSceneEntity.cs" Link="SkippedSceneEntity.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/ManagedScriptCatalogWire.cs" Link="ManagedScriptCatalogWire.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PeerAvatars.cs" Link="PeerAvatars.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/PlayerNames.cs" Link="PlayerNames.cs" />
+  </ItemGroup>
+</Project>

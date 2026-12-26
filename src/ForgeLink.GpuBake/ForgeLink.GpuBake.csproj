@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <!-- Both TpacTool asset types and SharpGen's native interfaces use reflection. -->
+    <PublishTrimmed>false</PublishTrimmed>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <DefineConstants>$(DefineConstants);BAKED_SHADERS</DefineConstants>
+    <ShaderProject>$(MSBuildThisFileDirectory)..\..\research\gpu-prt\RayBake</ShaderProject>
+    <ShaderDir>$(MSBuildThisFileDirectory)obj\$(Configuration)\Shaders</ShaderDir>
+    <TpacBin Condition="'$(TpacBin)'==''">$(MSBuildThisFileDirectory)..\..\third_party\TpacTool</TpacBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Vortice.Direct3D12" Version="3.8.3" />
+    <Compile Include="../ForgeLink.Shared/PrtJob.cs" Link="PrtJob.cs" />
+    <PackageReference Include="BCnEncoder.Net" Version="2.2.1" />
+    <Reference Include="TpacTool.Lib"><HintPath>$(TpacBin)\TpacTool.Lib.dll</HintPath></Reference>
+    <Reference Include="LZ4"><HintPath>$(TpacBin)\LZ4.dll</HintPath></Reference>
+    <Reference Include="LZ4pn"><HintPath>$(TpacBin)\LZ4pn.dll</HintPath></Reference>
+    <Compile Include="$(ShaderProject)\Tracer.cs" Link="Tracer.cs" />
+    <EmbeddedResource Include="$(ShaderDir)\Place.dxil;$(ShaderDir)\Refine.dxil;$(ShaderDir)\Integrate.dxil">
+      <LogicalName>%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Target Name="CompileBakeShaders" BeforeTargets="PrepareForBuild"
+    Inputs="$(ShaderProject)\Paths.hlsl;$(ShaderProject)\Tracer.cs;$(ShaderProject)\Program.cs;$(ShaderProject)\RayBake.csproj"
+    Outputs="$(ShaderDir)\Place.dxil;$(ShaderDir)\Refine.dxil;$(ShaderDir)\Integrate.dxil">
+    <Exec Command="dotnet run --project &quot;$(ShaderProject)&quot; --configuration Release --no-restore -p:UseSharedCompilation=false -- --emit &quot;$(ShaderDir)&quot;" />
+  </Target>
+</Project>

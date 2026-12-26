@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <DefineConstants>$(DefineConstants);FORGELINK_PRT_TESTS</DefineConstants>
+    <OutputType>Exe</OutputType>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);CS0649</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/ForgeLink.Editor/PrtSceneFlag.cs" Link="PrtSceneFlag.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtFiles.cs" Link="PrtFiles.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtProbeFiles.cs" Link="PrtProbeFiles.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtReload.cs" Link="PrtReload.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtScenePath.cs" Link="PrtScenePath.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtModules.cs" Link="PrtModules.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtMissionLighting.cs" Link="PrtMissionLighting.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtMissionTarget.cs" Link="PrtMissionTarget.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtAtmosphere.cs" Link="PrtAtmosphere.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PrtVegetation.cs" Link="PrtVegetation.cs" />
+    <Compile Include="../../src/ForgeLink.GpuBake/TextureMips.cs" Link="TextureMips.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/SceneWriteGate.cs" Link="SceneWriteGate.cs" />
+    <Compile Include="../../src/ForgeLink.Shared/PrtJob.cs" Link="PrtJob.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>ForgeTools.Editor</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <BannerlordDir Condition="'$(BannerlordDir)' == ''">F:\steam\steamapps\common\Mount &amp; Blade II Bannerlord</BannerlordDir>
+    <GameBin>$(BannerlordDir)\bin\Win64_Shipping_wEditor</GameBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../ForgeLink.Shared/PrtJob.cs" Link="PrtJob.cs" />
+    <Compile Include="../ForgeLink.Protocol/PlayerNames.cs" Link="PlayerNames.cs" />
+    <Compile Include="../ForgeLink.Protocol/ManagedScriptCatalogWire.cs" Link="ManagedScriptCatalogWire.cs" />
+    <Compile Include="../ForgeLink.Protocol/MaterialWire.cs" Link="MaterialWire.cs" />
+    <Compile Include="../ForgeLink.Protocol/PrefabResourceIndex.cs" Link="PrefabResourceIndex.cs" />
+    <Compile Include="../ForgeLink.Protocol/MapTransfer.cs" Link="MapTransfer.cs" />
+    <Compile Include="../ForgeLink.Protocol/SceneWriteGate.cs" Link="SceneWriteGate.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainDelta.cs" Link="TerrainDelta.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainTransfer.cs" Link="TerrainTransfer.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintMerge.cs" Link="TerrainPaintMerge.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintSnapshot.cs" Link="TerrainPaintSnapshot.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintSchema.cs" Link="TerrainPaintSchema.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintSaved.cs" Link="TerrainPaintSaved.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintTransfer.cs" Link="TerrainPaintTransfer.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintTransaction.cs" Link="TerrainPaintTransaction.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Lib.Harmony" Version="2.3.3" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="TaleWorlds.MountAndBlade"><HintPath>$(GameBin)\TaleWorlds.MountAndBlade.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.ModuleManager"><HintPath>$(GameBin)\TaleWorlds.ModuleManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Engine"><HintPath>$(GameBin)\TaleWorlds.Engine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Library"><HintPath>$(GameBin)\TaleWorlds.Library.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.DotNet"><HintPath>$(GameBin)\TaleWorlds.DotNet.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Core"><HintPath>$(GameBin)\TaleWorlds.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.InputSystem"><HintPath>$(GameBin)\TaleWorlds.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.ScreenSystem"><HintPath>$(GameBin)\TaleWorlds.ScreenSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Steamworks.NET"><HintPath>$(GameBin)\Steamworks.NET.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckGamePath" BeforeTargets="ResolveReferences" Condition="!Exists('$(GameBin)\TaleWorlds.Engine.dll')">
+    <Error Text="Bannerlord editor assemblies not found. Pass -p:BannerlordDir=your-game-path." />
+  </Target>
+</Project>

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainPaintMerge.cs" Link="TerrainPaintMerge.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainPaintTransfer.cs" Link="TerrainPaintTransfer.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainPaintSnapshot.cs" Link="TerrainPaintSnapshot.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainPaintTransaction.cs" Link="TerrainPaintTransaction.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainDelta.cs" Link="TerrainDelta.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainTransfer.cs" Link="TerrainTransfer.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainPaintSchema.cs" Link="TerrainPaintSchema.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainPaintSaved.cs" Link="TerrainPaintSaved.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/SavedPaintBaselines.cs" Link="SavedPaintBaselines.cs" />
+  </ItemGroup>
+</Project>

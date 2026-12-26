@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework><PlatformTarget>x64</PlatformTarget><LangVersion>latest</LangVersion>
+    <BannerlordDir Condition="'$(BannerlordDir)' == ''">F:\steam\steamapps\common\Mount &amp; Blade II Bannerlord</BannerlordDir>
+    <GameBin>$(BannerlordDir)\bin\Win64_Shipping_wEditor</GameBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Drawing" />
+    <Compile Include="../ForgeLink.Protocol/TerrainDelta.cs" Link="TerrainDelta.cs" />
+    <Compile Include="../ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainTransfer.cs" Link="TerrainTransfer.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintMerge.cs" Link="TerrainPaintMerge.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintTransfer.cs" Link="TerrainPaintTransfer.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintTransaction.cs" Link="TerrainPaintTransaction.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintSnapshot.cs" Link="TerrainPaintSnapshot.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintSchema.cs" Link="TerrainPaintSchema.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainPaintSaved.cs" Link="TerrainPaintSaved.cs" />
+    <Compile Include="../ForgeLink.Editor/NativePaintSurface.cs" Link="NativePaintSurface.cs" />
+    <Compile Include="../ForgeLink.Editor/EditorPaintScene.cs" Link="EditorPaintScene.cs" />
+    <Compile Include="../ForgeLink.Editor/SavedPaintBaselines.cs" Link="SavedPaintBaselines.cs" />
+    <Compile Include="../ForgeLink.Editor/PaintSessionRuntime.cs" Link="PaintSessionRuntime.cs" />
+    <Compile Include="../ForgeLink.Editor/PaintSyncClient.cs" Link="PaintSyncClient.cs" />
+    <Compile Include="../ForgeLink.Editor/TerrainSyncSchedule.cs" Link="TerrainSyncSchedule.cs" />
+    <Compile Include="../ForgeLink.Editor/Network.cs" Link="Network.cs" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Lib.Harmony" Version="2.3.3" />
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <Reference Include="Newtonsoft.Json"><HintPath>$(GameBin)\Newtonsoft.Json.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.MountAndBlade"><HintPath>$(GameBin)\TaleWorlds.MountAndBlade.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Engine"><HintPath>$(GameBin)\TaleWorlds.Engine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Library"><HintPath>$(GameBin)\TaleWorlds.Library.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.DotNet"><HintPath>$(GameBin)\TaleWorlds.DotNet.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.Core"><HintPath>$(GameBin)\TaleWorlds.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="TaleWorlds.ScreenSystem"><HintPath>$(GameBin)\TaleWorlds.ScreenSystem.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

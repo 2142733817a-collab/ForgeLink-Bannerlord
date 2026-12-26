@@ -1,0 +1,4394 @@
+# format=escaped-fields-v1
+# Fixed native UI captions are scoped to display; no model values are written.
+QWidget	Copy / paste the selected value	复制或粘贴选中的值
+*	Resource Browser	资源浏览器
+*	Texture Editor %1	纹理编辑器 %1
+*	Material Editor %1	材质编辑器 %1
+*	Body Editor - %1	碰撞体编辑器 - %1
+*	Skeleton Editor %1	骨架编辑器 %1
+*	Inspector	属性面板
+*	Meta Mesh Editor %1	组合网格编辑器 %1
+*	Gpu particle editor %1	GPU 粒子编辑器 %1
+*	Particle Editor %1	粒子编辑器 %1
+*	Prefab Editor	预制体编辑器
+*	Cloth Editor	布料编辑器
+*	Flora Kind Editor	植被类型编辑器
+*	Exit Game	退出游戏
+*	Console Window	控制台窗口
+*	Prefabs Window	预制体窗口
+*	Edit Mode	编辑模式
+*	Leave Edit Mode	离开编辑模式
+*	Fullscreen	全屏
+*	Wireframe	线框
+*	Move Camera To..	移动相机到..
+*	Take Screenshot	截屏
+*	Scene Window	场景窗口
+*	Inspector Window	属性面板窗口
+*	Documentation	文档
+*	Finish Mission	结束任务
+*	Save Scene As...	场景另存为...
+*	Quick Save Scene	快速保存场景
+*	Save Scene	保存场景
+*	Close Scene	关闭场景
+*	New Scene	新建场景
+*	Start Mission	开始任务
+*	Rotate	旋转
+*	Translate	平移
+*	Use World Coords	使用世界坐标
+*	Start Mission As...	以指定方式开始任务...
+*	Visibility Window	可见性窗口
+*	Save Layout As...	布局另存为...
+*	Change Undo Stack Size	更改撤销栈大小
+*	Check Resource Modifications	检查资源修改
+*	Add Light	添加灯光
+*	Add Particle System	添加粒子系统
+*	Add Meta Mesh	添加组合网格
+*	Use Local Coords	使用局部坐标
+*	Use Screen Coords	使用屏幕坐标
+*	Entities	实体
+*	Terrain Save Load	地形保存与加载
+*	Calculate Visibility Grid	计算可见性网格
+*	Change Style	更改样式
+*	Save as Prefab	保存为预制体
+*	Revert to Prefab	还原为预制体
+*	Display Prefabs	显示预制体
+*	Analyze Scene	分析场景
+*	Open Other Scene	打开其他场景
+*	Add GPU Particle System	添加 GPU 粒子系统
+*	Remove Component	移除组件
+*	Add Empty Entity	添加空实体
+*	Unlock All Entities For Selection	解锁所有实体以供选择
+*	Data Window	数据窗口
+*	Include Only Fully Inside	仅包含完全在内部的对象
+*	Include Intersecting	包含相交对象
+*	Enable Terrain Tesselation	启用地形细分
+*	Add New Path	添加新路径
+*	Rule of Thirds	三分构图线
+*	Displays rule of thirds lines	显示三分构图参考线
+*	Super High	极高
+*	Show Replay Editor	显示回放编辑器
+*	Flora Editor	植被编辑器
+*	Show Model Viewer	显示模型查看器
+*	Animation Editor	动画编辑器
+*	Show Resource Browser	显示资源浏览器
+*	Flora Select	植被选择
+*	About	关于
+*	Scene Options Window	场景选项窗口
+*	Atmosphere Window	氛围窗口
+*	Physics Materials Editor	物理材质编辑器
+*	Scripts Window	脚本窗口
+*	Particle System Editor	粒子系统编辑器
+*	Fix Duplicates	修复重复项
+*	Export Selected Entities as .obj	将选中实体导出为 .obj
+*	Publish Module	发布模块
+*	Third Party Software	第三方软件
+*	Create New Module	创建新模块
+*	Use Camera Frame For Placement	使用相机坐标框架放置
+*	Finalize Scene	完成场景制作
+*	Detect and Revert Broken Prefabs	检测并还原损坏的预制体
+*	Save Navigation Mesh	保存导航网格
+*	View	视图
+*	Graphic Options	图形选项
+*	Edit	编辑
+*	Selection Options	选择选项
+*	Add Gpu Particle System	添加 GPU 粒子系统
+*	File	文件
+*	Help	帮助
+*	Module Data Windows	模块数据窗口
+*	Component	组件
+*	Show Hidden Prefabs	显示隐藏的预制体
+*	No scene loaded	尚未加载场景
+*	Clear All	全部清除
+*	Visibility	可见性
+*	Cut	剪切
+*	Paste	粘贴
+*	Rename	重命名
+*	Delete	删除
+*	Hide	隐藏
+*	Relight PRT Probes	重新计算 PRT 探针照明
+*	Skeleton Name	骨架名称
+*	Morph Animation Name	形态动画名称
+*	Animation Name	动画名称
+*	Animation Phase	动画相位
+*	Speed Multiplier	速度倍率
+*	Freeze Animation	冻结动画
+*	Morph Animation Phase	形态动画相位
+*	RayCast Quality	射线检测质量
+*	Partial Bake For Current Level	部分烘焙当前层级
+*	Bounding Box Constraint	包围盒约束
+*	Apply Random Rotation to Selected Objects	对选中对象应用随机旋转
+*	Random Rotate Max	随机旋转最大值
+*	Revert Last Rotations	还原上次旋转
+*	Select Decals	选择贴花
+*	Select Prefabs	选择预制体
+*	Random Rotate Min	随机旋转最小值
+*	Select Objects	选择对象
+*	Density	密度
+*	Tiling	平铺
+*	Move Amount	移动幅度
+*	Up Movement Amount	向上移动幅度
+*	Move Duration	移动持续时间
+*	Up Movement Frequency	向上移动频率
+*	Rotate To Camera	朝向相机旋转
+*	Path Name	路径名称
+*	Apply Scale	应用缩放
+*	Speed	速度
+*	Reset Every Frame	每帧重置
+*	Ragdoll Enabled	已启用布娃娃
+*	Texture Tile Forward	纹理纵向平铺
+*	Road Max Turn Angle	道路最大转角
+*	Road Tesselation Distance Threshold	道路细分距离阈值
+*	Texture Tile Side	纹理横向平铺
+*	Road Material Name	道路材质名称
+*	Flip UV Channels	翻转 UV 通道
+*	Align Road to Terrain	将道路对齐地形
+*	Road Width	道路宽度
+*	Align Terrain to Road	将地形对齐道路
+*	Road Elevation Offset From Terrain	道路相对地形的高度偏移
+*	Road Texture Tile	道路纹理平铺
+*	Create Physics Body Around Spline	在样条周围创建物理碰撞体
+*	River Water Foam Amount	河水泡沫量
+*	River Water Density	河水密度
+*	Decal Material	贴花材质
+*	Box	盒体
+*	Sphere	球体
+*	Snapshot Name	快照名称
+*	Shape	形状
+*	Generate	生成
+*	Fix Nodes	修复节点
+*	Check Meshes	检查网格
+*	Terrain Height Offset	地形高度偏移
+*	Refresh River Area Texture	刷新河流区域纹理
+*	Snap To Water Planes	吸附到水面平面
+*	Water Plane Height Offset	水面高度偏移
+*	Regenerate	重新生成
+*	Show River Area	显示河流区域
+*	Extra Pixel Count	额外像素数量
+*	End Fadeout	结束淡出
+*	Start Fadeout	开始淡出
+*	Connection Path Name	连接路径名称
+*	Start Offset	起始偏移
+*	Finish Progress	结束进度
+*	Start Progress	起始进度
+*	Connection Node	连接节点
+*	Connection Type	连接类型
+*	Connection Fade	连接渐变
+*	Back	后方
+*	Forward	前方
+*	Both	两者
+*	Apply	应用
+*	Selection Set	选择集
+*	Rise	升高
+*	Snap Terrain to Entity	将地形吸附到实体
+*	Lower	降低
+*	Reflective Spawner	镜像生成器
+*	Show Panel	显示面板
+*	Spawn	生成
+*	Reflect Position Axis	镜像位置轴
+*	Create	创建
+*	Play On Startup	启动时播放
+*	Event Path	事件路径
+*	Override Sound	覆盖声音
+*	Is Static	静态
+*	Factor Color	调制颜色
+*	Override Factor Color	覆盖调制颜色
+*	Barrier	屏障
+*	Mask	遮罩
+*	Only AI Agents	仅 AI 角色
+*	Only Agents	仅角色
+*	Everything	全部
+*	Agent Only	仅角色
+*	Ai Limiter	AI 限制区域
+*	Missile Only	仅投射物
+*	Only Missile and Melee	仅投射物与近战
+*	Local	局部
+*	World	世界
+*	Screen	屏幕
+*	Position	位置
+*	Rotation	旋转
+*	Scale	缩放
+*	Shading Mode	着色模式
+*	Path Snap	路径吸附
+*	Effects	效果
+*	Sunshafts	太阳光束
+*	Bloom	泛光
+*	Solid	实体显示
+*	Shaded Wireframe	着色线框
+*	Motion Blur	运动模糊
+*	Film Grain	胶片颗粒
+*	Sharpen	锐化
+*	Depth of Field	景深
+*	Vignette	暗角
+*	Streaks	光线条纹
+*	Chromatic Aberration	色差
+*	Lens Flares	镜头光晕
+*	Precomputed Radiance Transfer	预计算辐射传递
+*	Top	顶部
+*	Left	左侧
+*	Bottom	底部
+*	Right	右侧
+*	Main Camera	主相机
+*	Front	前面
+*	Perspective	透视
+*	Motion Vectors	运动向量
+*	Shaded	着色
+*	Vertex Color B	顶点颜色 B
+*	Vertex Color G	顶点颜色 G
+*	Vertex Color A	顶点颜色 A
+*	PRT Diffuse Ambient	PRT 漫反射环境光
+*	Mesh ID	网格 ID
+*	Vertex Color R	顶点颜色 R
+*	Terrain Angle	地形角度
+*	Disable Sun Lighting	禁用太阳照明
+*	Angle Limit	角度限制
+*	Combine	合并
+*	Baking probes	正在烘焙探针
+*	Spawn Initial Probes From Nav Mesh	根据导航网格生成初始探针
+*	Ensure Agent Height Probes	确保角色高度探针
+*	Terrain Elevation	地形高度
+*	Select Terrain	选择地形
+*	Scene Options	场景选项
+*	Select Entities	选择实体
+*	Paint Flowmap	绘制流向图
+*	Paint Flora	绘制植被
+*	Paint Terrain Layer	绘制地形层
+*	Add Entities	添加实体
+*	Add Particle	添加粒子
+*	Add Decal	添加贴花
+*	Add Path	添加路径
+*	Add Script	添加脚本
+*	Add Gpu Particle	添加 GPU 粒子
+*	Editors	编辑器
+*	Selection	选择
+*	Select Path Point	选择路径点
+*	Distance Tool (Alt + D)	距离工具 (Alt + D)
+*	Vertex Snapping (Alt + V)	顶点吸附 (Alt + V)
+*	Sound On/Off	开启/关闭声音
+*	Check for Problems	检查问题
+*	Selection Sets	选择集
+*	Add Selection Set	添加选择集
+*	Choose Operation	选择操作
+*	Name:	名称:
+*	Create new selection set	创建新选择集
+*	Set	设置
+*	Override	覆盖
+*	Auto Name	自动命名
+*	Nested Prefabs	嵌套预制体
+*	Icon size	图标大小
+*	All Modules	所有模块
+*	All Files	所有文件
+*	Find References	查找引用
+*	Delete Prefab	删除预制体
+*	Module Selection Dialog	模块选择对话框
+*	Prefab Updated	预制体已更新
+*	Select Children To Save	选择要保存的子实体
+*	Select Prefab	选择预制体
+*	Revert Operation	还原操作
+*	Revert	还原
+*	Keep Entity Visibility	保留实体可见性
+*	Keep Local Frame of Children	保留子实体的局部坐标框架
+*	Keep Entity Factor Color	保留实体调制颜色
+*	Keep Tags	保留标签
+*	Keep Script Variables	保留脚本变量
+*	Keep Mesh Factor Color	保留网格调制颜色
+*	Keep Level Visibilities	保留层级可见性
+*	Keep Season Visibilities	保留季节可见性
+*	Select All	全选
+*	Keep Mesh Bender	保留网格弯曲器
+*	Deselect All	全部取消选择
+*	No Prefab	无预制体
+*	Entity Inspector	实体属性面板
+*	Stationary	固定
+*	Dynamic	动态
+*	Write Children to Seperate XML's	将子实体写入独立 XML 文件
+*	Lock For Selection	锁定选择
+*	Visible	可见
+*	Nested Prefab	嵌套预制体
+*	Save As	另存为
+*	Visibility Parameters	可见性参数
+*	Upgrade Level Visibilities	升级层级可见性
+*	View Distance	视距
+*	Transform	变换
+*	Lod	细节层级
+*	Lod Bias Factor	细节层级偏移系数
+*	Dynamic Forced	强制动态
+*	Mobility	移动性
+*	Not Effected by Season	不受季节影响
+*	Record to Scene Replay	记录到场景回放
+*	Visible Only For EnvMap	仅在环境贴图中可见
+*	Force as Static	强制静态
+*	No Shadow	无阴影
+*	Visible When Editing	编辑时可见
+*	Season Visibilities	季节可见性
+*	Visibility Masks	可见性遮罩
+*	Does not Affect Parent's Local Bounding Box	不影响父实体的局部包围盒
+*	Occluder Parameters	遮挡体参数
+*	Hide in Prefab List	在预制体列表中隐藏
+*	Prefab can not be broken	禁止解除预制体关联
+*	Align Rotation to Terrain	旋转对齐地形
+*	Smooth Lod	平滑细节层级过渡
+*	Per Component Lod	各组件独立细节层级
+*	Align Position To Terrain	位置对齐地形
+*	Physics Mass	物理质量
+*	Center of Mass	质心
+*	[None]	[无]
+*	Physics Override Material	物理覆盖材质
+*	Physics	物理
+*	Show Physics	显示物理
+*	Occluder Shape	遮挡体形状
+*	Two Sided	双面
+*	AI Limiter	AI 限制区域
+*	Destructible Door	可破坏的门
+*	Enable Ragdoll	启用布娃娃
+*	Body Flags	碰撞体标记
+*	Is Ray-Cast Batch Entity	射线检测批处理实体
+*	Auto Place Center Of Mass	自动设置质心
+*	Move To Root	移至根实体
+*	Is Kinematic Batch Entity	运动学批处理实体
+*	Don't add physics	不添加物理
+*	Ladder	梯子
+*	Has Steps	包含台阶
+*	Use Convex Hull	使用凸包
+*	Moveable	可移动
+*	Exclude Path Snap	排除路径吸附
+*	Don't Collide With Camera	不与相机碰撞
+*	Water Body	水体
+*	Components	组件
+*	Ignore Sound Occlusion	忽略声音遮挡
+*	Stealth Box	潜行区域盒
+*	Agent only	仅角色
+*	Missile only	仅投射物
+*	Only collide with ray cast	仅参与射线碰撞检测
+*	Do not collide with ray cast	不参与射线碰撞检测
+*	Apply Factor Color to Components	将调制颜色应用到组件
+*	Select Factor Color to Components	选择组件调制颜色
+*	Add New Script	添加新脚本
+*	Tags	标签
+*	Attached Components	附加组件
+*	Scripts	脚本
+*	Animation	动画
+*	Skinned Meshes	蒙皮网格
+*	Select Script to Add	选择要添加的脚本
+*	Add New Tag	添加新标签
+*	Tag	标签
+*	Apply Factor2 Color to Components	将第二调制颜色应用到组件
+*	Select Factor 2 Color to Components	选择组件第二调制颜色
+*	New tag..	新标签..
+*	Revert and Close	还原并关闭
+*	Align by Pivot	按轴心对齐
+*	Translation	平移
+*	Align Pivot Options	轴心对齐选项
+*	Game Entities	游戏实体
+*	Levels	层级
+*	Require at least one level	至少满足一个层级
+*	Require all levels	满足所有层级
+*	Visibility requirement	可见性条件
+*	Scene Levels Visibility	场景层级可见性
+*	Shadows	阴影
+*	Helpers	辅助对象
+*	Layer Flora	地形层植被
+*	Preview Naval Water Renderer	预览海战水面渲染器
+*	Water	水面
+*	Particle Systems	粒子系统
+*	Light	灯光
+*	Flora Entities	植被实体
+*	Enable Occlusion Culling	启用遮挡剔除
+*	Enable Physics	启用物理
+*	Sound Entities	声音实体
+*	Edit-mode Entities	编辑模式实体
+*	Decals	贴花
+*	Animations	动画
+*	Cubemap Reflector	立方体贴图反射器
+*	Borders	边界
+*	Show Entity Physics Wireframe	显示实体物理线框
+*	Show Entity Physics	显示实体物理
+*	Show Spatial Grid	显示空间网格
+*	Physics Options	物理选项
+*	Isolate Mode	隔离模式
+*	Show Paths	显示路径
+*	Show Occluders	显示遮挡体
+*	Show Agent Capsules	显示角色胶囊体
+*	Show Engine Physics World Constraints	显示引擎物理世界约束
+*	Show Engine Physics World Bodies	显示引擎物理世界碰撞体
+*	Show Physics World	显示物理世界
+*	Show Entity Skeleton	显示实体骨架
+*	Show Entity Bounding Boxes	显示实体包围盒
+*	Show Entity Rigid Body	显示实体刚体
+*	Show Entity Physics Boxes	显示实体物理盒
+*	Draw Two Sided	绘制双面
+*	Draw Multipass Alpha	绘制多遍透明
+*	Draw Skinned	绘制蒙皮
+*	Draw Alpha Tested	绘制透明度测试对象
+*	Draw Alpha Blended	绘制透明度混合对象
+*	Draw Opaque	绘制不透明对象
+*	Material Options	材质选项
+*	Flora Kind	植被类型
+*	Gather	聚集
+*	Layer	层
+*	Erase	擦除
+*	Flatten	压平
+*	Smoothen	平滑
+*	Elevation	高度
+*	Snap Points to Terrain	将点吸附到地形
+*	Operations	操作
+*	Points	点
+*	Add New	添加新项
+*	Interpolation Type	插值类型
+*	Cubic Hermite	三次埃尔米特插值
+*	Linear	线性
+*	Visibility Options	可见性选项
+*	Go to Entity	转到实体
+*	Enable Barrier Build	启用屏障生成
+*	Barrier Options	屏障选项
+*	Make All Rotations and Scales Unit	将所有旋转和缩放重置为单位值
+*	Place New Node Between Selected	在选中节点之间插入新节点
+*	Do Auto Curve	自动生成曲线
+*	Auto align frame to path	自动将坐标框架对齐路径
+*	Connection Path	连接路径
+*	Road Connection	道路连接
+*	Mip Multiplier	Mip 倍率
+*	Begin Fadeout	开始淡出
+*	Fadeout	淡出
+*	Decal	贴花
+*	Road Generation	道路生成
+*	Radius	半径
+*	Mode	模式
+*	Brush %d	笔刷 %d
+*	Enable Road Build	启用道路生成
+*	Add New Brush	添加新笔刷
+*	Brushes	笔刷
+*	Fadeout Amount	淡出幅度
+*	Node Index	节点索引
+*	Delete Brush	删除笔刷
+*	Hardness	硬度
+*	Weight	权重
+*	Corner	拐角
+*	Spread	扩散
+*	All Levels	所有层级
+*	Max Walkable Slope	最大可行走坡度
+*	Clear old faces?	清除旧面?
+*	Navigation Mesh Prefab	导航网格预制体
+*	Import Body as Navigation Mesh	将碰撞体导入为导航网格
+*	Is View Blocked	阻挡视线
+*	Cost	代价
+*	Mesh Edit Mode	网格编辑模式
+*	Face	面
+*	Vertex	顶点
+*	Show Agent Capsule Debug	显示角色胶囊体调试
+*	Opacity	不透明度
+*	Max Vertex Fill Distance	顶点填充最大距离
+*	Agent Capsule Debug Length	角色胶囊体调试长度
+*	Direction Type	方向类型
+*	Backward Only	仅向后
+*	Forward Only	仅向前
+*	No Direction	无方向限制
+*	Select Lower	选择较低项
+*	Terrain angle	地形角度
+*	Select Faces with Cost	按代价选择面
+*	Face Cost	面代价
+*	Select Faces with ID	按 ID 选择面
+*	Face ID	面 ID
+*	Scene Level Visibilities	场景层级可见性
+*	Highlight edited costs	高亮修改后的代价
+*	Use Boundary	使用边界
+*	Max	最大值
+*	Min	最小值
+*	Auto Generate Borders	自动生成边界
+*	Auto Generate Parameters	自动生成参数
+*	Select Level	选择层级
+*	Terrain height	地形高度
+*	Select Higher	选择较高项
+*	Edge Max Length	边最大长度
+*	Agent Radius	角色半径
+*	Agent Max Climb	角色最大攀爬高度
+*	Agent Height	角色高度
+*	Agent Max Slope	角色最大坡度
+*	Cell Height	单元高度
+*	Cell Size	单元尺寸
+*	Boundary Vertex Entity Tag	边界顶点实体标签
+*	Auto Generate	自动生成
+*	Generation Tools	生成工具
+*	Build Detailed Nav Mesh	构建精细导航网格
+*	Detail Sample Max Error	细节采样最大误差
+*	Detail Sample Distance	细节采样距离
+*	Region Merge Size	区域合并尺寸
+*	Region Min Size	区域最小尺寸
+*	Edge Max Error	边最大误差
+*	Connect	连接
+*	Grow Selection	扩展选择
+*	Fill	填充
+*	Remove	移除
+*	Extrude	挤出
+*	Adjust Height	调整高度
+*	Create New Face	创建新面
+*	Generate Grids	生成网格
+*	Export faces as prefab	将面导出为预制体
+*	Copy Selected Faces	复制选中面
+*	Paste Copied Faces	粘贴已复制的面
+*	Import Body	导入碰撞体
+*	Make Quads When Possible	尽可能生成四边形
+*	Weld	焊接
+*	Subdivide	细分
+*	Break Selected	拆分选中项
+*	Select Inverted Faces	选择法线反向的面
+*	Calculate Auto Weld Points	计算自动焊接点
+*	Select Unconnected Faces	选择未连接的面
+*	Fix Concave Faces	修复凹面
+*	Select Unwalkable Edges	选择不可行走的边
+*	Select Vertices Below Entities	选择实体下方的顶点
+*	Debugging Tools	调试工具
+*	Import faces from prefabs	从预制体导入面
+*	Mark Elevation Problem Faces	标记高度有问题的面
+*	Select Vertices Without Edges	选择无边连接的顶点
+*	Select Vertices At The Edges	选择边界顶点
+*	Remove Unused Vertices	移除未使用的顶点
+*	Find Tight Faces	查找狭窄面
+*	Remove Unreachable Faces	移除不可到达的面
+*	Ensure Faces are not below ground	确保面不低于地面
+*	Find Path	查找路径
+*	Create With Borders	使用边界创建
+*	Border Nav Mesh Creation Tool	边界导航网格创建工具
+*	Grid Size	网格尺寸
+*	Show Auto NavMesh Regions	显示自动导航网格区域
+*	Generate Region Borders	生成区域边界
+*	Terrain Layer Index for Road	道路地形层索引
+*	Auto Nav Debug Tools	自动导航调试工具
+*	Test Path (Z - X)	测试路径 (Z - X)
+*	Angle Threshold (degrees)	角度阈值 (度)
+*	Distance Threshold	距离阈值
+*	Clear view blocking edges	清除阻挡视线的边
+*	Auto compute view blocking edges	自动计算阻挡视线的边
+*	Auto Flag Generation Tools	自动标记生成工具
+*	New Faces Group Index	新面的分组索引
+*	Small Face Edge Threshold	小面边长阈值
+*	Edge	边
+*	Move Camera To	移动相机到
+*	Select Destination Folder	选择目标文件夹
+*	Scene Name:	场景名称:
+*	Confirm Save As	确认另存为
+*	Layout Name:	布局名称:
+*	Third Party Licences	第三方许可证
+*	Bannerlord Editor	霸主编辑器
+*	Add Component Under	在指定对象下添加组件
+*	Stack Size	栈大小
+*	Save Scale	保存缩放
+*	Save Rotation	保存旋转
+*	Save XML using Reverse Order	按逆序保存 XML
+*	Save to New File	保存到新文件
+*	Save Position	保存位置
+*	Publish	发布
+*	Select mission	选择任务
+*	Editor	编辑器
+*	Dedicated Server	专用服务器
+*	Client	客户端
+*	Packing Type	打包类型
+*	Compile Shaders	编译着色器
+*	Module Name	模块名称
+*	Texture Editor	纹理编辑器
+*	Multi Textures	多纹理
+*	Texture Inspector	纹理属性面板
+*	Import settings	导入设置
+*	Resource File	资源文件
+*	Source info	源文件信息
+*	Importing Texture	正在导入纹理
+*	Starting	正在开始
+*	Saved Successfully	保存成功
+*	Resize Height	调整高度
+*	Resize Width	调整宽度
+*	Normalize Luminance Average	归一化平均亮度
+*	Ignore Alpha	忽略透明度
+*	Max Mipmap Count	Mip 贴图最大数量
+*	Generate SDF Alpha	生成 SDF 透明度
+*	Alpha Coverage Ref	透明度覆盖率参考值
+*	Use Alpha Coverage	使用透明度覆盖率
+*	Do Not Compress	不压缩
+*	Do Not Generate Mips	不生成 Mip 贴图
+*	Show Mipmaps	显示 Mip 贴图
+*	Linear Sampler	线性采样器
+*	Checkerboard	棋盘背景
+*	Visibility Paramaters	可见性参数
+*	Adjust Mipmap Blend Amounts	调整 Mip 贴图混合量
+*	Mipmap Blend Color	Mip 贴图混合颜色
+*	Use Mipmap Blending	使用 Mip 贴图混合
+*	Use 1 Bit Alpha	使用 1 位透明度
+*	Alpha Channel	透明度通道
+*	Blue Channel	蓝色通道
+*	Green Channel	绿色通道
+*	Red Channel	红色通道
+*	Texture Channels	纹理通道
+*	Envmap Number	环境贴图编号
+*	Exposure	曝光
+*	For Terrain	用于地形
+*	Is Bumpmap	凹凸贴图
+*	Is Specularmap	镜面反射贴图
+*	Is Envmap	环境贴图
+*	Dont Delay Loading	不延迟加载
+*	Dont Degrade	不降低质量
+*	DXT5 Normalmap	DXT5 法线贴图
+*	Texture Flags	纹理标记
+*	Use Lower Resolution For Low Memory System	低内存系统使用较低分辨率
+*	Dont Resize in Atlas	在图集中不缩放
+*	For Skybox Sun	用于天空盒太阳
+*	For Skybox Cloud	用于天空盒云层
+*	For Skybox Background	用于天空盒背景
+*	For Colorgrade	用于调色
+*	Material Editor	材质编辑器
+*	Material Inspector	材质属性面板
+*	Specular Coef	镜面反射系数
+*	Areamap Scale	区域图缩放
+*	Texture Settings	纹理设置
+*	Billboarding	面向相机
+*	Displacement Mapping	置换映射
+*	Parallax Mapping	视差映射
+*	Parallax Amount	视差量
+*	Parallax Mode	视差模式
+*	Detail Normal Scale	细节法线缩放
+*	Normal Depth	法线深度
+*	Ambient Occlusion Coef	环境光遮蔽系数
+*	Gloss Coef	光泽系数
+*	Multiply	相乘
+*	Transparency	透明度
+*	Material Shader Flags	材质着色器标记
+*	Exposure Compensation	曝光补偿
+*	Parallax Offset	视差偏移
+*	Cull Front Faces	剔除正面
+*	Needs Forward Rendering	需要前向渲染
+*	Area Map Amount	区域图强度
+*	Render Order	渲染顺序
+*	Others	其他
+*	Multi Pass Alpha	多遍透明
+*	Alpha Test	透明度测试
+*	Alpha Blend Mode	透明度混合模式
+*	No Depth Test	不进行深度测试
+*	Render Front to Back	从前向后渲染
+*	Gbuffer Alpha Blend	G 缓冲透明度混合
+*	Render After Postfx	后处理之后渲染
+*	Render to AO Buffer	渲染到 AO 缓冲
+*	Is Skybox	天空盒
+*	Use Depth Bias	使用深度偏移
+*	Alpha Blend Sort	透明度混合排序
+*	Vector Argument 1	向量参数 1
+*	Vector Arguments	向量参数
+*	Disable streaming	禁用流式加载
+*	Don't Cast Shadow	不投射阴影
+*	Don't Draw To Gbuffer	不绘制到 G 缓冲
+*	Don't Modify Depth Buffer	不修改深度缓冲
+*	Skinning	蒙皮
+*	Bumpmap	凹凸贴图
+*	Vertex Layout	顶点布局
+*	Compile Shader	编译着色器
+*	Factor 2 Color	第二调制颜色
+*	Factor 1 Color	第一调制颜色
+*	Factor Colors	调制颜色
+*	Vector Argument 2	向量参数 2
+*	PostFX	后处理
+*	Double UV	双 UV
+*	Skinning Precise	精确蒙皮
+*	Ragdoll	布娃娃
+*	Display	显示
+*	Close	关闭
+*	Auto Generate Joints	自动生成关节
+*	Bounding Box	包围盒
+*	X-Ray	透视显示
+*	Collision	碰撞
+*	Bone Display Type	骨骼显示类型
+*	Skeleton Inspector	骨架属性面板
+*	Body Type	碰撞体类型
+*	Bounding Box Padding	包围盒留白
+*	Bounding Box Max	包围盒最大值
+*	Bounding Box Min	包围盒最小值
+*	Override bounding box	覆盖包围盒
+*	Default Mesh	默认网格
+*	Disable Ragdoll	禁用布娃娃
+*	Ragdoll Body	布娃娃碰撞体
+*	Position 2	位置 2
+*	Position 1	位置 1
+*	Max Radius	最大半径
+*	Collision Body	碰撞体
+*	Mass	质量
+*	Axis Limit	轴限制
+*	Axis Lock Z	锁定 Z 轴
+*	Axis Lock Y	锁定 Y 轴
+*	Axis Lock X	锁定 X 轴
+*	Entity Space Rotation	实体空间旋转
+*	Override Material	覆盖材质
+*	Mesh Editor	网格编辑器
+*	Polygon Count	多边形数量
+*	Lod Level	细节层级
+*	New Terrain Properties	新地形属性
+*	Terrain Properties	地形属性
+*	Single Node Size	单个节点尺寸
+*	Resize Terrain	调整地形尺寸
+*	LOD multiplier	细节层级倍率
+*	Terrain World Sizes	地形世界尺寸
+*	Node Counts	节点数量
+*	Single Node Dim.	单个节点维度
+*	Vista Normalmap	远景法线贴图
+*	Fall Texture	秋季纹理
+*	Winter Texture	冬季纹理
+*	Vista Textures	远景纹理
+*	Albedo Multiplier	基础色倍率
+*	Layer Render Distance	地形层渲染距离
+*	Blend Weight	混合权重
+*	Blend Mode	混合模式
+*	Blend	混合
+*	Tileset Name	瓦片集名称
+*	Detail Normal	细节法线
+*	Detail Albedo	细节基础色
+*	Splatmap Texture	混合权重纹理
+*	B - Rock	B - 岩石
+*	G - Base Texture	G - 基础纹理
+*	R - Flow	R - 流向
+*	Horizon	地平线
+*	Vista Blend End Distance	远景混合结束距离
+*	Vista Blend Start Distance	远景混合起始距离
+*	Detail Texture Tile	细节纹理平铺
+*	Show Terrain Normals	显示地形法线
+*	Areamap Power	区域图强度
+*	Areamap Tile	区域图平铺
+*	Diffuse 3 Tile	漫反射纹理 3 平铺
+*	Diffuse 2 Tile	漫反射纹理 2 平铺
+*	Diffuse 1 Tile	漫反射纹理 1 平铺
+*	Normalmap Texture	法线纹理
+*	Areamap Texture	区域图纹理
+*	Snow Range Debug Visualizer	积雪范围调试显示
+*	Snow Value Debug Visualizer	积雪数值调试显示
+*	Flow Map	流向图
+*	Use Dynamic Weather Effects	使用动态天气效果
+*	Dynamic Campaign Effects	动态战役效果
+*	Colormap Resolution	颜色图分辨率
+*	Height Map	高度图
+*	Point Resolution	采样点分辨率
+*	Resolutions	分辨率
+*	Node Properties	节点属性
+*	Same as terrain	与地形相同
+*	Import HeightMap	导入高度图
+*	Import Normalmap from Heightmap	从高度图导入法线贴图
+*	Apply Delta HeightMap	应用差值高度图
+*	Remove Terrain	移除地形
+*	Generate Terrain	生成地形
+*	Enable Occluders	启用遮挡体
+*	Normal Map	法线贴图
+*	Export Materialmap	导出材质图
+*	Import Materialmap	导入材质图
+*	Export Heightmap	导出高度图
+*	Flora property browser	植被属性浏览器
+*	Variation	变体
+*	Randomize Variation	随机选择变体
+*	Filter Flora	筛选植被
+*	No Filter	不筛选
+*	Randomize Rotation (X-Y axis)	随机旋转 (X-Y 轴)
+*	Rotation (Z axis)	旋转 (Z 轴)
+*	Max Random Rotation Value	随机旋转最大值
+*	Min Random Rotation Value	随机旋转最小值
+*	Randomize Rotation (Z axis)	随机旋转 (Z 轴)
+*	Max Random Scale Value	随机缩放最大值
+*	Min Random Scale Value	随机缩放最小值
+*	Randomize Scale	随机缩放
+*	Change Flora Type	更改植被类型
+*	Remove Flora Type	移除植被类型
+*	Color Multiplier	颜色倍率
+*	Add Layer	添加层
+*	Move Layer Down	下移层
+*	Move Layer Up	上移层
+*	Save Layer to Library	将层保存到库
+*	Duplicate Layer	复制层
+*	Delete Layer	删除层
+*	Brush Browser	笔刷浏览器
+*	Noise	噪声
+*	Effect Upper Layers	影响上方图层
+*	Paint on Bodies	在碰撞体上绘制
+*	Layer Preview	层预览
+*	Max Height Change	最大高度变化
+*	Angle	角度
+*	Height Filter	高度筛选
+*	Pattern	图案
+*	Affects Hardness	影响硬度
+*	Affects Radius	影响半径
+*	Affects Weight	影响权重
+*	Tablet	数位板
+*	Direction Filter	方向筛选
+*	Slope Filter	坡度筛选
+*	Terrain Layer Inspector	地形层属性面板
+*	Seasons	季节
+*	Author	作者
+*	Comment	注释
+*	Identify uniquely	唯一标识
+*	Identify automatically	自动标识
+*	Create new Level...	创建新层级...
+*	Delete Level	删除层级
+*	Rename Level...	重命名层级...
+*	Prt Intensity Contrast	PRT 强度对比度
+*	Ground Color	地面颜色
+*	Scene Fog Falloff Offset	场景雾衰减偏移
+*	Scene Fog Start Distance	场景雾起始距离
+*	Atmospheric Scale Multiplier	大气缩放倍率
+*	Enforced Color Grade	强制调色
+*	Add Level	添加层级
+*	Rename Level	重命名层级
+*	Unique Token	唯一标识符
+*	Revision	修订版本
+*	Is indoors	室内
+*	Disable Flora Billboards	禁用植被公告板
+*	Prt Multiplier	PRT 倍率
+*	Prt Point Light Multiplier	PRT 点光源倍率
+*	Prt Color Contrast	PRT 颜色对比度
+*	Water type	水面类型
+*	Hexagon Vignette	六边形暗角
+*	Alpha	透明度
+*	Wind Direction	风向
+*	North Angle	北向角度
+*	Depth of Field Focus	景深焦点
+*	Shallow Color	浅水颜色
+*	Deep Color	深水颜色
+*	Level	层级
+*	Strength	强度
+*	Choppiness	波浪陡峭度
+*	Wind Dependency	风力影响
+*	Place Water Probe	放置水面探针
+*	Non-Naval Water Material Override	覆盖非海战水面材质
+*	Far Plane	远裁剪面
+*	Labels	标签
+*	Save Cubemap	保存立方体贴图
+*	Label	标签
+*	Depth of Field Focus Start Offset	景深焦点起始偏移
+*	Depth of Field Focus End Offset	景深焦点结束偏移
+*	Depth of Field Vignette	景深暗角
+*	Camera	相机
+*	Near Plane	近裁剪面
+*	Atmosphere Inspector	氛围属性面板
+*	Atmosphere Preset Type Selection	选择氛围预设类型
+*	Fog Color	雾颜色
+*	Fog Ambient Color	雾环境光颜色
+*	Sun Color	太阳颜色
+*	Global Ambient Color	全局环境光颜色
+*	Late Day Sunny	傍晚晴天
+*	Atmosphere Type Preset Select	选择氛围类型预设
+*	Show Histogram	显示直方图
+*	Is Indoor	室内
+*	Do not render envmap	不渲染环境贴图
+*	Global EnvMap Multiplier	全局环境贴图倍率
+*	PRT Multiplier	PRT 倍率
+*	ISO: %1, Aperture: %2, Shutter: %3	ISO: %1, 光圈: %2, 快门: %3
+*	Selected Atmosphere	选中的氛围
+*	Dark Night	暗夜
+*	Bright Night	明亮夜晚
+*	After Sunset	日落之后
+*	Sunset	日落
+*	Overcast	阴天
+*	Semi-Cloudy	少云
+*	Cubemap	立方体贴图
+*	Skybox Type	天空盒类型
+*	Sun	太阳
+*	Sunlight Color	阳光颜色
+*	Sun Intensity	太阳强度
+*	Sun Shafts Strength	太阳光束强度
+*	Global EnvMap Color Factor	全局环境贴图颜色系数
+*	Sky	天空
+*	Sun Rotation	太阳旋转
+*	SkyBox Rotation	天空盒旋转
+*	Sky Brightness	天空亮度
+*	Sky Noise Amount	天空噪声量
+*	Skybox Background Texture	天空盒背景纹理
+*	Skybox Sun Texture	天空盒太阳纹理
+*	Fog Falloff	雾衰减
+*	Fog Falloff Altitude	雾衰减高度
+*	Min Fog	最小雾量
+*	Fog Start Distance	雾起始距离
+*	Skybox Altitude	天空盒高度
+*	Skybox Distance	天空盒距离
+*	Scene Scale	场景缩放
+*	Horizon Distance	地平线距离
+*	Sun Altitude	太阳高度
+*	Sun Angle	太阳角度
+*	Sun Size	太阳尺寸
+*	Shadow Opacity	阴影不透明度
+*	Minimum Ambient	最小环境光
+*	Fog & Scatter	雾与散射
+*	Scatter Added Color	散射附加颜色
+*	Fog Density	雾密度
+*	Cloud Shadow Begin Height	云阴影起始高度
+*	Cloud Shadow End Height	云阴影结束高度
+*	Cloud Shadow Scale	云阴影缩放
+*	Cloud Shadow Speed	云阴影速度
+*	Time of Day	时刻
+*	Temperature	温度
+*	Cloud Amount	云量
+*	Humidity	湿度
+*	Horizon Height	地平线高度
+*	Sun Scatter Focus	太阳散射聚焦
+*	Sun Scatter Strength	太阳散射强度
+*	Fog-Scatter Blend	雾与散射混合
+*	Scatter Strength	散射强度
+*	Cloud Shadow	云阴影
+*	Cloud Shadow Amount	云阴影量
+*	Cloud Shadow Contrast	云阴影对比度
+*	Grain Amount	颗粒量
+*	Contrast Enhancement	对比度增强
+*	Burnout Threshold	过曝阈值
+*	Lens Flare	镜头光晕
+*	Flare Threshold	光晕阈值
+*	Flare Strength	光晕强度
+*	Flare Amount	光晕量
+*	Flare Blur Iteration	光晕模糊迭代次数
+*	Fall Density	衰减密度
+*	Middle Grey	中灰
+*	Min Exposure	最小曝光
+*	Max Exposure	最大曝光
+*	Target Exposure	目标曝光
+*	Brightpass Threshold	亮度筛选阈值
+*	Bloom Strength	泛光强度
+*	Bloom Amount	泛光量
+*	Lens Star Mask Weight	星芒遮罩权重
+*	Chromatic Aberration Offset	色差偏移
+*	Light Streak	光线条纹
+*	Streak Tint	条纹色调
+*	Streak Threshold	条纹阈值
+*	Streak Strength	条纹强度
+*	Streak Amount	条纹量
+*	Streak Stretch	条纹拉伸
+*	Flare Blur Power	光晕模糊强度
+*	Halo Weight	光环权重
+*	Ghost Weight	重影权重
+*	Halo Width	光环宽度
+*	Ghost Samples	重影采样数
+*	Lens Dirt Texture	镜头污渍纹理
+*	Lens Dirt Mask Weight	镜头污渍遮罩权重
+*	Lens Star Texture	镜头星芒纹理
+*	Color Grade	调色
+*	Open Atmosphere Curve Editor	打开氛围曲线编辑器
+*	Save to Scene	保存到场景
+*	Save As Template	另存为模板
+*	Streak Intensity	条纹强度
+*	Aberration Offset	像差偏移
+*	Aberration Size	像差尺寸
+*	Aberration Smooth	像差平滑
+*	Lens Distortion	镜头畸变
+*	Inner Radius	内半径
+*	Outer Radius	外半径
+*	Environment Map	环境贴图
+*	Paint Mask	绘制遮罩
+*	Ambient Occlusion(R)	环境光遮蔽 (R)
+*	Diffuse Occlusion(G)	漫反射遮蔽 (G)
+*	Vertex Alpha(A)	顶点透明度 (A)
+*	Clear Selected Channels	清除选中通道
+*	Calculate Ambient Occlusion	计算环境光遮蔽
+*	Multi Material Settings	多材质设置
+*	Vertex and Material Paint	顶点与材质绘制
+*	Show Vertex Colors	显示顶点颜色
+*	Mesh Filter	网格筛选
+*	Vertex Paint Inspector	顶点绘制属性面板
+*	Flora Inspector	植被属性面板
+*	Frame	帧
+*	Select Scene	选择场景
+*	Finalized	已完成
+*	Faction	阵营
+*	Select Mesh	选择网格
+*	Mesh Selection	网格选择
+*	Material Selection	材质选择
+*	Select Material	选择材质
+*	Prefab Revert Confirmation	确认还原预制体
+*	Child Count	子实体数量
+*	Component Count	组件数量
+*	Revert?	还原?
+*	Bone hierarchy	骨骼层级
+*	Flat/Tree	平铺/树状
+*	Keep position keys on bones	保留骨骼位置关键帧
+*	Owner Skeleton	所属骨架
+*	MipMap Blend Values	Mip 贴图混合值
+*	Properties	属性
+*	Show Flora With Too Many Body Quads	显示碰撞体四边形过多的植被
+*	Save Terrain Layer Preset	保存地形层预设
+*	Additive	叠加
+*	Select Preset	选择预设
+*	Flora Layer	植被层
+*	Mesh Blend Layer	网格混合层
+*	Normalmap	法线贴图
+*	Resolution	分辨率
+*	Only Visible on High Quality	仅高画质时可见
+*	Physics Material	物理材质
+*	Lighting	照明
+*	Revert To Summer	还原为夏季
+*	Fill From Preset	根据预设填充
+*	Area Map	区域图
+*	Albedo factor color	基础色调制颜色
+*	Albedo factor mode	基础色调制模式
+*	Splatting Texture	混合纹理
+*	Size Scale	尺寸缩放
+*	Maintain Ratio	保持比例
+*	Mirror U	镜像 U
+*	Parallax	视差
+*	Randomized Normalmap	随机法线贴图
+*	DXT5 Normals	DXT5 法线
+*	Transparency Effect	透明效果
+*	Smooth Blend Amount	平滑混合量
+*	Height Blend	高度混合
+*	Height Blend Scale	高度混合缩放
+*	Diffuse Alpha	漫反射透明度
+*	Copy Floras from Summer	从夏季复制植被
+*	Flora Meshes	植被网格
+*	Colony Radius	植被群半径
+*	Colony Threshold	植被群阈值
+*	Size Min	最小尺寸
+*	Size Max	最大尺寸
+*	Mirror V	镜像 V
+*	Pitch	俯仰
+*	Roll	翻滚
+*	Yaw	偏航
+*	Triplanar mapping	三平面映射
+*	Shear	切变
+*	Position Offset	位置偏移
+*	Save As Preset	另存为预设
+*	Dependees	依赖项
+*	Dependents	依赖此资源的项
+*	Reference Finder	引用查找器
+*	Assets used by	使用资源的对象
+*	Show Assets With Warnings	显示有警告的资源
+*	Show Ignored Assets	显示被忽略的资源
+*	Extras	附加选项
+*	Assets used by this	此资源使用的资源
+*	Only Direct References	仅直接引用
+*	Search for Folder	搜索文件夹
+*	Favorites	收藏夹
+*	Assets using this	使用此资源的资源
+*	Search for anything	搜索所有内容
+*	Search for resource	搜索资源
+*	Scan new asset files	扫描新资源文件
+*	Scan all items for modifications and reimport	扫描所有项目的修改并重新导入
+*	Show corresponding source folder in explorer	在资源管理器中显示对应源文件夹
+*	Show in explorer	在资源管理器中显示
+*	Folder	文件夹
+*	Procedural Vector Field	程序化向量场
+*	Create Override	创建覆盖资源
+*	Open with default application	使用默认应用打开
+*	Show In Explorer	在资源管理器中显示
+*	Add to Favorites	添加到收藏夹
+*	Import new asset	导入新资源
+*	Go To	转到
+*	Reimport %1	重新导入 %1
+*	Duplicate	复制
+*	Reimport all	全部重新导入
+*	Check moved source files	检查移动后的源文件
+*	Copy guid	复制 GUID
+*	Advanced	高级
+*	Moving assets	正在移动资源
+*	Reimport	重新导入
+*	Reimporting assets	正在重新导入资源
+*	Delete from Favorites	从收藏夹移除
+*	Operation notice	操作提示
+*	Folder not found	未找到文件夹
+*	Scanning %1 for modified assets	正在扫描 %1 中已修改的资源
+*	Assets used by ... (%1 Resources)	使用资源的对象 ... (%1 个资源)
+*	Asset currently override this	当前覆盖此资源的资源
+*	Assets using this (%1 Resources)	使用此资源的资源 (%1 个资源)
+*	Skeleton Animation	骨架动画
+*	Shader Inspector	着色器属性面板
+*	Assets to be deleted	将要删除的资源
+*	Go Forward to Folder	前进到文件夹
+*	Go Back to Folder	返回上一文件夹
+*	Discovered Files for Import	发现可导入的文件
+*	Please select the files you want to import.	请选择要导入的文件。
+*	Uncheck all	全部取消勾选
+*	Check all	全部勾选
+*	Discovered Files	发现的文件
+*	Referencing assets	引用资源
+*	Package	资源包
+*	Overridden	已被覆盖
+*	Select base material	选择基础材质
+*	Open	打开
+*	New	新建
+*	Replay Editor	回放编辑器
+*	Atmosphere Curve Editor	氛围曲线编辑器
+*	Auto-Tangent All Values	为所有值自动设置切线
+*	Mirror All Values	镜像所有值
+*	Copy From Scene	从场景复制
+*	Save To Prefab	保存到预制体
+*	Blend Cubemaps	混合立方体贴图
+*	Load From Prefab	从预制体加载
+*	Load	加载
+*	Select Atmosphere	选择氛围
+*	Show Grid	显示网格
+*	Auto lod switch	自动切换细节层级
+*	Show Normals	显示法线
+*	Show Tangents	显示切线
+*	Show Bounds	显示边界
+*	Paint Vertex Color	绘制顶点颜色
+*	Paint Color	绘制颜色
+*	Enable Rectangular Selection Mode	启用矩形选择模式
+*	Enable Vertex Selection Mode	启用顶点选择模式
+*	Show Bitangents	显示副切线
+*	Reimport with settings..	使用设置重新导入..
+*	Export as TRF	导出为 TRF
+*	Save Instance to Scene	将实例保存到场景
+*	Save Resource	保存资源
+*	&Edit	编辑(&E)
+*	&File	文件(&F)
+*	Emit while moving speed limit	移动时发射的速度上限
+*	Emit while moving speed threshold	移动时发射的速度阈值
+*	Don't emit while moving	移动时不发射
+*	Emit while moving	移动时发射
+*	Warmup time	预热时间
+*	Emission loop	发射循环
+*	Max alive particle count	最大存活粒子数
+*	Activation delay	激活延迟
+*	Emission	发射
+*	Max config	最大配置
+*	Min config	最小配置
+*	LOD	细节层级
+*	Emit at once	一次性发射
+*	Emission rate	发射速率
+*	Emitter life	发射器寿命
+*	Spawner Behavior	生成器行为
+*	Emit on terrain	在地形上发射
+*	Emission rotation	发射旋转
+*	Cone Angle	锥体角度
+*	Emit Velocity Model	发射速度模型
+*	Initial velocity	初始速度
+*	Sphere radius	球体半径
+*	Emit box size	发射盒尺寸
+*	Emit volume type	发射体积类型
+*	Spawner Shape	生成器形状
+*	Emission offset	发射偏移
+*	Disc inner radius	圆盘内半径
+*	Disc radius	圆盘半径
+*	Sphere inner radius	球体内半径
+*	Gravity	重力
+*	Child gpu emitter	子 GPU 发射器
+*	Initial rotation	初始旋转
+*	Particle life	粒子寿命
+*	Tightness	紧密度
+*	Vector field	向量场
+*	Wind effect	风力效果
+*	Local force	局部力
+*	Fixed particle initial speed	固定粒子初始速度
+*	Emission speed limit	发射速度上限
+*	Radial Velocity	径向速度
+*	Emission Velocity	发射速度
+*	Inherit emitter's velocity	继承发射器速度
+*	Local emit direction	局部发射方向
+*	Radial initial rotation speed	径向初始旋转速度
+*	Rotation speed	旋转速度
+*	Min scale	最小缩放
+*	End index	结束索引
+*	Start index	起始索引
+*	Create decal on each collision	每次碰撞时创建贴花
+*	Decal Material %d	贴花材质 %d
+*	Permanent decal	永久贴花
+*	Randomize rotation	随机旋转
+*	Max scale	最大缩放
+*	Enable	启用
+*	Angular damping	角阻尼
+*	Turbulence strength	湍流强度
+*	Local simulation	局部模拟
+*	Create decal on collision	碰撞时创建贴花
+*	Collision behavior	碰撞行为
+*	Collide with ships	与船只碰撞
+*	Collide with objects	与对象碰撞
+*	Scale emitter velocity limit	缩放发射器速度上限
+*	Scale emitter velocity multiplier	缩放发射器速度倍率
+*	Scale with respect to emitter velocity	根据发射器速度缩放
+*	Particle size curve operation	粒子尺寸曲线操作
+*	Skew particle velocity limit	倾斜粒子速度上限
+*	Skew particle velocity multiplier	倾斜粒子速度倍率
+*	Skew type	倾斜类型
+*	Skew with respect to particle velocity	根据粒子速度倾斜
+*	Use fixed shading normal	使用固定着色法线
+*	Fixed billboard direction	固定公告板方向
+*	Use fixed billboard direction	使用固定公告板方向
+*	Billboard type	公告板类型
+*	Particle size	粒子尺寸
+*	Fixed shading normal	固定着色法线
+*	Backlight multiplier	背光倍率
+*	Order by view distance	按视距排序
+*	Use specular	使用镜面反射
+*	Soften alpha with water	根据水面柔化透明度
+*	Fadeout distance	淡出距离
+*	Heatmap multiplier	热力图倍率
+*	Emissive multiplier	自发光倍率
+*	Diffuse multiplier	漫反射倍率
+*	Use exposure compensation	使用曝光补偿
+*	Use color from terrain	使用地形颜色
+*	Color gradient behavior	颜色渐变行为
+*	Particle color	粒子颜色
+*	Enable sky occlusion	启用天空遮蔽
+*	Enable point light shading	启用点光源着色
+*	Use spherical normals	使用球形法线
+*	Exposure compensation	曝光补偿
+*	Blend sprites	混合精灵帧
+*	Texture sprite	纹理精灵帧
+*	Sprite count y	Y 方向精灵帧数量
+*	Sprite count x	X 方向精灵帧数量
+*	Random sprite	随机精灵帧
+*	Loop	循环
+*	Use Normal Vector as Alpha	将法线向量用于透明度
+*	Camera distance fadeout far coefficient	相机距离远端淡出系数
+*	Camera distance fadeout near coefficient	相机距离近端淡出系数
+*	Fadeout coefficient	淡出系数
+*	Random sample mesh	随机采样网格
+*	Sample mesh	采样网格
+*	Fog Z Distance Multiplier	雾 Z 距离倍率
+*	Normal Vector As Alpha Coef	法线向量透明度系数
+*	LOD %1	细节层级 %1
+*	One shot sound	单次播放声音
+*	Continuous sound	持续声音
+*	Frame rate	帧率
+*	Frame count	帧数
+*	Emissive	自发光
+*	Size parameter	尺寸参数
+*	Source particle system	源粒子系统
+*	Emitter selection	发射器选择
+*	LOD %1 : %2	细节层级 %1 : %2
+*	Copy selected emitters	复制选中发射器
+*	Display light	显示灯光
+*	Display atmosphere	显示氛围
+*	Display ground	显示地面
+*	Preview Config	预览配置
+*	Display details	显示细节
+*	Capture thumbnail	捕获缩略图
+*	Display helpers	显示辅助对象
+*	Wind	风
+*	Size Z	Z 尺寸
+*	Size Y	Y 尺寸
+*	Size X	X 尺寸
+*	Frequency	频率
+*	Octave	噪声倍频层数
+*	Particle Instance Editor - %1	粒子实例编辑器 - %1
+*	Collision check starting time	碰撞检测起始时间
+*	Behavior	行为
+*	Linear damping	线性阻尼
+*	Local emission direction	局部发射方向
+*	Depth thickness	深度厚度
+*	Sprite	精灵帧
+*	Fast shading	快速着色
+*	Time of day	时刻
+*	Movement	运动
+*	Collision body	碰撞体
+*	Other properties	其他属性
+*	Simulation mesh	模拟网格
+*	Simulation mesh properties	模拟网格属性
+*	Variable timesteps	可变时间步长
+*	Helper mesh	辅助网格
+*	Preview properties	预览属性
+*	Render mesh	渲染网格
+*	Render mesh properties	渲染网格属性
+*	Show collision body	显示碰撞体
+*	Show skeleton	显示骨架
+*	Edit collision bodies	编辑碰撞体
+*	Edit material templates	编辑材质模板
+*	Animation duration	动画时长
+*	Animation end frame	动画结束帧
+*	Animation start frame	动画起始帧
+*	Preview animation name	预览动画名称
+*	Save mesh settings	保存网格设置
+*	Toggle animation	切换动画
+*	Reset mesh	重置网格
+*	Bending	弯曲
+*	Show constraint types	显示约束类型
+*	Show constraint sets	显示约束集
+*	Show simulation mesh	显示模拟网格
+*	Anchor	锚点
+*	Stitching	缝合
+*	Stretching	拉伸
+*	Shearing	剪切
+*	Mesh specific parameters	网格专用参数
+*	Material parameters	材质参数
+*	Precise Simulation	精确模拟
+*	Iteration Frequency	迭代频率
+*	Air Drag	空气阻力
+*	Maximum Linear Velocity	最大线速度
+*	Create stitching constraints	创建缝合约束
+*	Is Banner	旗帜
+*	Shearing Stiffness	剪切刚度
+*	Bending Stiffness	弯曲刚度
+*	Linear Velocity Multiplier	线速度倍率
+*	Linear Inertia Multiplier	线性惯性倍率
+*	Anchor Stiffness	锚点刚度
+*	Stretching Stiffness	拉伸刚度
+*	Name conflict	名称冲突
+*	New material name:	新材质名称:
+*	Collision bodies	碰撞体
+*	New material	新建材质
+*	Align to bone	对齐骨骼
+*	Delete capsule	删除胶囊体
+*	Capsules	胶囊体
+*	Owner skeleton	所属骨架
+*	Navigation Mesh	导航网格
+*	Atmosphere	氛围
+*	Elevate	升高
+*	Layer Paint	地形层绘制
+*	Flora	植被
+*	Vertex Paint	顶点绘制
+*	Path	路径
+*	Flowmap	流向图
+*	Add	添加
+*	Select	选择
+*	PRT Probes	PRT 探针
+*	Paint	绘制
+*	Vertex Shader Complexity	顶点着色器复杂度
+*	Texture Density	纹理密度
+*	Vertex Color	顶点颜色
+*	Pixel Shader Complexity	像素着色器复杂度
+*	Albedo Validation	基础色检查
+*	Albedo	基础色
+*	Gloss	光泽
+*	Specular	镜面反射
+*	Vertex Normals	顶点法线
+*	Normals	法线
+*	Tiled Decal Overdraw	分块贴花过度绘制
+*	Tiled Light Overdraw	分块灯光过度绘制
+*	Debug Texture	调试纹理
+*	Disable Sun Light	禁用阳光
+*	Gbuffer Shadow Mask	G 缓冲阴影遮罩
+*	Occlusion	遮蔽
+*	Motion Vector	运动向量
+*	Translucency	半透明
+*	Disable Ambient Light	禁用环境光
+*	Overdraw	过度绘制
+*	Mesh IDs	网格 ID
+*	Entity IDs	实体 ID
+*	Parallax Debug	视差调试
+*	Radiance Ambient	辐射环境光
+*	Window	窗口
+*	Test	测试
+*	Debug	调试
+*	Save	保存
+*	Name	名称
+*	Cancel	取消
+*	OK	确定
+*	Ok	确定
+*	Yes	是
+*	No	否
+*	Reset	重置
+*	Default	默认
+*	Clear	清除
+*	Copy	复制
+*	Undo	撤销
+*	Redo	重做
+*	Import	导入
+*	Export	导出
+*	Show	显示
+*	Enabled	已启用
+*	Disabled	已禁用
+*	Type	类型
+*	Value	值
+*	Warning	警告
+*	Error	错误
+*	Confirm	确认
+*	Confirmation	确认
+*	Overwrite	覆盖
+*	Edit Objects	编辑对象
+*	Open Scene	打开场景
+*	Version	版本
+*	General	常规
+*	Data	数据
+*	Assets	资源
+*	Mesh	网格
+*	Material	材质
+*	Texture	纹理
+*	Shader	着色器
+*	Skeleton	骨架
+*	Body	碰撞体
+*	None	无
+*	Current	当前
+*	Base	基础
+*	All	全部
+*	File Name	文件名
+*	Save all	全部保存
+*	Save as	另存为
+*	Module	模块
+*	Custom Mesh Parameters	自定义网格参数
+*	Local Transform	局部变换
+*	Materials	材质
+*	Flags	标记
+*	<b>Prefab</b>: 	<b>预制体</b>: 
+*	MetaMesh: 	组合网格: 
+*	Lods	细节层级
+*	Assign New	分配新对象
+*	Custom Decal Parameters	自定义贴花参数
+*	Revert to prefab	还原为预制体
+*	Revert particle effect to the state defined in prefab entity	将粒子效果还原为预制体实体中定义的状态
+*	Source : Asset	来源 : 资源
+*	Go to	转到
+*	Find particle effect in resource browser	在资源浏览器中查找粒子效果
+*	Revert to asset	还原为资源
+*	Revert particle effect to the state defined in particle system asset	将粒子效果还原为粒子系统资源中定义的状态
+*	Save current particle effect as a new asset	将当前粒子效果保存为新资源
+*	Edit Instance	编辑实例
+*	Save particle effect as	粒子效果另存为
+*	Point light	点光源
+*	Spot light	聚光灯
+*	Movable	可移动
+*	Static Shadow	静态阴影
+*	Dynamic Shadow	动态阴影
+*	Shadow Type	阴影类型
+*	Shadow Size Multiplier	阴影尺寸倍率
+*	Diffuse Color	漫反射颜色
+*	Intensity	强度
+*	Hotspot Angle	中心光斑角度
+*	Falloff Angle	衰减角度
+*	Flicker Magnitude	闪烁幅度
+*	Flicker Interval	闪烁间隔
+*	Shadow Radius	阴影半径
+*	Static	静态
+*	Light Sprite	灯光精灵
+*	Material Name	材质名称
+*	Color Scale	颜色倍率
+*	Mask Name	遮罩名称
+*	Animate Position	位置动画
+*	Volumetric Light	体积光
+*	Snap To Terrain	吸附到地形
+*	Snap To Water Level	吸附到水面高度
+*	Snap To Terrain With Normal	按法线吸附到地形
+*	Safe Mode	安全模式
+*	Game shut down unexpectedly on previous session. Would you like to enable safe mode?	上次运行时游戏意外关闭。是否启用安全模式?
+*	Default Window	默认窗口
+*	Tools	工具
+*	Profile Window	性能分析窗口
+*	Calibration Mode	校准模式
+*	Mesh Selection Mode	网格选择模式
+*	Render Entity IDs	渲染实体 ID
+*	Render Mesh IDs	渲染网格 ID
+*	Light Debug Mode	灯光调试模式
+*	Show Lod Window	显示细节层级窗口
+*	Render Flora	渲染植被
+*	Render Lights	渲染灯光
+*	Render Particles	渲染粒子
+*	Render GPU Particles	渲染 GPU 粒子
+*	Render Decals	渲染贴花
+*	Render Shadows	渲染阴影
+*	Render Agents	渲染角色
+*	Use Occlusion Culling	使用遮挡剔除
+*	Use Physics Engine	使用物理引擎
+*	Lod Settings	细节层级设置
+*	Global Lod Offset	全局细节层级偏移
+*	Calibration Window	校准窗口
+*	Tonemap Type	色调映射类型
+*	Manual	手动
+*	Average	平均值
+*	Log Average	对数平均值
+*	Histogram	直方图
+*	Photographer	摄影模式
+*	Exposure Type	曝光类型
+*	Aperture	光圈
+*	Shutter	快门
+*	Exposure Value(EV)	曝光值 (EV)
+*	Min Percent	最小百分比
+*	Max Percent	最大百分比
+*	Middle Gray	中灰
+*	Show Physics Options	显示物理选项
+*	Body Name Filter	碰撞体名称筛选
+*	Entity Name Filter	实体名称筛选
+*	Inclusive Body Flags	包含碰撞体标记
+*	Exclusive Body Flags	排除碰撞体标记
+*	Show Visible	显示可见对象
+*	Show Invisible	显示不可见对象
+*	Show Variable Rate Physics	显示可变频率物理
+*	Fixed Physics	固定频率物理
+*	Variable Physics	可变频率物理
+*	Light Debug Window	灯光调试窗口
+*	Texture Density Window	纹理密度窗口
+*	Heatmap Limit	热力图上限
+*	Render Modes	渲染模式
+*	High	高
+*	Medium	中
+*	Low	低
+*	Very Low	很低
+*	Custom	自定义
+*	Very High	很高
+*	Filter	筛选
+*	Terrain	地形
+*	Entity ID	实体 ID
+*	Terrain Shadow	地形阴影
+*	Terrain Height	地形高度
+*	Depth	深度
+*	Root	根对象
+*	Select entity to assign script variable	选择实体以分配脚本变量
+*	The scene should be fully saved before you can only save the nav mesh file.	单独保存导航网格文件前，需要完整保存场景。
+*	WARNING	警告
+*	Scene Saving	正在保存场景
+*	Could not save scene!	无法保存场景!
+*	Scene file %1 saved successfully.	场景文件 %1 保存成功。
+*	You don't have edit data of the scene, thus saving the scene will corrupt the scene, are you sure to save the scene?	当前没有场景编辑数据，保存会损坏场景。确定仍要保存场景吗?
+*	Selected entity's prefab connection will be broken	选中实体与预制体的关联将被解除
+*	Confirm Breaking Prefab	确认解除预制体关联
+*	Breaking Prefab Prevented!	已阻止解除预制体关联!
+*	Tangent nodes can not be deleted.	不能删除切线节点。
+*	Select Texture	选择纹理
+*	Select Editor Style	选择编辑器样式
+*	Closing	正在关闭
+*	Do you want to save your changes?	是否保存修改?
+*	Entity	实体
+*	Failed to load editor layout!	无法加载编辑器布局!
+*	Terrain Paint	地形绘制
+*	Terrain Elevate	地形升降
+*	Weather	天气
+*	PRT Probe Editing	PRT 探针编辑
+*	Editor Console	编辑器控制台
+*	Delete Layout	删除布局
+*	Last Layout	上次使用的布局
+*	Add Current Layout	添加当前布局
+*	Preview Mesh	预览网格
+*	Infinite Plane	无限平面
+*	Plane	平面
+*	Stand	底座
+*	Render Type: 	渲染类型: 
+*	GBuffer Shader	G 缓冲着色器
+*	Normal Bake Shader	法线烘焙着色器
+*	Overdraw Shader	过度绘制着色器
+*	Vector Argument Names	向量参数名称
+*	Vector Arg. x Name	向量参数 x 名称
+*	Vector Arg. y Name	向量参数 y 名称
+*	Vector Arg. z Name	向量参数 z 名称
+*	Vector Arg. w Name	向量参数 w 名称
+*	Vector Arg. 2 x Name	第二向量参数 x 名称
+*	Vector Arg. 2 y Name	第二向量参数 y 名称
+*	Vector Arg. 2 z Name	第二向量参数 z 名称
+*	Vector Arg. 2 w Name	第二向量参数 w 名称
+*	Shadow Shader	阴影着色器
+*	Point Light Shader	点光源着色器
+*	Constant Output Shader	常量输出着色器
+*	Diffuse Bake Shader	漫反射烘焙着色器
+*	Texture names	纹理名称
+*	Is Generated	自动生成
+*	Shader Generation	着色器生成
+*	Material Flags	材质标记
+*	Valid System Flags	有效系统标记
+*	Generate Shader	生成着色器
+*	Some errors occurred while saving dependent materials.	保存依赖材质时发生错误。
+*	Unable to save shader: %s	无法保存着色器: %s
+*	Unable to generate shader. It is not configured as generated shader.	无法生成着色器，当前着色器未配置为可生成类型。
+*	Referencing materials found	已找到引用此着色器的材质
+*	Some material flags have been removed or renamed and there are materials using these flags. Would you like to update flag references from these materials ?	部分材质标记已移除或重命名，但仍有材质使用这些标记。是否更新这些材质的标记引用?
+*	Is Hardcoded	硬编码
+*	Disables Depth Only Render	禁用仅深度渲染
+*	Don't Contribute to Combinations	不参与组合
+*	Uses Vertex Buffer	使用顶点缓冲
+*	Template Shader	模板着色器
+*	Disable Early Depth	禁用提前深度测试
+*	Use Tessellation	使用细分
+*	Rendering Types	渲染类型
+*	Include Files	包含文件
+*	Custom Defines	自定义宏
+*	Vertex Shader	顶点着色器
+*	Pixel Shader	像素着色器
+*	Input Modifiers	输入修改器
+*	Output Modifiers	输出修改器
+*	Functions	函数
+*	Tessellation	细分
+*	Skeleton Editor	骨架编辑器
+*	Bones	骨骼
+*	Joints	关节
+*	Simulation Enabled	模拟已启用
+*	Simulation Disabled	模拟已禁用
+*	Save Successful	保存成功
+*	The skeleton has been modified.	骨架已修改。
+*	Clear All Tabs	清除所有选项卡
+*	Console	控制台
+*	Package is protected. Protected items can not be modified.	资源包受保护，不能修改其中受保护的项目。
+*	Package name can not be empty	资源包名称不能为空
+*	Package with same name already exists '%s'	已存在同名资源包 '%s'
+*	Unable to create folder '%s'	无法创建文件夹 '%s'
+*	An asset with same name and type already exists in same module	同一模块中已存在同名同类型的资源
+*	An asset with same name and type already exists in another module. This item type can not be overriden	其他模块中已存在同名同类型的资源，此资源类型无法被覆盖
+*	File %1 modified externally. Would you like to update corresponding assets ?	文件 %1 已被外部程序修改。是否更新对应资源?
+*	File modification	文件修改
+*	Always update	始终更新
+*	Update	更新
+*	Ignore	忽略
+*	Importing file	正在导入文件
+*	Unknown file format %s	未知文件格式 %s
+*	Processing %s	正在处理 %s
+*	Unable to import file: %s	无法导入文件: %s
+*	File already exists	文件已存在
+*	%1 already exist. Would you like to replace it and update corresponding assets ?	%1 已存在。是否替换并更新对应资源?
+*	Unrecognized extension	无法识别的扩展名
+*	Unable to reimport package item %s	无法重新导入资源包项目 %s
+*	Unable to overwrite file %s	无法覆盖文件 %s
+*	Unable to delete folder %s	无法删除文件夹 %s
+*	Unable to delete corresponding source folder %s: Folder is not empty.	无法删除对应源文件夹 %s: 文件夹不为空。
+*	Destination path contains folder with same name %s	目标路径中存在同名文件夹 %s
+*	Destination path already contains package with same name %s	目标路径中已存在同名资源包 %s
+*	Package file does not exist	资源包文件不存在
+*	Scanning %s	正在扫描 %s
+*	Unable to find directory %s	无法找到目录 %s
+*	Unable to create package file : %s	无法创建资源包文件 : %s
+*	Item with same name already exists in same module	同一模块中已存在同名项目
+*	Unable to move assets : %s	无法移动资源 : %s
+*	Unable to correctly create vector field : %s. Deleting created file.	无法正确创建向量场 : %s。正在删除已创建的文件。
+*	Unable to register vector field	无法注册向量场
+*	Unable to reimport file %s	无法重新导入文件 %s
+*	Unable to create material %s : %s	无法创建材质 %s : %s
+*	Unable to find source file information	无法找到源文件信息
+*	Unable to remove folder %s : %s	无法移除文件夹 %s : %s
+*	Unable to write settings : %s	无法写入设置 : %s
+*	Unable to find source file %s	无法找到源文件 %s
+*	Corresponding asset source folder not found. Only 'Assets' folder and its children can be scanned.	未找到对应资源源文件夹，只能扫描 'Assets' 文件夹及其子文件夹。
+*	You are about to start an operation which might take a long time. Would you like to proceed ?	此操作可能耗时较长。是否继续?
+*	Only 'select' queries are allowed	仅允许 'select' 查询
+*	Item with same name already exists. Would you like to override it ?	已存在同名项目。是否覆盖?
+*	Unable to save particle effect: %s	无法保存粒子效果: %s
+*	Unable to create particle asset: %s	无法创建粒子资源: %s
+*	Unable to create package file: %s	无法创建资源包文件: %s
+*	Browse new file	浏览新文件
+*	Missing source file	源文件缺失
+*	Unable to locate source file %1	无法找到源文件 %1
+*	Reading TRF file	正在读取 TRF 文件
+*	Reading FBX file	正在读取 FBX 文件
+*	Reading asset file	正在读取资源文件
+*	This file is already in use by another asset	该文件已被其他资源使用
+*	This texture can not be compressed. Texture sizes must be multiple of 4 in order to use block compression.	此纹理无法压缩。使用块压缩时，纹理尺寸必须为 4 的倍数。
+*	Source file is missing.	源文件缺失。
+*	Mipmaps of this texture can not be generated. Texture sizes must be power of two.	无法生成此纹理的 Mip 贴图，纹理尺寸必须为 2 的幂。
+*	Module name should be entered.	请输入模块名称。
+*	Module files already exists at the root folder %s.	根文件夹 %s 中已存在模块文件。
+*	Warning: Dangerous operation	警告: 危险操作
+*	No Terrain	无地形
+*	New layer	新层
+*	Enter new layer name	输入新层名称
+*	No space left for new layer	没有空间添加新层
+*	You can not delete the first layer.	不能删除第一个层。
+*	Can not move a layer to the bottom of the base layer	不能将层移动到基础层下方
+*	Are you sure you want to remove this layer? This operation cannot be undone!	确定要移除此层吗? 此操作无法撤销!
+*	No terrain node selected, please select one or more, you can ctrl-a for select all	尚未选择地形节点，请选择一个或多个节点，可按 Ctrl+A 全选
+*	Image height	图像高度
+*	Image bit depth	图像位深
+*	Image width	图像宽度
+*	Offset	偏移
+*	Height Scale	高度缩放
+*	Select Flora Kind to Replace	选择要替换的植被类型
+*	Select Flora Kind to Remove	选择要移除的植被类型
+*	Select a layer template	选择层模板
+*	Select Template	选择模板
+*	You can not move the first layer.	不能移动第一个层。
+*	You can not move down the base layer.	不能下移基础层。
+*	You cannot import material map to first layer.	不能将材质图导入第一个层。
+*	Only 16 bit weightmaps are supported.	仅支持 16 位权重图。
+*	Can not import weight map.	无法导入权重图。
+*	This name is used by another layer, please give another name!	其他层已使用此名称，请输入其他名称!
+*	Layer name can't be empty!	层名称不能为空!
+*	Consecutive two nodes should be selected for this operation.	此操作需要选择两个相邻节点。
+*	Brushes can be added after road build enabled.	启用道路生成后才能添加笔刷。
+*	Can't connect to own.	不能连接到自身。
+*	No physics material is assigned	尚未指定物理材质
+*	RAW file has different sizes or format.	RAW 文件尺寸或格式不一致。
+*	File not found	未找到文件
+*	File not found: %s	未找到文件: %s
+*	Auto-gen joints?	自动生成关节?
+*	Cannot select faces by terrain angle. There is no terrain.	场景中没有地形，无法按地形角度选择面。
+*	Weld in Progress	正在焊接
+*	The existing navigation mesh prefab is in a module having greater priority than the selected one! Cannot override it.	现有导航网格预制体所属模块的优先级高于所选模块，无法覆盖!
+*	Please select a module path for the nav mesh prefab:	请选择导航网格预制体的模块路径:
+*	No entity with name found	未找到该名称的实体
+*	Enter the name of entity if you want to localize vertices	若要将顶点转换为局部坐标，请输入实体名称
+*	Import faces as navigation mesh prefab	将面导入为导航网格预制体
+*	Export faces as navigation mesh prefab	将面导出为导航网格预制体
+*	Computing view blocking edges	正在计算阻挡视线的边
+*	Scene Name Cannot Contain Space Character	场景名称不能包含空格
+*	Unable to Save Scene!	无法保存场景!
+*	Unable to Save Scene! Scene Name Cannot Contain Space Character!	无法保存场景! 场景名称不能包含空格!
+*	Please select a module path for your new scene:	请选择新场景的模块路径:
+*	Do you want to save the scene?	是否保存场景?
+*	Moving mod to the destination folder: %1	正在将模块移到目标文件夹: %1
+*	Publishing module %1 for editor	正在发布供编辑器使用的模块 %1
+*	Publishing module %1 for dedicated server	正在发布供专用服务器使用的模块 %1
+*	Publishing module %1 for client	正在发布供客户端使用的模块 %1
+*	Select a layout to delete	选择要删除的布局
+*	Warning: SAVE YOUR WORK before you do this test, as it will close the current scene you are working on. If you havent saved yet, CLICK CANCEL.	警告: 此测试会关闭正在编辑的场景，请先保存工作。若尚未保存，请点击取消。
+*	Base Particle System Name:	基础粒子系统名称:
+*	Do you confirm ?	是否确认?
+*	Save the scene before finalizing.	完成场景制作前，请先保存场景。
+*	Add a path to scene for to select path point.	请先在场景中添加路径，再选择路径点。
+*	Select a path to add path point.	请选择要添加路径点的路径。
+*	Path Name:	路径名称:
+*	Empty	空
+*	Add Tag	添加标签
+*	Tag:	标签:
+*	Visible Distance	可见距离
+*	Metamesh Inspector	组合网格属性面板
+*	Add new tag	添加新标签
+*	Vector Argument	向量参数
+*	Factor Color 2	第二调制颜色
+*	Parameters	参数
+*	Apply Ignores	应用忽略设置
+*	Unused Meshes	未使用的网格
+*	Recompute Normals	重新计算法线
+*	Remove Redundant Vertices	移除冗余顶点
+*	Divide Into Grid	划分为网格
+*	Import settings of variant metameshes cannot be modified. Source mesh is %1	无法修改变体组合网格的导入设置，源网格为 %1
+*	Lod Tabs	细节层级选项卡
+*	Whiten vertex color	将顶点颜色设为白色
+*	Recompute Tangents	重新计算切线
+*	Normal Computation	法线计算
+*	Effect properties	效果属性
+*	LOD Settings	细节层级设置
+*	Are you sure you want to delete LOD %1 and all emitters in it?	确定要删除细节层级 %1 及其中所有发射器吗?
+*	Emitters	发射器
+*	Confirm delete	确认删除
+*	Are you sure you want to delete emitter %1?	确定要删除发射器 %1 吗?
+*	Emitter	发射器
+*	Unable to delete emitter	无法删除发射器
+*	Copy Emitter From	从指定对象复制发射器
+*	Parent activation event	父级激活事件
+*	Parent emitter	父级发射器
+*	Emitter name	发射器名称
+*	There are modified parameters.	存在已修改的参数。
+*	Burst particles with loop count zero might cause undesired effects and performance hit	爆发粒子的循环次数为零可能产生异常效果并影响性能
+*	Please select a module path for your new clothing material:	请选择新布料材质的模块路径:
+*	Material with same name already exist	已存在同名材质
+*	This operation cannot be undone. Would you like to delete selected material ?	此操作无法撤销。是否删除选中材质?
+*	Capsule properties	胶囊体属性
+*	Copy capsule from..	从指定对象复制胶囊体..
+*	Delete body	删除碰撞体
+*	Add new	添加新项
+*	Bodies	碰撞体
+*	Body properties	碰撞体属性
+*	Delete selected	删除选中项
+*	Material templates	材质模板
+*	Material properties	材质属性
+*	New body name:	新碰撞体名称:
+*	New body	新建碰撞体
+*	Length	长度
+*	Select bone	选择骨骼
+*	This operation cannot be undone. Would you like to delete selected collision body ?	此操作无法撤销。是否删除选中的碰撞体?
+*	Please select a module path for your new cloth simulation body:	请选择新布料模拟碰撞体的模块路径:
+*	Body with same name already exist	已存在同名碰撞体
+*	Max distance	最大距离
+*	Assign material preset	分配材质预设
+*	Sub mesh	子网格
+*	Use cloth	使用布料
+*	Cloth material	布料材质
+*	Max distance multiplier	最大距离倍率
+*	Material template	材质模板
+*	Change parameters	更改参数
+*	Linear inertia	线性惯性
+*	Always keep state	始终保持状态
+*	New capsule	新建胶囊体
+*	Select body	选择碰撞体
+*	Select capsule	选择胶囊体
+*	Direction	方向
+*	There are modified floras.	存在已修改的植被。
+*	Save Failed	保存失败
+*	Delete Flora Kind	删除植被类型
+*	You are trying to delete a flora kind while editing a scene. This operation may have unexpected results for placed floras. Are you sure to delete this flora kind?	当前正在编辑场景，删除植被类型可能使已放置的植被出现异常。确定要删除此植被类型吗?
+*	Add new flora	添加新植被
+*	Flora Kinds List	植被类型列表
+*	Save flora	保存植被
+*	Delete flora	删除植被
+*	Auto	自动
+*	Variations	变体
+*	Variation Inspector	变体属性面板
+*	Add Variation	添加变体
+*	Density Multiplier	密度倍率
+*	Show Physics Body	显示物理碰撞体
+*	Current Lod Level	当前细节层级
+*	Vertex Count	顶点数量
+*	Low Memory Variant	低内存变体
+*	Physics Body	物理碰撞体
+*	Delete Variation	删除变体
+*	Dynamic Friction	动摩擦
+*	Restitution	恢复系数
+*	Static Friction	静摩擦
+*	Physics Material Editor	物理材质编辑器
+*	Physics Material List	物理材质列表
+*	Flammable	可燃
+*	Rain Splashes Enabled	启用雨水溅落
+*	Override prefab placement visibility levels:	覆盖预制体放置时的可见层级:
+*	Break Prefab (Excluding Root Prefabs)	解除预制体关联 (不含根预制体)
+*	Revert To Prefab..	还原为预制体..
+*	Add Child Entity	添加子实体
+*	Detach from parent	解除父子关联
+*	Inspect	查看属性
+*	Paste Into..	粘贴到..
+*	Break Prefab	解除预制体关联
+*	Select Sub Entities	选择子实体
+*	Rename Group	重命名组
+*	Group	编组
+*	Ungroup	取消编组
+*	Group Object	编组对象
+*	Rename Group Object	重命名编组对象
+*	Branch	分支
+*	Select Prefab to Add	选择要添加的预制体
+*	Assign New Parent	分配新父实体
+*	All entities parent must be the same for grouping!	编组要求所有实体具有相同的父实体!
+*	Set Frame to Camera	将坐标框架设为相机坐标框架
+*	Lock - Unlock for Selection	锁定/解锁选择
+*	Assign New Parent..	分配新父实体..
+*	Copy Frame	复制坐标框架
+*	Paste Frame	粘贴坐标框架
+*	Assign Frame From Camera	使用相机坐标框架
+*	Collapse	折叠
+*	Expand	展开
+*	Ambient Sound	环境音
+*	Valid Prefabs	有效预制体
+*	Script	脚本
+*	FBX Import Settings	FBX 导入设置
+*	Import morph animations	导入形态动画
+*	Import physics shapes	导入物理形状
+*	Geometry File Import Settings	几何文件导入设置
+*	Import meshes	导入网格
+*	Order polygons by 2nd UV	按第二 UV 对多边形排序
+*	Import skeletons	导入骨架
+*	Import skeletal animations	导入骨架动画
+*	Convert to unit	转换为指定单位
+*	Blend shape import	混合形态导入
+*	Convert to Z-up	转换为 Z 轴朝上
+*	Remove physics shape type names	移除物理形状类型名称
+*	Prefab	预制体
+*	Bake Terrain\n	烘焙地形\n
+*	Creating probes\n	创建探针\n
+*	Refreshing probe points\n	刷新探针点\n
+*	Relighting probes\n	重新计算探针光照\n
+*	Spawning initial probes from nav mesh\n	根据导航网格生成初始探针\n
+*	Fetching visibility needed probes\n	获取可见性所需的探针\n
+*	Ensuring agent height probes\n	确保角色高度的探针覆盖\n
+*	Baking probes\n	烘焙探针\n
+*	Activating probes with visible faces\n	激活具有可见面的探针\n
+*	Creating probes partial\n	局部创建探针\n
+*	You need to restart the game after the creation! Also, do not forget to select the created module from the modules list within the Launcher.\nMany example xml files for modding different parts of the game will be placed inside the ModuleData folder, you can check the files for additional information.	创建完成后需要重启游戏！请记得在启动器的模块列表中勾选新创建的模块。\nModuleData 文件夹中将放入用于修改游戏各部分的 XML 示例文件，你可以查看这些文件获取更多信息。
+*	This operation cannot be undone.\nWould you like to delete selected path?	此操作无法撤销。\n确定删除所选路径吗？
+*	This entity has a prefab that can not be broken!\nEntity: 	此实体的预制体关联无法解除！\n实体: 
+*	This operation will break the prefab!\nAre you sure you want to break the prefab?\nEntity: 	此操作将解除预制体关联！\n确定解除预制体关联吗？\n实体: 
+*	Update operation on selected nodes also require adjacent node's resolutions to be updated.\nWould you like to continue ?	更新所选节点时，还需要更新相邻节点的分辨率。\n确定继续吗？
+*	Are you sure you want to remove the terrain?\n\nWarning: This operation cannot be undone!	确定移除地形吗？\n\n警告：此操作无法撤销！
+*	Prefab is updated! Would you like to reload the scene now?\n(Any unsaved changes will be lost!)	预制体已更新！现在重新加载场景吗？\n（所有未保存的更改都将丢失！）
+*	Do you want to to clear all existing navigation mesh before auto generating navigation mesh?\nNot deleting old faces MAY NOT WORK PROPERLY for this operation. So if unsure, click YES.\nThis operation cannot be undone.	自动生成导航网格前，是否清除所有现有导航网格？\n保留旧的面可能导致此操作无法正常完成。如果不确定，请点击“是”。\n此操作无法撤销。
+*	IMPORTANT NOTE: Please Backup Your Module Before Publishing!\nPlease choose a target directory other than your module's folder!	重要提示：发布前请备份模块！\n请选择模块文件夹以外的目录作为目标目录！
+*	The target directory for publish cannot be the same as your module's directory itself! Please select somewhere else!\n	发布目标目录不能与模块目录相同！请选择其他位置！\n
+*	This file already exists.\n Do you want to replace it?	此文件已存在。\n 是否替换？
+*	Any un-saved GI data will be lost.\nDo you want to continue with the baking?	所有未保存的 GI 数据都将丢失。\n是否继续烘焙？
+*	Any not-saved GI data will be lost.\nDo you want to continue with the baking?	所有未保存的 GI 数据都将丢失。\n是否继续烘焙？
+*	Any not-saved GI data will be lost.\n Do you want to continue loading?	所有未保存的 GI 数据都将丢失。\n 是否继续加载？
+*	This scene has GI probes, please make sure to save GI edit data, saving scene WILL NOT SAVE GI PROBES EDIT DATA! You have to manually save GI probes! \n Saving the scene but skipping GI probe edit data (or vice versa) may corrupt GI data!	此场景包含 GI 探针，请务必保存 GI 编辑数据。保存场景不会保存 GI 探针编辑数据！你必须手动保存 GI 探针！ \n 只保存场景而不保存 GI 探针编辑数据（或反之），可能损坏 GI 数据！
+*	Are you sure you want to copy Summer floras to this season? \nThis will remove all existing floras for this season!	确定将夏季植被复制到此季节吗？ \n此操作将移除此季节的所有现有植被！
+*	There were some errors in the scene. You can view the errors in the Editor Console below.\nWould you like to continue and try running it anyway?	场景存在一些错误。你可以在下方的编辑器控制台中查看错误信息。\n是否仍要继续尝试运行？
+*	Brush Position: (%1m, %2m),\t Height: %3m,\t Slope: %4 Deg,\t Direction: %5 Deg	笔刷位置: (%1m, %2m),\t 高度: %3m,\t 坡度: %4 度,\t 朝向: %5 度
+*	Source Details: %1 x %2, %3, Source Size : %4\nRuntime Details %5 x %6, %7 Mip, %8, %9	源文件信息: %1 x %2, %3, 源文件大小: %4\n运行时信息 %5 x %6, %7 Mip, %8, %9
+*	This texture can not be a terrain texture.\n	此纹理不能用作地形纹理。\n
+*	In order for a texture to be used at terrain, following rules should be met:\n	用作地形纹理时，必须符合以下要求：\n
+*	Texture's format should be one of the following: (DXT1, DX5, BC4, BC5)\n	纹理格式必须是以下格式之一: (DXT1, DX5, BC4, BC5)\n
+*	Texture's resolution should be one of the following: (64, 512, 1024, 2048, 4096)\n	纹理分辨率必须是以下值之一: (64, 512, 1024, 2048, 4096)\n
+*	* Texture's format should be one of the following: (DXT1, DX5, BC4, BC5)\n	* 纹理格式必须是以下格式之一: (DXT1, DX5, BC4, BC5)\n
+*	* Texture's resolution should be one of the following: (64, 512, 1024, 2048, 4096)\n	* 纹理分辨率必须是以下值之一: (64, 512, 1024, 2048, 4096)\n
+*	You are about to render part of a clip. \n	即将渲染片段的一部分。 \n
+*	You are about to render a clip. \n	即将渲染一个片段。 \n
+*	Do you want to continue ? \n	确定继续吗？ \n
+*	This may take some time and you wont be able to cancel. \n	此操作可能需要一些时间，且无法取消。 \n
+*	You are about to render ALL clips. \n	即将渲染所有片段。 \n
+*	Action not performed. You must select only 2 vertices that are members of the same edge or that are members of any edge having a neighborhood to only one face.	操作未执行。只能选择 2 个顶点，它们必须属于同一条边，或属于仅与一个面相邻的边。
+*	Action not performed. You must select only 1 edge that has a neighborhood of 2 triangular faces.	操作未执行。只能选择 1 条与两个三角面相邻的边。
+*	Action not performed. You must select only 2 vertices that are members of a face and do not have any edge neighborhood.	操作未执行。只能选择属于同一个面且不存在相邻边的 2 个顶点。
+*	Unable to create material editor. All meshes must have same material	无法创建材质编辑器。所有网格必须使用相同材质。
+*	This scene is using an older compression format for it's terrain data which can not be shipped. The scene should be re-saved.	此场景的地形数据使用旧的压缩格式，无法发布。请重新保存场景。
+*	Terrain layer with index (%d) has corrupt values. Double click to select the faulty layer in the terrain layer panel.	索引为 (%d) 的地形层含有损坏的数值。双击可在地形层面板中选中有问题的层。
+*	You should open&save the scene to update editable terrain data!	请打开并保存场景，以更新可编辑的地形数据！
+*	Would you like to try loading deprecated terrain points file?	是否尝试加载已弃用的地形点文件？
+*	You must give a valid FlowMap texture and NormalMap texture to Generate rivers!	生成河流前，必须指定有效的流向图纹理和法线图纹理！
+*	Path interpolation type must be quadratic for to road generation.	生成道路时，路径插值类型必须为二次插值。
+*	This entity is related to a path and this path name already exists, try a new one	此实体关联的路径名称已存在，请使用其他名称。
+*	SMAA2x only available in 'Perspective' mode. Aliasing technique switched to SMAA.	SMAA2x 仅适用于透视模式。抗锯齿方式已切换为 SMAA。
+*	TSMAA2x only available in 'Perspective' mode. Aliasing technique switched to TSMAA.	TSMAA2x 仅适用于透视模式。抗锯齿方式已切换为 TSMAA。
+*	Corrupted face found in navigation mesh. Please see the engine log for exact position.	导航网格中发现损坏的面。请查看引擎日志了解准确位置。
+*	Navigation mesh face with inverted normal found. Please see the engine log for exact position.	导航网格中发现法线反向的面。请查看引擎日志了解准确位置。
+*	Unable to update terrain texture array. Size of textures do not match.	无法更新地形纹理数组。纹理尺寸不一致。
+*	Multiple mesh blend layers on a single scene sohuld have diffuse textures with same resolution .	同一场景中的多个网格混合层应使用分辨率相同的漫反射纹理。
+*	Navigation Mesh Generator Error: Could not create solid heightfield.	导航网格生成器错误：无法创建实体高度场。
+*	Navigation Mesh Generator Error: Could not triangulate contours.	导航网格生成器错误：无法对轮廓进行三角化。
+*	Navigation Mesh Generator Error: Could not create contours.	导航网格生成器错误：无法创建轮廓。
+*	Navigation Mesh Generator Error: Could not build regions.	导航网格生成器错误：无法构建区域。
+*	Navigation Mesh Generator Error: Could not build distance field.	导航网格生成器错误：无法构建距离场。
+*	Navigation Mesh Generator Error: Could not build detail mesh.	导航网格生成器错误：无法构建细节网格。
+*	Creating Quad Faces According to the Detailed Navigation Mesh	根据细节导航网格创建四边面
+*	Creating Triangulated Faces According to the Detailed Navigation Mesh	根据细节导航网格创建三角面
+*	Listed entities have been reverted according to their original prefabs.	列表中的实体已按其原始预制体还原。
+*	This operation can't be undone! Would you like to continue?	此操作无法撤销！确定继续吗？
+*	This prefab used in %d different scene. Would you like to continue?	此预制体被 %d 个不同场景使用。确定继续吗？
+*	Path with same name already exists and capacity exceeded.	同名路径已存在，且容量已超出限制。
+*	Invalid node index. Can't be zero or less and connection path's node count or more.	节点索引无效。索引必须大于零，且小于连接路径的节点数。
+*	Finding the Spawn Entity - Navigation Mesh Island Intersections	查找生成实体与导航网格孤岛的交点
+*	Looking for the Faces Having Heights Above 1.2 meters for Level 	查找指定层级中高度超过 1.2 米的面: 
+*	Terrain save - load test SUCCESSFUL. You can safely commit now.	地形保存与加载测试成功。现在可以安全提交。
+*	Last opened scene does not exist. Are you sure you opened a scene in edit mode?	上次打开的场景不存在。请确认曾在编辑模式中打开场景。
+*	Memory usage (%d mb) is higher than its expected value : %d mb	内存使用量 (%d mb) 高于预期值: %d mb
+*	Visibility activation operation for %d probes failed due to having too many visibility activate probes. Maximum limit is 4095.	%d 个探针的可见性激活操作失败，因为可见性激活探针过多。上限为 4095。
+*	Can not connect to the PRT data server path(defined at engine module ini). Please check your connection.	无法连接 PRT 数据服务器路径（在引擎模块 INI 中定义）。请检查连接。
+*	This scene has GI probes, but their edit data has not been loaded! Please make sure to load GI edit data to be able to rename a level! 	此场景包含 GI 探针，但未加载其编辑数据！重命名层级前，请先加载 GI 编辑数据！ 
+*	Please save your scene first, to be able to save your atmosphere to the scene!	将氛围保存到场景前，请先保存场景！
+*	Please check the above information and un-check all entities you do not want to revert. This operation cannot be undone.	请检查上方信息，并取消勾选不需要还原的实体。此操作无法撤销。
+*	<h3>Are you sure you want to delete package %1 ? This will also delete all other assets imported with this package.</h3>	<h3>确定删除资源包 %1 吗？与此资源包一起导入的其他所有资源也将被删除。</h3>
+*	<h3>Are you sure you want to delete folder %1 and all of its contents ?</h3>	<h3>确定删除文件夹 %1 及其所有内容吗？</h3>
+*	Unable to save cloth: Simulation mesh must have single lod mesh	无法保存布料：模拟网格必须只有一个 LOD 网格
+*	Unable to save cloth: Cannot find cooked simulation mesh	无法保存布料：找不到已预处理的模拟网格
+*	use t: for tags, s: for scripts, l: for levels, -l: -t: -s: for negatives	使用 t: 搜索标签、s: 搜索脚本、l: 搜索层级；使用 -l: -t: -s: 排除对应结果
+ModuleCaption	All Modules	所有模块
+ModuleCaption	AISceneEditor	AI 场景编辑器
+ModuleCaption	BirthAndDeath	生育与衰老
+ModuleCaption	Coop	联机合作
+ModuleCaption	CustomBattle	自定义战斗
+ModuleCaption	EditorChinese	编辑器汉化
+ModuleCaption	FastMode	快速模式
+ModuleCaption	ModMasterCheat	模组作弊工具
+ModuleCaption	Multiplayer	多人游戏
+ModuleCaption	Native	原生模块
+ModuleCaption	NavalDLC	海战扩展
+ModuleCaption	Sandbox	沙盒
+ModuleCaption	SandBoxCore	沙盒核心
+ModuleCaption	SikaOnline	Sika 联机
+ModuleCaption	StoryMode	剧情模式
+ModuleCaption	UIThumbnailExporter	界面缩略图导出
+ResourceFilter	Folder	文件夹
+ResourceFilter	Animation clip	动画片段
+ResourceFilter	Gpu particle	GPU 粒子
+ResourceFilter	Material	材质
+ResourceFilter	Meta mesh	复合网格
+ResourceFilter	Morph animation	变形动画
+ResourceFilter	Particle	粒子
+ResourceFilter	Physics Shape	物理形状
+ResourceFilter	Procedural vector field	程序化矢量场
+ResourceFilter	Shader	着色器
+ResourceFilter	Skeleton	骨架
+ResourceFilter	Skeleton animation	骨架动画
+ResourceFilter	Texture	纹理
+*	Dialog	对话框
+*	Unable to save texture: %1	无法保存纹理：%1
+*	Mip Level 	Mip 层级 
+*	Add Modulate Combined	添加调制混合
+*	Unable to save material: %1	无法保存材质：%1
+*	Show ragdoll capsules.	显示布娃娃碰撞胶囊体。
+*	Show bone names.	显示骨骼名称。
+*	Show bone indices.	显示骨骼索引。
+*	Bones are visible through objects in X-Ray mode.	X 光模式下可透过物体查看骨骼。
+*	Show bones.	显示骨骼。
+*	Show collision capsules.	显示碰撞胶囊体。
+*	Click to Enable/Disable ragdoll simulation.	点击启用或禁用布娃娃模拟。
+*	Stick bone model.	线段骨骼模型。
+*	Box bone model.	方盒骨骼模型。
+*	Octahedral bone model.	八面体骨骼模型。
+*	Twist Upper Limit	扭转上限
+*	Twist Lower Limit	扭转下限
+*	Twist Lock	锁定扭转
+*	<h3>Sphere count : %1</h3>	<h3>球体数量：%1</h3>
+*	<h3>Triangle mesh count : %1</h3>	<h3>三角网格数量：%1</h3>
+*	Unable to save body: %1	无法保存碰撞体：%1
+*	<h3>Capsule count : %1</h3>	<h3>胶囊体数量：%1</h3>
+*	Terrain Paint Layer: 	地形绘制图层： 
+*	Path Tracing	路径追踪
+*	Bounce Limit	反弹次数上限
+*	Number of samples	采样数量
+*	Reference Path Tracer	参考路径追踪器
+*	Show PT Result on Screen	在视口中显示路径追踪结果
+*	Path Trace SH to Pixels(third order)	将三阶球谐路径追踪结果转换为像素
+*	Path Trace SH to Pixels(second order)	将二阶球谐路径追踪结果转换为像素
+*	Path Trace	路径追踪
+*	Show Albedo	显示基础颜色
+*	Bake Direct Light For Path Trace	烘焙路径追踪的直接光照
+*	Resolution Multiplier	分辨率倍数
+*	Show SH pixels Result on Screen(third order)	在视口中显示三阶球谐像素结果
+*	Show SH pixels Result on Screen(second order)	在视口中显示二阶球谐像素结果
+*	Building Ray Casting Environment	正在构建射线投射环境
+*	Set Progress	设置进度
+*	Processing Flora Meshes	正在处理植被网格
+*	General Info	常规信息
+*	No probe instance	没有探针实例
+*	Scene Bake	场景烘焙
+*	Load From Local	从本地加载
+*	Save To Local	保存到本地
+*	Light Only Bake - Single Level	仅烘焙光照 — 单层级
+*	Update Ray Cast Scene	更新射线投射场景
+*	Probe Operations	探针操作
+*	Grid Width	网格宽度
+*	Grid Height	网格高度
+*	Show Probe Placement Grid	显示探针放置网格
+*	Selected Probe Parameters	所选探针参数
+*	Requires Visibility	需要可见性
+*	Full Bake - Single Level	完整烘焙 — 单层级
+*	Light Only Bake - All Level	仅烘焙光照 — 全部层级
+*	Full Bake - All Levels	完整烘焙 — 全部层级
+*	Bake Selected Probes	烘焙所选探针
+*	Auto Height Boundary	自动高度边界
+*	Copy Bake Level	复制烘焙层级
+*	Activate Probes Inside Particle Systems	激活粒子系统内部探针
+*	Activate Probes Inside Dynamic Meshes	激活动态网格内部探针
+*	Select Outer Border	选择外边界
+*	Poly Lasso	多边形套索
+*	Move Selection Up	向上移动所选项
+*	Move Selection Down	向下移动所选项
+*	Visibility Tools	可见性工具
+*	Show Active Probes	显示已激活探针
+*	Show Deactive Probes	显示未激活探针
+*	Show Visibility Probes	显示可见性探针
+*	Fallback Probe	备用探针
+*	Move To Grid Center	移至网格中心
+*	Selection Tools	选择工具
+*	Select Border	选择边界
+*	Select Inner Border	选择内边界
+*	Lasso Mode Off	套索模式关闭
+*	Confirm Load	确认加载
+*	Level To Show	显示的层级
+*	Show Probe Radius	显示探针半径
+*	Box Tool	方框工具
+*	Grid Helpers	网格辅助
+*	Alt Selects Bright Probes	按住 Alt 选择明亮探针
+*	Debug Tools	调试工具
+*	Lasso Mode On	套索模式开启
+*	Source Bake Level	源烘焙层级
+*	Target Bake Level	目标烘焙层级
+*	Processing the Polygon Areas	正在处理多边形区域
+*	Dividing the Crude Polygons	正在细分粗略多边形
+*	Level name is not valid	层级名称无效
+*	Scene name can not be empty!	场景名称不能为空！
+*	Level name cannot be "base"!	层级名称不能为 "base"！
+*	Scene already has a level with that name!	场景中已存在同名层级！
+*	Level Name:	层级名称：
+*	Scene inspector	场景属性面板
+*	Add New Label	添加新标签
+*	New label..	新建标签..
+*	Are you sure you want to delete level "%s"? You can NOT undo this!	确定删除层级 "%s" 吗？此操作无法撤销！
+*	GI edit data is not loaded!	尚未加载全局光照编辑数据！
+*	Make sure to save GI probes!	请务必保存全局光照探针！
+*	Check this for small scenes to make them open faster.	小型场景勾选此项可加快打开速度。
+*	Environment map is not ready yet	环境贴图尚未就绪
+*	No global environment map found	未找到全局环境贴图
+*	Please select a module path for your new atmosphere:	请选择新氛围的模块路径：
+*	180 degree Panaroma	180 度全景
+*	360 degree Panaroma	360 度全景
+*	The following entities will be reverted to prefab	以下实体将还原为预制体
+*	Rebuild Grid	重建网格
+*	Mock Volume Count	模拟体积数量
+*	Mock generation	模拟生成
+*	Include all bodies while generating	生成时包含全部碰撞体
+*	Includes child entities' physics bodies while generating volumes	生成体积时包含子实体的物理碰撞体
+*	Slice Volumes Vertically	垂直切分体积
+*	Keep Ship Symmetry	保持船体对称
+*	Volume Maximum Aspect Ratio	体积最大宽高比
+*	Only for vertical slicing.	仅适用于垂直切分。
+*	This shows floater volumes in 3D scene	在三维场景中显示浮力体积
+*	Will generate new volumes continuously and display for arranging parameters	持续生成新体积并显示，以便调整参数
+*	Display floater volumes	显示浮力体积
+*	Show Volumes' Center of Mass	显示体积质心
+*	Volumes Center of Mass	体积质心
+*	Floater Volume Width	浮力体积宽度
+*	Make Floaters Square	将浮力体积设为方形
+*	Minimum Volume Height Cutoff	体积高度最小截断值
+*	Floater Volume Depth	浮力体积深度
+*	Generate Volumes	生成体积
+*	Current Volume Count	当前体积数量
+*	Toggle Enable Physics	切换物理启用状态
+*	Auto Arrange Bridge Ramp Physics'	自动布置桥坡物理碰撞体'
+*	Animation Filter	动画筛选
+*	Face Animation	面部动画
+*	Override face animation	覆盖面部动画
+*	Control Value (0.000)	控制值 (0.000)
+*	Animation Control Mode	动画控制模式
+*	Morph Target	变形目标
+*	Atlas shading index	图集着色索引
+*	Target Frame	目标帧
+*	Blend Animation	混合动画
+*	Sequential Blend	顺序混合
+*	Blend Amount (50.00 %)	混合量 (50.00 %)
+*	Thigh Left	左大腿
+*	Foot Left	左脚
+*	Calf Left	左小腿
+*	Body parts	身体部位
+*	Hide Hands	隐藏手部
+*	Hide Body	隐藏身体
+*	Hide Feet	隐藏脚部
+*	Shoulder Left	左肩
+*	Upperarm Twist Left	左上臂扭转
+*	Upperarm Left	左上臂
+*	Forearm Left	左前臂
+*	Item Left	左手物品
+*	Hand Left	左手
+*	Thigh Right	右大腿
+*	Toe Left	左脚趾
+*	Foot Right	右脚
+*	Calf Right	右小腿
+*	Toe Right	右脚趾
+*	Upperarm Right	右上臂
+*	Shoulder Right	右肩
+*	Forearm Right	右前臂
+*	Upperarm Twist Right	右上臂扭转
+*	Hand Right	右手
+*	Item Right	右手物品
+*	Hide strap	隐藏背带
+*	Equip action left stance	左侧姿态装备动作
+*	Equip action	装备动作
+*	Unequip action left stance	左侧姿态卸装动作
+*	Unequip action	卸装动作
+*	Show holster when drawn	拔出武器时显示收纳部件
+*	Add Entity	添加实体
+*	Select Entity Model	选择实体模型
+*	Load Model Viewer Scene	加载模型查看器场景
+*	Save Model Viewer Scene	保存模型查看器场景
+*	Create override	创建覆盖项
+*	Select base clip	选择基础片段
+*	Animation source	动画来源
+*	Compute Reach	计算触及范围
+*	Randomization weight	随机权重
+*	Sound code	音效代码
+*	Step points	步点
+*	Facial animation id	面部动画 ID
+*	Voice code	语音代码
+*	Sample Rate	采样率
+*	Size in KB	大小（KB）
+*	Spine Lower	下脊柱
+*	Auto-Compute Param 1	自动计算参数 1
+*	Main Hand Item	主手物品
+*	Spine Upper	上脊柱
+*	Loading Type	加载类型
+*	Do not interpolate	不插值
+*	Clip usages	片段用途
+*	Do not optimize	不优化
+*	Bipedal movement and ik	双足移动与逆向运动学
+*	Add clip usage	添加片段用途
+*	Mount change	坐骑切换
+*	Quadrupedal movement	四足移动
+*	Blends with animation	与动画混合
+*	Blends with action	与动作混合
+*	Left hand pose	左手姿势
+*	Continue to action	继续至动作
+*	Combat parameter id	战斗参数 ID
+*	Right hand pose	右手姿势
+*	Blend out period	淡出时长
+*	Blend in period	淡入时长
+*	Unable to save animation clip package %1	无法保存动画片段资源包 %1
+*	Hand switch	手部切换
+*	Snapping duration 1	吸附时长 1
+*	Snapping duration 0	吸附时长 0
+*	Snapping start 1	吸附开始 1
+*	Snapping start 0	吸附开始 0
+*	Adjusting start 1	调整开始 1
+*	Adjusting start 0	调整开始 0
+*	Blend end progress	混合结束进度
+*	Blend start progress	混合开始进度
+*	Are you sure you want to delete this animation clip usage ?	确定删除此动画片段用途吗？
+*	Confirm deletion	确认删除
+*	Loop displacement	循环位移
+*	Animation clip inspector	动画片段属性面板
+*	Particle name	粒子名称
+*	Weapon displacement	武器位移
+*	Particle start progress	粒子开始进度
+*	Bone index	骨骼索引
+*	Local direction	局部方向
+*	Local position	局部位置
+*	Displacement end progress	位移结束进度
+*	Displacement vector	位移向量
+*	Pace switch limit max	步速切换上限
+*	Pace switch limit min	步速切换下限
+*	Scale blend end progress	缩放混合结束进度
+*	Scale blend start progress	缩放混合开始进度
+*	Switch back progress	切回进度
+*	Switch progress	切换进度
+*	Load when needed	需要时加载
+*	Always keep in memory	始终保留在内存
+*	Never load	从不加载
+*	Armor Type	护甲类型
+*	Load Saved Scene	加载已保存场景
+*	Show Ground	显示地面
+*	Animation Speed (1.0x)	动画速度 (1.0x)
+*	Remove Entity	移除实体
+*	Show Bones	显示骨骼
+*	Remove Frame	移除帧
+*	Remove Key	移除关键帧
+*	Add Key	添加关键帧
+*	Stop Clip	停止片段
+*	Partial Render	部分渲染
+*	Render Partial	渲染部分内容
+*	Render Clips	渲染片段
+*	Render All	渲染全部
+*	Add Clip	添加片段
+*	Convert Network Recording	转换网络录像
+*	Play All	播放全部
+*	Move Clip Down	下移片段
+*	Move Clip Up	上移片段
+*	Remove Clip	移除片段
+*	Render Clip	渲染片段
+*	Play Clip	播放片段
+*	End Time:	结束时间：
+*	Start Time:	开始时间：
+*	Conversion FrameRate:	转换帧率：
+*	Partial Render Preferences	部分渲染设置
+*	Conversion Preferences	转换设置
+*	DoF end distance	景深结束距离
+*	DoF focus distance	景深焦距
+*	DoF start distance	景深开始距离
+*	Exposure Amount	曝光量
+*	Render Path Camera Prop	渲染路径相机属性
+*	Path Edit Mode	路径编辑模式
+*	Camera Path Preview	相机路径预览
+*	Playing Speed	播放速度
+*	Clip Properties	片段属性
+*	Field of View	视野角度
+*	Local Position	局部位置
+*	Camera Params	相机参数
+*	Attach Preview to Path	将预览绑定到路径
+*	All Files (*.*)	所有文件 (*.*)
+*	Replay Files (*.REP)	回放文件 (*.REP)
+*	End Frame	结束帧
+*	Start Frame	开始帧
+*	Frame start must be smaller than frame end in clip "%s".	片段 "%s" 的开始帧必须小于结束帧。
+*	No clips selected.	未选择片段。
+*	Replay Files (*.rec)	回放文件 (*.rec)
+*	Rendering Progress	渲染进度
+*	Do not Cancel	继续操作
+*	Do you want to save your current replay scene ?	是否保存当前回放场景？
+*	Jump lod distance	LOD 切换距离
+*	Show Scaler	显示缩放控件
+*	Select Save Path	选择保存路径
+*	Unable to save meta mesh: %1	无法保存组合网格：%1
+*	Quad bias	四边形偏移
+*	Quad scale	四边形缩放
+*	Skew by particle velocity limit	按粒子速度倾斜的上限
+*	Skew by particle velocity coef	按粒子速度倾斜的系数
+*	Valid emission check duration	有效发射检查时长
+*	Emission velocity x	发射速度 X
+*	Spawner shape	生成器形状
+*	Inherit emitter velocity limit	继承发射器速度的上限
+*	Inherit emitter velocity	继承发射器速度
+*	Radial emission velocity	径向发射速度
+*	Emission velocity z	发射速度 Z
+*	Specular transparency resistance	高光透明阻力
+*	Fadeout coef	淡出系数
+*	Normal by velocity multiplier	按速度计算法线的倍数
+*	Normal by velocity	按速度计算法线
+*	Select random sprite	随机选择精灵图
+*	Sprite frame count	精灵图帧数
+*	Scale wrt emitter velocity limit	按发射器速度缩放的上限
+*	Scale wrt emitter velocity	按发射器速度缩放
+*	Spherical normals	球面法线
+*	Sort by view distance	按观察距离排序
+*	Random shading direction	随机着色方向
+*	Use point lights	使用点光源
+*	Scene update coef	场景更新系数
+*	Dummy Collision Particles	辅助碰撞粒子
+*	Bending stiffness	弯曲刚度
+*	Shearing stiffness	剪切刚度
+*	Anchor stiffness	锚点刚度
+*	Stretching stiffness	拉伸刚度
+*	Air drag	空气阻力
+*	Linear velocity multiplier	线速度倍数
+*	Max linear velocity	最大线速度
+*	do not use smooth lod	不使用平滑 LOD
+*	align with ground	与地面对齐
+*	point up	朝上
+*	Flora Kind Name: 	植被类型名称： 
+*	fading out	淡出
+*	no shadows	不投射阴影
+*	generate billboard atlas	生成公告板图集
+*	align with slope	与坡面对齐
+*	enable mirroring	启用镜像
+*	use t: for tags, s: for scripts, l: for levels	使用 t: 搜索标签、s: 搜索脚本、l: 搜索层级
+*	<b>Up axis :</b> x<br>	<b>向上轴：</b> x<br>
+*	<b>Coord. system :</b> Right handed<br>	<b>坐标系：</b> 右手系<br>
+*	<b>Up axis :</b> y<br>	<b>向上轴：</b> y<br>
+*	<b>Up axis :</b> z<br>	<b>向上轴：</b> z<br>
+*	<b>Up axis :</b> unknown<br>	<b>向上轴：</b> 未知<br>
+*	<b>Coord. system :</b> Left handed<br>	<b>坐标系：</b> 左手系<br>
+*	Start Frame of the Clip	片段开始帧
+*	End Frame of the Clip	片段结束帧
+*	Start Frame of the Workspace	工作区开始帧
+*	End Frame of the Workspace	工作区结束帧
+*	Add Component	添加组件
+*	Override path placement visibility levels	覆盖路径放置可见性层级
+*	Gpu particle system	GPU 粒子系统
+*	Particle system	粒子系统
+*	Scale Factor	缩放系数
+*	Mesh Exporter	网格导出器
+*	Select Export Directory	选择导出目录
+*	Please select object(s)	请选择对象
+*	Please enter file name	请输入文件名
+*	Export as Obj	导出为 OBJ
+*	Material Template Library(*.mtl)	材质模板库 (*.mtl)
+*	Select File	选择文件
+*	Export Materials(.mtl)	导出材质 (.mtl)
+*	Set Up Vector As y	将向上向量设为 Y
+*	Export all lods	导出全部 LOD
+*	Select lod	选择 LOD
+*	Export Mesh	导出网格
+*	Please select an export type	请选择导出类型
+*	Show in Explorer	在文件资源管理器中显示
+*	Change source file	更改源文件
+*	Find in Resource Browser	在资源浏览器中查找
+*	Please select a module path for your new preset:	请选择新预设的模块路径：
+*	Select an old preset	选择已有预设
+*	Save as a new preset	另存为新预设
+*	Ease Out	缓出
+*	Ease In-Out	缓入缓出
+*	Ease In	缓入
+*	Start Mission As	启动任务方式
+*	visibility Window	可见性窗口
+*	You are about to save an old prefab	即将保存已有预制体
+*	Please select a module path for the new prefab:	请选择新预制体的模块路径：
+*	You are about to save a new prefab	即将保存新预制体
+*	Please Enter a Name for the New Prefabs File	请输入新预制体文件的名称
+*	File to be added already exists!	要添加的文件已经存在！
+*	File Name: 	文件名： 
+*	Quadratic Hermite	二次 Hermite 插值
+*	Weld Threshold Distance: 	焊接阈值距离： 
+*	Removing the Unreachable Islands...	正在移除不可到达的孤岛...
+*	Looking for the Faces Having Heights Above 1.2 meters	正在查找高度超过 1.2 米的面
+*	Nav. Mesh Prefab name: 	导航网格预制体名称： 
+*	Max Walkable Slope 	最大可行走坡度 
+*	Removing the Unreachable Faces	正在移除不可到达的面
+*	Page No (100 prefabs per page): 	页码（每页 100 个预制体）： 
+*	Undo Stack Size: (0 to disable undo) 	撤销栈大小（0 表示禁用撤销）： 
+*	%1 items shown	显示 %1 项
+QtStandard	OK	确定
+QtStandard	Save	保存
+QtStandard	Save All	全部保存
+QtStandard	Open	打开
+QtStandard	&Yes	是(&Y)
+QtStandard	Yes to &All	全部选是(&A)
+QtStandard	&No	否(&N)
+QtStandard	N&o to All	全部选否(&O)
+QtStandard	Abort	中止
+QtStandard	Retry	重试
+QtStandard	Ignore	忽略
+QtStandard	Close	关闭
+QtStandard	Cancel	取消
+QtStandard	Discard	放弃
+QtStandard	Help	帮助
+QtStandard	Apply	应用
+QtStandard	Reset	重置
+QtStandard	Restore Defaults	恢复默认值
+QtStandard	&OK	确定(&O)
+QtStandard	&Save	保存(&S)
+QtStandard	&Open	打开(&O)
+QtStandard	&Close	关闭(&C)
+QtStandard	&Help	帮助(&H)
+QtStandard	&Next	下一步(&N)
+QtStandard	&Finish	完成(&F)
+QtStandard	Select All	全选
+QtStandard	Look in:	查找位置：
+QtStandard	Files of type:	文件类型：
+QtStandard	Directory:	目录：
+QtStandard	Select Color	选择颜色
+QtStandard	&Basic colors	基本颜色(&B)
+QtStandard	&Custom colors	自定义颜色(&C)
+QtStandard	&Add to Custom Colors	添加到自定义颜色(&A)
+QtStandard	&Pick Screen Color	拾取屏幕颜色(&P)
+QtStandard	&Red:	红(&R)：
+QtStandard	&Green:	绿(&G)：
+QtStandard	Bl&ue:	蓝(&U)：
+QtStandard	A&lpha channel:	透明通道(&L)：
+QtStandard	&Sat:	饱和度(&S)：
+QtStandard	&Val:	明度(&V)：
+QtStandard	&New Folder	新建文件夹(&N)
+QtStandard	Parent Directory	上级目录
+QtStandard	Go to the parent directory	转到上级目录
+QtStandard	Create New Folder	新建文件夹
+QtStandard	Create a New Folder	创建新文件夹
+QtStandard	List View	列表视图
+QtStandard	Detail View	详细视图
+QtStandard	Find Directory	查找目录
+QtStandard	%1\nDirectory not found.\nPlease verify the correct directory name was given.	%1\n未找到目录。\n请确认目录名称正确。
+QtStandard	%1\nFile not found.\nPlease verify the correct file name was given.	%1\n未找到文件。\n请确认文件名称正确。
+QtStandard	%1 already exists.\nDo you want to replace it?	%1 已经存在。\n是否替换？
+QtStandard	New Folder	新建文件夹
+QtStandard	Could not delete directory.	无法删除目录。
+PropertyLabel	ActionSetSuffix	动作集后缀
+PropertyLabel	ActionSpeed	动作速度
+PropertyLabel	ActionStringId	动作字符串 ID
+PropertyLabel	ActionTextId	动作文本 ID
+PropertyLabel	ActivateDebugUIEditor	在编辑器中启用调试界面
+PropertyLabel	ActivateExtraColliders	启用额外碰撞体
+PropertyLabel	ActivatePairs	启用配对动作
+PropertyLabel	ActivatorAgentTags	触发角色标签
+PropertyLabel	Active	启用
+PropertyLabel	AddOnDeployTag	部署时添加的标签
+PropertyLabel	All Fire Mode	全部起火模式
+PropertyLabel	Alpha	透明度
+PropertyLabel	AlphaTestValue	透明度测试阈值
+PropertyLabel	AmbientLightBlue	环境光蓝色分量
+PropertyLabel	AmbientLightGreen	环境光绿色分量
+PropertyLabel	AmbientLightIntensity	环境光强度
+PropertyLabel	AmbientLightRed	环境光红色分量
+PropertyLabel	AmbientLightStrength	环境光强度系数
+PropertyLabel	AmmoPickUpTag	弹药拾取点标签
+PropertyLabel	Angle	角度
+PropertyLabel	AngularFrictionMultiplier	角运动摩擦倍率
+PropertyLabel	AnimationHeightDifference	动画高度差
+PropertyLabel	AnimationName	动画名称
+PropertyLabel	AnimationProgress	动画进度
+PropertyLabel	AreaIndex	区域索引
+PropertyLabel	AreaRadius	区域半径
+PropertyLabel	ArriveAction	到达动作
+PropertyLabel	AtmosphereSimulationEnabled	启用大气模拟
+PropertyLabel	AttachedPrefabOffset	附加预制体偏移
+PropertyLabel	AttachmentOffset	附件偏移
+PropertyLabel	AttackerTag	攻方标签
+PropertyLabel	AutoEquipWeaponsOnUseStopped	停止使用时自动装备武器
+PropertyLabel	AutoLoop	自动循环
+PropertyLabel	AutoOpen	自动开启
+PropertyLabel	AutoSheathWeapons	自动收起武器
+PropertyLabel	AutoStart	自动开始
+PropertyLabel	AutoWieldWeapons	自动拔出武器
+PropertyLabel	BallistaShootingSpeed	弩炮射击速度
+PropertyLabel	BannerTagToUseForAddedPrefab	附加预制体使用的旗帜标签
+PropertyLabel	BarrierLength	障碍长度
+PropertyLabel	BarrierTagToRemove	要移除的障碍标签
+PropertyLabel	BattleSide	战斗阵营
+PropertyLabel	BattlementDestroyedParticle	城垛破坏粒子效果
+PropertyLabel	BeginKey	起始关键帧
+PropertyLabel	BehaveLikeShip	按船只方式模拟
+PropertyLabel	BodyFireAnimation	主体发射动画
+PropertyLabel	BodyPropertiesString	体型属性字符串
+PropertyLabel	BodySetUpAnimation	主体准备动画
+PropertyLabel	BodyTag	主体标签
+PropertyLabel	BoltLife	弩箭存续时间
+PropertyLabel	BoltSpeed	弩箭速度
+PropertyLabel	BoneIndex	骨骼索引
+PropertyLabel	BottomReleaseAngleRestriction	下方释放角度限制
+PropertyLabel	BridgeNavMeshID_1	桥面导航网格 ID 1
+PropertyLabel	BridgeNavMeshID_2	桥面导航网格 ID 2
+PropertyLabel	Burning Animation Duration	燃烧动画时长
+PropertyLabel	CameraJumpPosition	镜头跳转位置
+PropertyLabel	CameraJumpRotation	镜头跳转旋转
+PropertyLabel	CanBeDestroyedInitially	初始允许被摧毁
+PropertyLabel	CanFly	允许飞行
+PropertyLabel	Capture Flag Bottom Rope Position	占旗动画绳索底部位置
+PropertyLabel	Center of Mass Height	重心高度
+PropertyLabel	ChairType	座位类型
+PropertyLabel	ChangeAmount	变化量
+PropertyLabel	ChangeSpeed	变化速度
+PropertyLabel	CheckPositions	检查位置
+PropertyLabel	CheckToggle	切换检查
+PropertyLabel	ClanStringId	家族字符串 ID
+PropertyLabel	ClosingAnimationName	关闭动画名称
+PropertyLabel	CollisionBodyTag	碰撞体标签
+PropertyLabel	ColorGradeEnabled	启用色彩分级
+PropertyLabel	ComputeAndSaveSettlementDistanceCache	计算并保存聚落距离缓存
+PropertyLabel	ComputeGivenItemRange	计算指定物品射程
+PropertyLabel	ContinuousDriftSpeed	持续漂移速度
+PropertyLabel	CostAddition	额外费用
+PropertyLabel	CreateLevel1	创建等级 1
+PropertyLabel	CreateLevel2	创建等级 2
+PropertyLabel	CreateLevel3	创建等级 3
+PropertyLabel	DamageMultiplier	伤害倍率
+PropertyLabel	Damping	阻尼
+PropertyLabel	Default Rope Length	默认绳索长度
+PropertyLabel	DefenderTag	守方标签
+PropertyLabel	Delay	延迟
+PropertyLabel	DeleteLevel1	删除等级 1
+PropertyLabel	DeleteLevel2	删除等级 2
+PropertyLabel	DeleteLevel3	删除等级 3
+PropertyLabel	DescriptionStringId	描述字符串 ID
+PropertyLabel	DescriptionTextId	描述文本 ID
+PropertyLabel	DestroyAnimationName	摧毁动画名称
+PropertyLabel	DestroyOnAnyHit	任意命中即可摧毁
+PropertyLabel	DestroyedByStoneOnly	仅可被石弹摧毁
+PropertyLabel	DestructedPrefabName	摧毁后预制体名称
+PropertyLabel	DestructionStates	破坏状态
+PropertyLabel	DiffuseTexture	漫反射贴图
+PropertyLabel	DirectLightBlue	直射光蓝色分量
+PropertyLabel	DirectLightGreen	直射光绿色分量
+PropertyLabel	DirectLightIntensity	直射光强度
+PropertyLabel	DirectLightRed	直射光红色分量
+PropertyLabel	DirectionRestrictionDegree	方向限制角度
+PropertyLabel	DisableFaceWithId	禁用导航面 ID
+PropertyLabel	DisableFaceWithIdForAnimals	对动物禁用导航面 ID
+PropertyLabel	DisableWandering	禁止漫游
+PropertyLabel	DisabledNavMeshID	禁用的导航网格 ID
+PropertyLabel	DistanceBetweenShips	船只间距
+PropertyLabel	DistanceRandomizationBetweenArcs	弧之间的随机距离
+PropertyLabel	DistanceRandomizationOnArcs	弧上的随机距离
+PropertyLabel	DitchNavMeshID1	壕沟导航网格 ID 1
+PropertyLabel	DitchNavMeshID2	壕沟导航网格 ID 2
+PropertyLabel	DitchNavMeshID_1	壕沟导航网格 ID 1
+PropertyLabel	DitchNavMeshID_2	壕沟导航网格 ID 2
+PropertyLabel	DownStateRotationDegree	放下状态旋转角度
+PropertyLabel	DrawPath	绘制路径
+PropertyLabel	Drink	喝饮品
+PropertyLabel	DrinkLeftHandItem	饮用动作左手物品
+PropertyLabel	DrinkLoopAction	饮用循环动作
+PropertyLabel	DrinkPairLoopAction	配对饮用循环动作
+PropertyLabel	DrinkRightHandItem	饮用动作右手物品
+PropertyLabel	Eat	吃食物
+PropertyLabel	EatLeftHandItem	进食动作左手物品
+PropertyLabel	EatLoopAction	进食循环动作
+PropertyLabel	EatPairLoopAction	配对进食循环动作
+PropertyLabel	EatRightHandItem	进食动作右手物品
+PropertyLabel	Editor Only Level Selection	编辑器等级选择
+PropertyLabel	Editor Only Ship Health	编辑器船只生命值
+PropertyLabel	EnableAutoGhostMovement	启用自动预览移动
+PropertyLabel	Enabled	启用
+PropertyLabel	End Rope Length	末端绳索长度
+PropertyLabel	EndKey	结束关键帧
+PropertyLabel	EntityName	实体名称
+PropertyLabel	EventId	事件 ID
+PropertyLabel	ExtraCollisionObjectTagLeft	左侧额外碰撞对象标签
+PropertyLabel	ExtraCollisionObjectTagRight	右侧额外碰撞对象标签
+PropertyLabel	Factor Color	调制颜色
+PropertyLabel	Fire Start Random Count	起火随机数量
+PropertyLabel	FlagIndex	旗帜索引
+PropertyLabel	Flatness_X	X 轴扁平度
+PropertyLabel	Flatness_Y	Y 轴扁平度
+PropertyLabel	Flatness_Z	Z 轴扁平度
+PropertyLabel	FloatingForceMultiplier	浮力倍率
+PropertyLabel	Focus	射击目标类型
+PropertyLabel	Fold Free Bone Reset Duration	收帆自由骨骼重置时长
+PropertyLabel	Fold Sail Duration	收帆时长
+PropertyLabel	Fold Sail Step Multiplier	收帆步进倍率
+PropertyLabel	Folded Sail Transition Duration	收起船帆过渡时长
+PropertyLabel	Force Wetness Decal To Full	将湿润贴花设为满值
+PropertyLabel	ForwardDistanceToPivotPoint	相对轴心的前向距离
+PropertyLabel	FrontStandingPointTag	前方站立点标签
+PropertyLabel	GateHandleIdleAnimation	城门把手待机动画
+PropertyLabel	GateNavMeshId	城门导航网格 ID
+PropertyLabel	GateOpenTag	城门打开标签
+PropertyLabel	GateTag	城门标签
+PropertyLabel	GateTrembleAnimation	城门震动动画
+PropertyLabel	GhostEntityMove	移动预览实体
+PropertyLabel	GhostEntitySpeedMultiplier	预览实体速度倍率
+PropertyLabel	GivenItemID	指定物品 ID
+PropertyLabel	GroundGenericNavMeshID	地面通用导航网格 ID
+PropertyLabel	GroundToBridgeNavMeshID_1	地面到桥面的导航网格 ID 1
+PropertyLabel	GroundToBridgeNavMeshID_2	地面到桥面的导航网格 ID 2
+PropertyLabel	GroundToSoilNavMeshID1	地面到土坡的导航网格 ID 1
+PropertyLabel	GroundToSoilNavMeshID2	地面到土坡的导航网格 ID 2
+PropertyLabel	GroupId	分组 ID
+PropertyLabel	HandleTag	把手标签
+PropertyLabel	HasMount	配有坐骑
+PropertyLabel	HasRecentlyBeenRechecked	最近已重新检查
+PropertyLabel	HeavyHitParticlesTag	重击粒子效果标签
+PropertyLabel	HeavyHitParticlesThreshold	重击粒子效果阈值
+PropertyLabel	HitAnimationName	受击动画名称
+PropertyLabel	HitMeleeAnimationName	近战受击动画名称
+PropertyLabel	HorizontalDirectionRestriction	水平方向限制
+PropertyLabel	HorseAnimationProgress	马匹动画进度
+PropertyLabel	Hull Water Simulation Resolution Scale	船体水模拟分辨率倍率
+PropertyLabel	Hull Water Splash Point Initial Offset	船体溅水点初始偏移
+PropertyLabel	Hull Water Splash Point Speed Multiplier	船体溅水点速度倍率
+PropertyLabel	Hull Water Splash Water Multiplier	船体溅水量倍率
+PropertyLabel	IdleActionName	待机动作名称
+PropertyLabel	IdleAnimation	待机动画
+PropertyLabel	IdleEmptyAnimation	空弹药待机动画
+PropertyLabel	IdleWithAmmoAnimation	有弹药待机动画
+PropertyLabel	IndestructibleMerlonsTag	不可摧毁城垛标签
+PropertyLabel	Index	索引
+PropertyLabel	InitialAction	初始动作
+PropertyLabel	InitialActivationTime	初始激活时间
+PropertyLabel	InitialAnimationClip	初始动画片段
+PropertyLabel	InitialAnimationContinueClip	初始续接动画片段
+PropertyLabel	InitialBodyPart	初始身体部位
+PropertyLabel	InitialFaceAnimCode	初始面部动画代码
+PropertyLabel	InitialFadeOut	初始淡出
+PropertyLabel	InitialInterpolation	初始插值方式
+PropertyLabel	InitialItem	初始物品
+PropertyLabel	InitialPath	初始路径
+PropertyLabel	InitialPathDuration	初始路径时长
+PropertyLabel	InitialPathStartTime	初始路径开始时间
+PropertyLabel	InitialSound	初始声音
+PropertyLabel	InitialWaitPositionTag	初始等待位置标签
+PropertyLabel	InnerRadius	内半径
+PropertyLabel	Is Fixed	固定
+PropertyLabel	IsBoltEnabled	启用弩箭
+PropertyLabel	IsEditorDebugRingVisible	显示编辑器调试圆环
+PropertyLabel	IsInfiniteWaitPoint	无限等待点
+PropertyLabel	IsLeave	离开点
+PropertyLabel	IsMissionExit	任务出口
+PropertyLabel	IsRandomizationEnabled	启用随机化
+PropertyLabel	IsShipVisualizationEnabled	显示船只可视化
+PropertyLabel	IsVisualizationEnabled	启用可视化
+PropertyLabel	IsWeaponWielded	武器已拔出
+PropertyLabel	Is_Dark_Light	暗光模式
+PropertyLabel	KeepOldVisibility	保留原有可见性
+PropertyLabel	Knob Color	系缆件颜色
+PropertyLabel	Knob Type	系缆件类型
+PropertyLabel	LadderPushTreshold	推倒云梯阈值
+PropertyLabel	LadderPushTresholdForOneAgent	单人推倒云梯阈值
+PropertyLabel	Lateen Roll Change Animation Duration	三角帆翻转动画时长
+PropertyLabel	Lateen Roll Change Animation Step Multiplier	三角帆翻转动画步进倍率
+PropertyLabel	Lateen Roll Change Degree Limit	三角帆翻转角度限制
+PropertyLabel	Lateen Roll Change Yard Shift Acceleration	三角帆翻转帆桁位移加速度
+PropertyLabel	Lateen Roll Change Yard Shift Duration	三角帆翻转帆桁位移时长
+PropertyLabel	Lateen Roll Change Yard Shift Start	三角帆翻转帆桁位移起点
+PropertyLabel	Lateen Roll Degrees	三角帆翻转角度
+PropertyLabel	Lateen Yard Shift	三角帆帆桁位移
+PropertyLabel	LeaveAction	离开动作
+PropertyLabel	LeftDoorBoneName	左门骨骼名称
+PropertyLabel	LeftHandItem	左手物品
+PropertyLabel	LeftHandItemBone	左手物品骨骼
+PropertyLabel	LeftHandWieldedItem	左手持握物品
+PropertyLabel	LeftStandingPointTag	左侧站立点标签
+PropertyLabel	LightIntensity	光照强度
+PropertyLabel	LightTravelRadius	光照移动半径
+PropertyLabel	LightningRate	闪电频率
+PropertyLabel	LinearFrictionMultiplierBackward	向后线性摩擦倍率
+PropertyLabel	LinearFrictionMultiplierDown	向下线性摩擦倍率
+PropertyLabel	LinearFrictionMultiplierForward	向前线性摩擦倍率
+PropertyLabel	LinearFrictionMultiplierLeft	向左线性摩擦倍率
+PropertyLabel	LinearFrictionMultiplierRight	向右线性摩擦倍率
+PropertyLabel	LinearFrictionMultiplierUp	向上线性摩擦倍率
+PropertyLabel	LoadAmmoBeginActionName	装填开始动作名称
+PropertyLabel	LoadAmmoEndActionName	装填结束动作名称
+PropertyLabel	LookAtEntity	注视目标实体
+PropertyLabel	LoopAction	循环动作
+PropertyLabel	LoopStartAction	循环开始动作
+PropertyLabel	Loose Amount	松弛量
+PropertyLabel	LordName	领主名称
+PropertyLabel	ManagedNavigationFaceAlternateID1	托管导航面备用 ID 1
+PropertyLabel	ManagedNavigationFaceAlternateID2	托管导航面备用 ID 2
+PropertyLabel	ManagedNavigationFaceId	托管导航面 ID
+PropertyLabel	MangonelAimAnimation	投石机瞄准动画
+PropertyLabel	MangonelBodyFire	投石机主体发射动画
+PropertyLabel	MangonelBodyReload	投石机主体装填动画
+PropertyLabel	MangonelBodySkeleton	投石机主体骨架
+PropertyLabel	MangonelRopeFire	投石机绳索发射动画
+PropertyLabel	MangonelRopeReload	投石机绳索装填动画
+PropertyLabel	MarkerPrefabName	标记预制体名称
+PropertyLabel	MaskTexture	遮罩贴图
+PropertyLabel	Mass	质量
+PropertyLabel	MaterialName	材质名称
+PropertyLabel	Max Fire Progress For Light	光照对应的最大燃烧进度
+PropertyLabel	Max Light Intensity	最大光照强度
+PropertyLabel	MaxHitPoint	最大生命值
+PropertyLabel	MaxSpeed	最大速度
+PropertyLabel	MaxWaitInSeconds	最长等待时间（秒）
+PropertyLabel	MaximumNumberOfShips	最大船只数量
+PropertyLabel	Min Fire Progress For Light	光照对应的最小燃烧进度
+PropertyLabel	MinSpeed	最小速度
+PropertyLabel	MinUserToStartInteraction	开始交互的最少使用者人数
+PropertyLabel	MinWaitinSeconds	最短等待时间（秒）
+PropertyLabel	MissileItemID	投射物物品 ID
+PropertyLabel	MissionShipId	任务船只 ID
+PropertyLabel	Moment Of Inertia	转动惯量
+PropertyLabel	MoveAxisX	沿 X 轴移动
+PropertyLabel	MoveAxisY	沿 Y 轴移动
+PropertyLabel	MoveAxisZ	沿 Z 轴移动
+PropertyLabel	MoveDistance	移动距离
+PropertyLabel	MoveSpeed	移动速度
+PropertyLabel	Movement Particle Height Offset	航行粒子高度偏移
+PropertyLabel	Movement Particle Side Speed Vector	航行粒子侧向速度向量
+PropertyLabel	Movement Particle Surface Distance Offset	航行粒子水面距离偏移
+PropertyLabel	Movement Particle Type	航行粒子类型
+PropertyLabel	MultipleProjectileCount	多投射物数量
+PropertyLabel	NameStringId	名称字符串 ID
+PropertyLabel	NavMeshIdToDisableOnDestination	到达目的地时禁用的导航网格 ID
+PropertyLabel	NavMeshPrefabName	导航网格预制体名称
+PropertyLabel	NavelTag	弩炮枢轴标签
+PropertyLabel	NavigationMeshId	导航网格 ID
+PropertyLabel	NavigationMeshIdToDisableOnOpen	打开时禁用的导航网格 ID
+PropertyLabel	NearTable	靠近桌子
+PropertyLabel	NearTableLoopAction	靠桌循环动作
+PropertyLabel	NearTablePairLoopAction	配对靠桌循环动作
+PropertyLabel	NegativeAction	负向动作
+PropertyLabel	NegativeActivationTime	负向激活时间
+PropertyLabel	NegativeAnimationClip	负向动画片段
+PropertyLabel	NegativeAnimationContinueClip	负向续接动画片段
+PropertyLabel	NegativeBodyPart	负向身体部位
+PropertyLabel	NegativeFaceAnimCode	负向面部动画代码
+PropertyLabel	NegativeFadeOut	负向淡出
+PropertyLabel	NegativeInterpolation	负向插值方式
+PropertyLabel	NegativeItem	负向物品
+PropertyLabel	NegativePath	负向路径
+PropertyLabel	NegativePathDuration	负向路径时长
+PropertyLabel	NegativePathStartTime	负向路径开始时间
+PropertyLabel	NegativeSound	负向声音
+PropertyLabel	Node Index	节点索引
+PropertyLabel	NormalTexture	法线贴图
+PropertyLabel	Normalized Location wrt Rope	沿绳索的归一化位置
+PropertyLabel	NumberOfArcs	弧数量
+PropertyLabel	OnWallNavMeshId	城墙上导航网格 ID
+PropertyLabel	OpeningAnimationName	打开动画名称
+PropertyLabel	OuterRadius	外半径
+PropertyLabel	OwningTeam	所属队伍
+PropertyLabel	PairEntity	配对实体
+PropertyLabel	PairLoopStartAction	配对循环开始动作
+PropertyLabel	Parameter	参数
+PropertyLabel	ParticleEffectOnDestroy	摧毁时粒子效果
+PropertyLabel	PassHitOnToParent	将命中传递给父实体
+PropertyLabel	PathEntityName	路径实体名称
+PropertyLabel	PatrollingSpeed	巡逻速度
+PropertyLabel	PhaseNumber	阶段编号
+PropertyLabel	PickUpAmmoEndActionName	拾取弹药结束动作名称
+PropertyLabel	PickUpAmmoStartActionName	拾取弹药开始动作名称
+PropertyLabel	PilotStandingPointTag	驾驶员站立点标签
+PropertyLabel	Place Cloth Fragments	放置帆布碎片
+PropertyLabel	Place Knobs	放置系缆件
+PropertyLabel	PlaceAmmoEndActionName	放置弹药结束动作名称
+PropertyLabel	PlaceAmmoStartActionName	放置弹药开始动作名称
+PropertyLabel	PlankHitAnimationName	木板受击动画名称
+PropertyLabel	PoseAction	姿势动作
+PropertyLabel	PoseActionForHorse	马匹姿势动作
+PropertyLabel	PositiveAction	正向动作
+PropertyLabel	PositiveActivationTime	正向激活时间
+PropertyLabel	PositiveAnimationClip	正向动画片段
+PropertyLabel	PositiveAnimationContinueClip	正向续接动画片段
+PropertyLabel	PositiveBodyPart	正向身体部位
+PropertyLabel	PositiveFaceAnimCode	正向面部动画代码
+PropertyLabel	PositiveFadeOut	正向淡出
+PropertyLabel	PositiveInterpolation	正向插值方式
+PropertyLabel	PositiveItem	正向物品
+PropertyLabel	PositivePath	正向路径
+PropertyLabel	PositivePathDuration	正向路径时长
+PropertyLabel	PositivePathStartTime	正向路径开始时间
+PropertyLabel	PositiveSound	正向声音
+PropertyLabel	PrefabBone	预制体骨骼
+PropertyLabel	PrefabItem	预制体物品
+PropertyLabel	Preview	预览
+PropertyLabel	PreviewRotateObject	预览旋转对象
+PropertyLabel	ProjectileBoneName	投射物骨骼名称
+PropertyLabel	ProjectileSpeed	投射物速度
+PropertyLabel	PushBackAnimation	推回动画
+PropertyLabel	PushBackAnimationWithoutRootBone	不含根骨骼的推回动画
+PropertyLabel	PushForkItemID	推叉物品 ID
+PropertyLabel	Radius	半径
+PropertyLabel	RaiseAnimation	升起动画
+PropertyLabel	RaiseAnimationWithoutRootBone	不含根骨骼的升起动画
+PropertyLabel	Ram Debris Color	冲车碎片颜色
+PropertyLabel	RampRotationDegree	坡道旋转角度
+PropertyLabel	RangedWeaponValueMultiplier	远程武器数值倍率
+PropertyLabel	Re-render Depth Texture	重新渲染深度贴图
+PropertyLabel	ReferenceEntityTag	参考实体标签
+PropertyLabel	RefreshVisualization	刷新可视化
+PropertyLabel	ReinforcementAllyGroupId	友军增援分组 ID
+PropertyLabel	RelatedShipNavmeshOffset	关联船只导航网格偏移
+PropertyLabel	Reload1ActionName	第一阶段装填动作名称
+PropertyLabel	Reload2ActionName	第二阶段装填动作名称
+PropertyLabel	Reload2IdleActionName	第二阶段装填待机动作名称
+PropertyLabel	ReloadActionName	装填动作名称
+PropertyLabel	RemoveOnDeployTag	部署时移除的标签
+PropertyLabel	Reset	重置
+PropertyLabel	Reset In-Hull Water	重置船体内积水
+PropertyLabel	Reset Simulation	重置模拟
+PropertyLabel	Reset Water Simulation Bounding Box	重置水模拟包围盒
+PropertyLabel	Restart	重新开始
+PropertyLabel	RightDoorBoneName	右门骨骼名称
+PropertyLabel	RightHandItem	右手物品
+PropertyLabel	RightHandItemBone	右手物品骨骼
+PropertyLabel	RightHandWieldedItem	右手持握物品
+PropertyLabel	RightStandingPointTag	右侧站立点标签
+PropertyLabel	Rope Connection Max Distance	绳索连接最大距离
+PropertyLabel	RopeFireAnimation	绳索发射动画
+PropertyLabel	RopeSetUpAnimation	绳索准备动画
+PropertyLabel	RotateAngle	旋转角度
+PropertyLabel	RotateLeftActionName	向左旋转动作名称
+PropertyLabel	RotateRightActionName	向右旋转动作名称
+PropertyLabel	Rotation	旋转
+PropertyLabel	RotationAxis	旋转轴
+PropertyLabel	RotationSpeed	旋转速度
+PropertyLabel	SDF Texture	有符号距离场贴图（SDF）
+PropertyLabel	Sail Type	船帆类型
+PropertyLabel	SailColors	船帆颜色
+PropertyLabel	SavePositions	保存位置
+PropertyLabel	Scale	缩放
+PropertyLabel	SeasonTimeFactor	季节时间系数
+PropertyLabel	Segment Index	绳段索引
+PropertyLabel	SelectEntitiesWithoutLevel	选择未设等级的实体
+PropertyLabel	SelectFaultyEntities	选择有问题的实体
+PropertyLabel	Set Colors	设置颜色
+PropertyLabel	SetCurrentCameraTransform	设置当前镜头变换
+PropertyLabel	Ship Hull Height Type	船体高度类型
+PropertyLabel	ShipScaleFactor	船只缩放系数
+PropertyLabel	ShootActionName	射击动作名称
+PropertyLabel	ShootArrow	发射箭矢
+PropertyLabel	ShouldUpdateSoundPos	更新声音位置
+PropertyLabel	Show Hull Water Debug Panel	显示船体水模拟调试面板
+PropertyLabel	Show Movement Particles	显示航行粒子
+PropertyLabel	Show Splash Particles	显示溅水粒子
+PropertyLabel	Show Water Balance Plane	显示水量平衡平面
+PropertyLabel	Show Water Simulation Bounding Box	显示水模拟包围盒
+PropertyLabel	Show Wetness Decal Values	显示湿润贴花数值
+PropertyLabel	ShowPreview	显示预览
+PropertyLabel	ShowTrajectory	显示弹道
+PropertyLabel	Side	侧别／阵营
+PropertyLabel	SideDistanceToPivotPoint	相对轴心的侧向距离
+PropertyLabel	SideTag	侧别标签
+PropertyLabel	SiegeWeaponTag	攻城器械标签
+PropertyLabel	Sink	下沉
+PropertyLabel	SkeletonName	骨架名称
+PropertyLabel	SkeletonTag	骨架标签
+PropertyLabel	SlingFireAnimation	投索发射动画
+PropertyLabel	SlingSetUpAnimation	投索准备动画
+PropertyLabel	Small Hit Debug	轻击调试
+PropertyLabel	SnowAndRainTexture	雨雪贴图
+PropertyLabel	SoilGenericNavMeshID	土坡通用导航网格 ID
+PropertyLabel	SoilNavMeshID1	土坡导航网格 ID 1
+PropertyLabel	SoilNavMeshID2	土坡导航网格 ID 2
+PropertyLabel	SoundAndParticleEffectForwardOffset	声音与粒子效果前向偏移
+PropertyLabel	SoundAndParticleEffectHeightOffset	声音与粒子效果高度偏移
+PropertyLabel	SoundEffectOnDestroy	摧毁时声音效果
+PropertyLabel	SoundName	声音名称
+PropertyLabel	SourceSelectionSetName	来源选择集名称
+PropertyLabel	SpawnCount	生成数量
+PropertyLabel	SpawnGroupTag	生成分组标签
+PropertyLabel	SpecularTexture	镜面反射贴图
+PropertyLabel	Speed	速度
+PropertyLabel	SpeedModifierFactor	速度修正系数
+PropertyLabel	Splash Particle Height Offset	溅水粒子高度偏移
+PropertyLabel	Splash Particle Surface Distance Offset	溅水粒子水面距离偏移
+PropertyLabel	Spread Rate	蔓延速率
+PropertyLabel	Square Lvl3 Mast Shift	方帆等级 3 桅杆位移
+PropertyLabel	Start Capture The Flag Animation	开始占旗动画
+PropertyLabel	Start Fire	开始起火
+PropertyLabel	StartApplyingForce	开始施加力
+PropertyLabel	StartWithRandomProgress	以随机进度开始
+PropertyLabel	StartingAmmoCount	初始弹药数量
+PropertyLabel	Stop Fire	停止起火
+PropertyLabel	StopApplyingForce	停止施加力
+PropertyLabel	StopMovement	停止移动
+PropertyLabel	SubAreaIndex	子区域索引
+PropertyLabel	SunMoonLightStrength	日月光照强度
+PropertyLabel	Swing Multiplier	摆动倍率
+PropertyLabel	TacticalPositionWidth	战术位置宽度
+PropertyLabel	TargetGlobalPositionZ	目标世界坐标 Z
+PropertyLabel	TargetPointTag	目标点标签
+PropertyLabel	TargetSelectionSetName	目标选择集名称
+PropertyLabel	TargetWallSegmentTag	目标城墙段标签
+PropertyLabel	Test Collision	测试碰撞
+PropertyLabel	TestInitial	测试初始状态
+PropertyLabel	TestNegative	测试负向状态
+PropertyLabel	TestPositive	测试正向状态
+PropertyLabel	TextureSweepX	贴图 X 轴扫描
+PropertyLabel	TextureSweepY	贴图 Y 轴扫描
+PropertyLabel	ThrowingValueMultiplier	投掷数值倍率
+PropertyLabel	TileMesh	平铺网格
+PropertyLabel	TilingOffset	平铺偏移
+PropertyLabel	TilingSize	平铺尺寸
+PropertyLabel	TimeOfDay	一天中的时间
+PropertyLabel	ToBeSpawnedOverrideName	生成对象覆盖名称
+PropertyLabel	ToBeSpawnedOverrideNameForFireVersion	火焰版本生成对象覆盖名称
+PropertyLabel	ToLocationId	目标地点 ID
+PropertyLabel	ToggleDebugRadius	切换调试半径显示
+PropertyLabel	Top Flag Rope Position	旗帜绳索顶部位置
+PropertyLabel	Top Lateen Fire Material	三角帆顶部燃烧材质
+PropertyLabel	TopReleaseAngleRestriction	上方释放角度限制
+PropertyLabel	Translate	平移
+PropertyLabel	TranslateUser	平移使用者
+PropertyLabel	TrembleGroundAnimation	地面震动动画
+PropertyLabel	TrembleWallHeavyAnimation	城墙强烈震动动画
+PropertyLabel	TrembleWallLightAnimation	城墙轻微震动动画
+PropertyLabel	Type	类型
+PropertyLabel	TypeOfTeleport	传送类型
+PropertyLabel	Unfold Sail Duration	展帆时长
+PropertyLabel	UniqueId	唯一 ID
+PropertyLabel	UpperStateRotationDegree	升起状态旋转角度
+PropertyLabel	UseBaseNormals	使用基础法线
+PropertyLabel	UseTime	使用时间
+PropertyLabel	Uses Physics Body	使用物理体
+PropertyLabel	VerticalAdjusterAnimation	垂直调节器动画
+PropertyLabel	Visualize SDF	可视化有符号距离场（SDF）
+PropertyLabel	VolumeBoxTag	体积盒标签
+PropertyLabel	WaitBeforeCameraJump	镜头跳转前等待时间
+PropertyLabel	WaitBeforeChangeAsSeconds	变化前等待时间（秒）
+PropertyLabel	WaitBeforeRotateAsSeconds	旋转前等待时间（秒）
+PropertyLabel	WaitDeviation	等待时间偏差
+PropertyLabel	WaitDuration	等待时长
+PropertyLabel	WaitStandingPointTag	等待站立点标签
+PropertyLabel	WalkDistance	行走距离
+PropertyLabel	Water Simulation Bounding Box	水模拟包围盒
+PropertyLabel	WeaponName	武器名称
+PropertyLabel	WeatherNodeGridWidthAndHeight	天气节点网格宽高
+PropertyLabel	WheelDiameter	轮子直径
+PropertyLabel	WieldOffHand	拔出副手武器
+PropertyLabel	ZoneTroopType	区域兵种类型
+PropertyLabel	_attackerBallistaPrefab	攻方弩炮预制体
+PropertyLabel	_attackerFireBallistaPrefab	攻方火焰弩炮预制体
+PropertyLabel	_attackerFireMangonelPrefab	攻方火焰投石机预制体
+PropertyLabel	_attackerMangonelPrefab	攻方投石机预制体
+PropertyLabel	_attackerTrebuchetPrefab	攻方配重投石机预制体
+PropertyLabel	_cameraFovMultiplier	镜头视野倍率
+PropertyLabel	_cameraOffset	镜头偏移
+PropertyLabel	_canLand	允许着陆
+PropertyLabel	_continousForce	持续作用力
+PropertyLabel	_coversStandingAgents	覆盖站立角色
+PropertyLabel	_customPlayerInteractionDistance	自定义玩家交互距离
+PropertyLabel	_defenderBallistaPrefab	守方弩炮预制体
+PropertyLabel	_defenderFireBallistaPrefab	守方火焰弩炮预制体
+PropertyLabel	_defenderFireMangonelPrefab	守方火焰投石机预制体
+PropertyLabel	_defenderMangonelPrefab	守方投石机预制体
+PropertyLabel	_defenderTrebuchetPrefab	守方配重投石机预制体
+PropertyLabel	_depth	深度
+PropertyLabel	_descriptionTextOfIcon	图标描述文本
+PropertyLabel	_directionRestriction	方向限制
+PropertyLabel	_disableShimmy	禁止侧向攀移
+PropertyLabel	_distanceModelOverridenClassName	距离模型覆盖类名
+PropertyLabel	_distanceToCheck	检查距离
+PropertyLabel	_flyCycleAnimation	飞行循环动画
+PropertyLabel	_flyingSpeedInKph	飞行速度（千米／小时）
+PropertyLabel	_frontCameraDistance	正面镜头距离
+PropertyLabel	_frontCameraFovMultiplier	正面镜头视野倍率
+PropertyLabel	_frontCameraOffset	正面镜头偏移
+PropertyLabel	_givenItemRange	指定物品射程
+PropertyLabel	_horizontalAimSensitivity	水平瞄准灵敏度
+PropertyLabel	_idleAnimation	待机动画
+PropertyLabel	_idleAnimationIndex	待机动画索引
+PropertyLabel	_ignoreHeight	忽略高度
+PropertyLabel	_isAnchored	锚定
+PropertyLabel	_isInsurmountable	不可翻越
+PropertyLabel	_isLeftHandOnly	仅限左手
+PropertyLabel	_isOuterEdge	外侧边缘
+PropertyLabel	_isRightHandOnly	仅限右手
+PropertyLabel	_landingAnimation	着陆动画
+PropertyLabel	_lateralBaseAngle	水平基准角
+PropertyLabel	_lateralRotationAngle	水平旋转角
+PropertyLabel	_onSolidWallGenericNavmeshID	完整城墙上通用导航网格 ID
+PropertyLabel	_overDebrisGenericNavmeshID	碎片上方通用导航网格 ID
+PropertyLabel	_overDebrisInsideNavmeshID	碎片上方内侧导航网格 ID
+PropertyLabel	_overDebrisOutsideNavmeshID	碎片上方外侧导航网格 ID
+PropertyLabel	_partyNavigationModelOverriddenClassName	队伍导航模型覆盖类名
+PropertyLabel	_properGroundInsideNavmeshID	完整地面内侧导航网格 ID
+PropertyLabel	_properGroundOutsideNavmeshID	完整地面外侧导航网格 ID
+PropertyLabel	_pushBackAnimationIndex	推回动画索引
+PropertyLabel	_pushBackAnimationWithoutRootBoneIndex	不含根骨骼的推回动画索引
+PropertyLabel	_raiseAnimationWithoutRootBoneIndex	不含根骨骼的升起动画索引
+PropertyLabel	_ramAttachmentPointOffset	冲车连接点偏移
+PropertyLabel	_ramLength	冲车长度
+PropertyLabel	_ramRadius	冲车半径
+PropertyLabel	_ramTierDamageMultiplier	冲车等级伤害倍率
+PropertyLabel	_rowDeathAction	划桨死亡动作
+PropertyLabel	_rowIdleAction	划桨待机动作
+PropertyLabel	_rowLoopAction	划桨循环动作
+PropertyLabel	_rowLoopBackwardAction	反向划桨循环动作
+PropertyLabel	_rowSitDownAction	划桨坐下动作
+PropertyLabel	_rowStandUpAction	划桨站起动作
+PropertyLabel	_rudderRotationEntity	船舵旋转实体
+PropertyLabel	_shipCaptureAction	船只占领动作
+PropertyLabel	_shipControlActionRelaxed	操船放松动作
+PropertyLabel	_shipControlActionTurnLeft	操船左转动作
+PropertyLabel	_shipControlActionTurnRight	操船右转动作
+PropertyLabel	_shoulderCameraDistance	肩部镜头距离
+PropertyLabel	_shoulderCameraFovMultiplier	肩部镜头视野倍率
+PropertyLabel	_shoulderCameraOffset	肩部镜头偏移
+PropertyLabel	_side	侧别／阵营
+PropertyLabel	_slope	坡度
+PropertyLabel	_speed	速度
+PropertyLabel	_tacticalPositionSide	战术位置侧别
+PropertyLabel	_tacticalPositionType	战术位置类型
+PropertyLabel	_tacticalRegionMembership	战术区域归属
+PropertyLabel	_tagPrefix	标签前缀
+PropertyLabel	_takingOffAnimation	起飞动画
+PropertyLabel	_targetShipEntityTag	目标船只实体标签
+PropertyLabel	_trainingSubTypeTag	训练子类型标签
+PropertyLabel	_typeOfTraining	训练类型
+PropertyLabel	_underDebrisGenericNavmeshID	碎片下方通用导航网格 ID
+PropertyLabel	_underDebrisInsideNavmeshID	碎片下方内侧导航网格 ID
+PropertyLabel	_underDebrisOutsideNavmeshID	碎片下方外侧导航网格 ID
+PropertyLabel	_useOwnPositionInsteadOfWorldPosition	使用自身位置代替世界位置
+PropertyLabel	_verticalAimSensitivity	垂直瞄准灵敏度
+PropertyLabel	_verticalBaseAngle	垂直基准角
+PropertyLabel	_verticalRotationAngle	垂直旋转角
+PropertyLabel	_width	宽度
+PropertyLabel	ai_barrier_l	左侧 AI 障碍
+PropertyLabel	ai_barrier_r	右侧 AI 障碍
+PropertyLabel	alwaysBurn	始终燃烧
+PropertyLabel	ammo_pos_a_enabled	启用弹药位置 A
+PropertyLabel	ammo_pos_b_enabled	启用弹药位置 B
+PropertyLabel	ammo_pos_c_enabled	启用弹药位置 C
+PropertyLabel	ammo_pos_d_enabled	启用弹药位置 D
+PropertyLabel	ammo_pos_e_enabled	启用弹药位置 E
+PropertyLabel	ammo_pos_f_enabled	启用弹药位置 F
+PropertyLabel	ammo_pos_g_enabled	启用弹药位置 G
+PropertyLabel	ammo_pos_h_enabled	启用弹药位置 H
+PropertyLabel	atmosphereType	大气类型
+PropertyLabel	bounceX	X 轴弹跳
+PropertyLabel	bounceXFrequency	X 轴弹跳频率
+PropertyLabel	bounceY	Y 轴弹跳
+PropertyLabel	bounceYFrequency	Y 轴弹跳频率
+PropertyLabel	bounceZ	Z 轴弹跳
+PropertyLabel	bounceZFrequency	Z 轴弹跳频率
+PropertyLabel	colorGrade	色彩分级
+PropertyLabel	distance_holder	间距定位件
+PropertyLabel	downStateEntityTag	放下状态实体标签
+PropertyLabel	factor	系数
+PropertyLabel	fork_holder	推叉固定件
+PropertyLabel	forwardRotatingEntity	前向旋转实体
+PropertyLabel	hideAllProbes	隐藏所有探针
+PropertyLabel	initialState	初始状态
+PropertyLabel	initial_wait_pos	初始等待位置
+PropertyLabel	isWaterMill	水车模式
+PropertyLabel	largeObject	大型对象
+PropertyLabel	materialName	材质名称
+PropertyLabel	maxBounceXDistance	X 轴最大弹跳距离
+PropertyLabel	maxBounceYDistance	Y 轴最大弹跳距离
+PropertyLabel	maxBounceZDistance	Z 轴最大弹跳距离
+PropertyLabel	maxOscillationAngle	最大摆动角度
+PropertyLabel	maxRadius	最大半径
+PropertyLabel	minRadius	最小半径
+PropertyLabel	oscillateAtX	绕 X 轴摆动
+PropertyLabel	oscillateAtY	绕 Y 轴摆动
+PropertyLabel	oscillateAtZ	绕 Z 轴摆动
+PropertyLabel	oscillationFrequency	摆动频率
+PropertyLabel	point0	点 0
+PropertyLabel	point1	点 1
+PropertyLabel	point2	点 2
+PropertyLabel	point3	点 3
+PropertyLabel	projectile_pile	投射物堆
+PropertyLabel	radius	半径
+PropertyLabel	rainDensity	降雨密度
+PropertyLabel	renderOrder	渲染顺序
+PropertyLabel	rotationSpeed	旋转速度
+PropertyLabel	sideRotatingEntity	侧向旋转实体
+PropertyLabel	smallObject	小型对象
+PropertyLabel	spawnInterval	生成间隔
+PropertyLabel	stand_position_ground_wait	地面等待站立位置
+PropertyLabel	stand_position_wall_push	城墙推梯站立位置
+PropertyLabel	startTime	开始时间
+PropertyLabel	tacticalRegionType	战术区域类型
+PropertyLabel	temperature	温度
+PropertyLabel	testEntity	测试实体
+PropertyLabel	testMesh	测试网格
+PropertyLabel	testString	测试字符串
+PropertyLabel	testTexture	测试贴图
+PropertyLabel	textureSweepX	贴图 X 轴扫描
+PropertyLabel	textureSweepY	贴图 Y 轴扫描
+PropertyLabel	transitionTime	过渡时间
+PropertyLabel	upStateEntityTag	升起状态实体标签
+PropertyLabel	use_push	推动使用点
+PropertyLabel	visualizeRadius	可视化半径
+PropertyLabel	wait_pos_ground	地面等待位置
+PropertyLabel	waterSplashIntervalMultiplier	溅水间隔倍率
+PropertyLabel	waterSplashPhaseOffset	溅水相位偏移
+# v1.5.7 官方托管脚本新增字段：仅改变标签绘制，保留原始字段键与值。
+PropertyLabel	Align Tagged To Wave Normal	标记对象对齐波浪法线
+PropertyLabel	Angle Between Waves (degrees)	两波夹角（度）
+PropertyLabel	CameraFollowShip	相机跟随船舶
+PropertyLabel	Distance	距离
+PropertyLabel	Enabled In Editor	在编辑器中启用
+PropertyLabel	FactorColor	颜色系数
+PropertyLabel	FlowerDensity	花朵密度
+PropertyLabel	FlowerKindName	花朵种类名称
+PropertyLabel	GrassDensity	草密度
+PropertyLabel	GrassKindName	草种类名称
+PropertyLabel	HeightmapDetailLevel	高度图细节等级
+PropertyLabel	LOD Distance	细节层级距离
+PropertyLabel	MaxHeight	最大高度
+PropertyLabel	MinHeight	最小高度
+PropertyLabel	NodeDimensionX	节点 X 轴数量
+PropertyLabel	NodeDimensionY	节点 Y 轴数量
+PropertyLabel	NodeSize	节点大小
+PropertyLabel	NoiseFrequency	噪声频率
+PropertyLabel	NoiseOctaves	噪声叠加层数
+PropertyLabel	Ram Debug Mode	撞角调试模式
+PropertyLabel	ShrubDensity	灌木密度
+PropertyLabel	ShrubKindName	灌木种类名称
+PropertyLabel	Tilt Sample Epsilon	倾斜采样偏移量
+PropertyLabel	TreeDensity	树木密度
+PropertyLabel	TreeKindName	树木种类名称
+PropertyLabel	UndergrowthDensity	林下植被密度
+PropertyLabel	UndergrowthKindName	林下植被种类名称
+PropertyLabel	Wave 1 Amplitude	波浪 1 振幅
+PropertyLabel	Wave 1 Frequency (rad/s)	波浪 1 频率（弧度/秒）
+PropertyLabel	Wave 1 Wavelength	波浪 1 波长
+PropertyLabel	Wave 2 Amplitude	波浪 2 振幅
+PropertyLabel	Wave 2 Frequency (rad/s)	波浪 2 频率（弧度/秒）
+PropertyLabel	Wave 2 Wavelength	波浪 2 波长
+PropertyLabel	baseIntensity	基础强度
+PropertyLabel	dawnDuskIntensityMultiplier	黎明黄昏强度倍率
+PropertyLabel	nightIntensityMultiplier	夜间强度倍率
+PropertyLabel	noonIntensityMultiplier	正午强度倍率
+EnumLabel	Abdomen	腹部
+EnumLabel	AdvancedMelee	进阶近战训练
+EnumLabel	Attacker	攻方
+EnumLabel	Attackers	攻方
+EnumLabel	BehaviorSideNotSet	未设置侧别
+EnumLabel	BeingPushedBack	正在推回
+EnumLabel	BeingPushedBackStartFromWall	开始从城墙推回
+EnumLabel	BeingPushedBackStopped	推回已停止
+EnumLabel	BeingRaised	正在升起
+EnumLabel	BeingRaisedStartFromGround	开始从地面升起
+EnumLabel	BeingRaisedStopped	升起已停止
+EnumLabel	Belaying	系索销
+EnumLabel	Body	身体
+EnumLabel	Bollard	系缆柱
+EnumLabel	Bow	弓箭训练
+EnumLabel	CalfL	左小腿
+EnumLabel	CalfR	右小腿
+EnumLabel	Cape	披风
+EnumLabel	Cavalry	骑兵
+EnumLabel	Chair	椅子
+EnumLabel	ChokePoint	狭窄通道
+EnumLabel	Cleat	系缆羊角
+EnumLabel	Cliff	悬崖
+EnumLabel	Defender	守方
+EnumLabel	Defenders	守方
+EnumLabel	DifficultTerrain	难行地形
+EnumLabel	Door	房门
+EnumLabel	EaseIn	缓入
+EnumLabel	EaseInOut	缓入缓出
+EnumLabel	EaseOut	缓出
+EnumLabel	ExtraWeaponSlot	额外武器栏
+EnumLabel	FallToLand	倒向地面
+EnumLabel	FallToWall	倒向城墙
+EnumLabel	FootL	左脚
+EnumLabel	FootR	右脚
+EnumLabel	Forearm1L	左前臂 1
+EnumLabel	Forearm1R	右前臂 1
+EnumLabel	ForearmL	左前臂
+EnumLabel	ForearmR	右前臂
+EnumLabel	Forest	森林
+EnumLabel	Gate	大门
+EnumLabel	Gloves	手套
+EnumLabel	Ground	地面
+EnumLabel	HandL	左手
+EnumLabel	HandR	右手
+EnumLabel	Head	头部
+EnumLabel	HighGround	高地
+EnumLabel	Horse	马匹
+EnumLabel	HorseHarness	马具
+EnumLabel	Infantry	步兵
+EnumLabel	Invalid	无效
+EnumLabel	ItemL	左手物品
+EnumLabel	ItemR	右手物品
+EnumLabel	Lair	巢穴
+EnumLabel	Large	大型
+EnumLabel	LateenSail	三角帆
+EnumLabel	Left	左侧
+EnumLabel	Leg	腿部
+EnumLabel	Linear	线性
+EnumLabel	Log	原木
+EnumLabel	Lvl1	等级 1
+EnumLabel	Lvl2	等级 2
+EnumLabel	Lvl3	等级 3
+EnumLabel	Medium	中型
+EnumLabel	Melee	近战训练
+EnumLabel	Middle	中间
+EnumLabel	Mounted	骑乘训练
+EnumLabel	Neck	颈部
+EnumLabel	None	无
+EnumLabel	NumSides	阵营数量（计数值）
+EnumLabel	NumberOfStates	状态数量（计数值）
+EnumLabel	NumberOfTroopTypes	兵种类型数量（计数值）
+EnumLabel	OnLand	放置于地面
+EnumLabel	OnWall	搭在城墙上
+EnumLabel	Opening	开阔地
+EnumLabel	PrimarySiegeWeapons	主要攻城器械
+EnumLabel	Ranged	远程兵
+EnumLabel	RangedSiegeWeapons	远程攻城器械
+EnumLabel	Regional	区域位置
+EnumLabel	Right	右侧
+EnumLabel	ShoulderL	左肩
+EnumLabel	ShoulderR	右肩
+EnumLabel	Small	小型
+EnumLabel	Sofa	沙发
+EnumLabel	SpecialMissionPosition	特殊任务位置
+EnumLabel	Spine1	脊柱 1
+EnumLabel	Spine2	脊柱 2
+EnumLabel	SquareSail	方帆
+EnumLabel	ThighL	左大腿
+EnumLabel	ThighR	右大腿
+EnumLabel	Thorax	胸部
+EnumLabel	ToeL	左脚趾
+EnumLabel	ToeR	右脚趾
+EnumLabel	Troops	部队
+EnumLabel	UpperarmL	左上臂
+EnumLabel	UpperarmR	右上臂
+EnumLabel	UpperarmTwist1L	左上臂扭转骨骼 1
+EnumLabel	UpperarmTwist1R	右上臂扭转骨骼 1
+EnumLabel	ValidBehaviorSideCount	有效侧别数量（计数值）
+EnumLabel	Walls	城墙
+EnumLabel	Weapon0	武器栏 0
+EnumLabel	Weapon1	武器栏 1
+EnumLabel	Weapon2	武器栏 2
+EnumLabel	Weapon3	武器栏 3
+EnumLabel	half	二分之一分辨率
+EnumLabel	one	完整分辨率
+EnumLabel	one_eight	八分之一分辨率
+EnumLabel	one_sixteenth	十六分之一分辨率
+EnumLabel	quarter	四分之一分辨率
+*	View Settings ▼	视图设置 ▼
+*	Grid System ▼	网格系统 ▼
+*	Scene	场景
+*	Scene (Broken Prefab)	场景（预制体关联已断开）
+*	Prefabs	预制体
+*	No Computation	暂无计算任务
+*	River Mod	河流模式
+*	Mesh Mod	网格模式
+*	Road Mesh Variation 1	道路网格变体 1
+*	Road Mesh Variation 2	道路网格变体 2
+*	Road Mesh Variation 3	道路网格变体 3
+*	Mesh 1 Local Rotation	网格 1 局部旋转
+*	Mesh 2 Local Rotation	网格 2 局部旋转
+*	Mesh 3 Local Rotation	网格 3 局部旋转
+*	Mesh Random Variation Seed	网格随机变体种子
+*	Overrided Max Distance	覆盖最大距离
+*	Overrided Min Distance	覆盖最小距离
+*	Overrided Volume Multiplier	覆盖音量倍数
+*	Trigger Shape	触发区域形状
+*	Is Triggered	已触发
+*	Is Master Supressor	抑制主环境音
+*	Is Master Sound	主环境音
+*	Send Daytime Parameter	发送时刻参数
+*	Send Mood Parameter	发送氛围参数
+*	Send Rainfall Parameter	发送降雨参数
+*	Holster Index	武器挂点索引
+*	Animation clip	动画片段
+*	Shortened optimized animation	缩短的优化动画
+*	Optimized animation	优化动画
+*	Copy parameters from base	复制基础参数
+*	No Editing	未编辑
+NativeToggle	summer	夏季
+NativeToggle	fall	秋季
+NativeToggle	winter	冬季
+NativeToggle	spring	春季
+NativeToggle	base	基础层
+NativeCaption	<b>Prefab</b>: 	<b>预制体</b>： 
+NativeStatus	<b>Helpers</b>: Off	<b>辅助对象</b>：关
+NativeStatus	<b>Helpers</b>: On	<b>辅助对象</b>：开
+NativeStatus	<b>Coord System: </b>: Local	<b>坐标系</b>：局部
+NativeStatus	<b>Coord System: </b>: World	<b>坐标系</b>：世界
+NativeStatus	<b>Coord System: </b>: Screen	<b>坐标系</b>：屏幕
+NativeCaption	<b>Coord System</b>: 	<b>坐标系</b>： 
+NativeCaption	<b>Up axis :</b> x<br>	<b>向上轴</b>：x<br>
+NativeCaption	<b>Up axis :</b> y<br>	<b>向上轴</b>：y<br>
+NativeCaption	<b>Up axis :</b> z<br>	<b>向上轴</b>：z<br>
+NativeCaption	<b>Up axis :</b> unknown<br>	<b>向上轴</b>：未知<br>
+NativeCaption	<b>Coord. system :</b> Right handed<br>	<b>坐标系</b>：右手系<br>
+NativeCaption	<b>Coord. system :</b> Left handed<br>	<b>坐标系</b>：左手系<br>
+NativeCaption	<b>Unit</b> : unknown<br>	<b>单位</b>：未知<br>
+*	Bend Amount	弯曲量
+*	Bend Center Ratio	弯曲中心比例
+*	Camera Display	相机显示
+*	Angle Limit: 	角度限制： 
+*	Height Scale: 	高度缩放： 
+NativeStatus	Entity	实体
+NativeStatus	Terrain Paint	地形绘制
+NativeStatus	Terrain Elevate	地形升降
+NativeStatus	Weather	天气
+NativeStatus	PRT Probe Editing	PRT 探针编辑
+NativeStatus	Select	选择
+NativeStatus	Add	添加
+NativeStatus	Paint	绘制
+NativeCaption	<b>Unit :</b> mile<br>	<b>单位</b>：英里<br>
+NativeCaption	<b>Unit :</b> yard<br>	<b>单位</b>：码<br>
+NativeCaption	<b>Unit :</b> meter<br>	<b>单位</b>：米<br>
+NativeCaption	<b>Unit :</b> kilometer<br>	<b>单位</b>：千米<br>
+NativeCaption	<b>Unit :</b> inch<br>	<b>单位</b>：英寸<br>
+NativeCaption	<b>Unit :</b> foot<br>	<b>单位</b>：英尺<br>
+NativeCaption	<b>Unit :</b> millimeter<br>	<b>单位</b>：毫米<br>
+NativeCaption	<b>Unit :</b> decimeter<br>	<b>单位</b>：分米<br>
+NativeCaption	<b>Unit :</b> centimeter<br>	<b>单位</b>：厘米<br>
+ScriptType	AgentBindsMachine	角色绑定装置
+ScriptType	AmbientSoundEmitter	环境音发射器
+ScriptType	AnimalSpawnSettings	动物生成设置
+ScriptType	AnimatedBasicAreaIndicator	带动画的基础区域指示器
+ScriptType	AnimatedFlag	动态旗帜
+ScriptType	AnimationPoint	动画点
+ScriptType	AreaMarker	区域标记
+ScriptType	ArrowBarrel	箭矢桶
+ScriptType	Ballista	弩炮
+ScriptType	BallistaSpawner	弩炮生成器
+ScriptType	BasicAreaIndicator	基础区域指示器
+ScriptType	BasicWaterFloater	基础水面漂浮对象
+ScriptType	BatteringRam	攻城锤
+ScriptType	BatteringRamSpawner	攻城锤生成器
+ScriptType	Bird	鸟类
+ScriptType	BlockadePositionScript	封锁位置脚本
+ScriptType	BoardGameDecal	棋盘游戏贴花
+ScriptType	BoundaryWallView	边界墙视图
+ScriptType	BurnShipObject	船舶燃烧对象
+ScriptType	BurningNode	燃烧节点
+ScriptType	BurningSoundNode	燃烧音效节点
+ScriptType	CameraDisplay	相机显示
+ScriptType	CameraJumpScript	相机跳转脚本
+ScriptType	CampaignMapAmbientOccluder	战役地图环境遮挡对象
+ScriptType	CampaignMapSiegePrefabEntityCache	战役地图攻城预制件实体缓存
+ScriptType	CastleGate	城堡大门
+ScriptType	Chair	座椅
+ScriptType	ChairUsePoint	座椅交互点
+ScriptType	ChangeLightIntensityScript	灯光强度变化脚本
+ScriptType	CharacterDebugSpawner	角色调试生成器
+ScriptType	CharacterSpawner	角色生成器
+ScriptType	CheckpointArea	检查站区域
+ScriptType	CheckpointUsePoint	检查站交互点
+ScriptType	CinematicBurningArrow	过场动画燃烧箭
+ScriptType	ClimbingMachine	攀爬装置
+ScriptType	CommonAreaMarker	通用区域标记
+ScriptType	CosmeticRopeManager	装饰绳索管理器
+ScriptType	CustomNavalPhysicsParameters	自定义船舶物理参数
+ScriptType	DefencePoint	防守点
+ScriptType	DeploymentPoint	部署点
+ScriptType	DestructableComponent	可破坏组件
+ScriptType	DestructableMissionObject	可破坏任务对象
+ScriptType	DestructedPrefabInfoMissionObject	已破坏预制件信息任务对象
+ScriptType	DisguiseMissionUsePoint	伪装任务交互点
+ScriptType	DuelZoneLandmark	决斗区域地标
+ScriptType	DynamicObjectAnimationPoint	动态对象动画点
+ScriptType	DynamicPatrolAreaParent	动态巡逻区域父对象
+ScriptType	EditorShipPhysics	编辑器船舶物理
+ScriptType	EditorShipUpgradeViewer	编辑器船舶升级查看器
+ScriptType	EventTriggeringUsableMachine	触发事件的交互装置
+ScriptType	ExitDoor	出口门
+ScriptType	FakePointLightSpec	模拟点光源高光
+ScriptType	FightAreaMarker	战斗区域标记
+ScriptType	FireBallista	火焰弩炮
+ScriptType	FireMangonel	火焰投石机
+ScriptType	FireTrebuchet	火焰抛石机
+ScriptType	FlagCapturePoint	旗帜争夺点
+ScriptType	FleePosition	逃跑位置
+ScriptType	GenericMissionEventBox	通用任务事件区域盒
+ScriptType	GenericMissionEventScript	通用任务事件脚本
+ScriptType	GroupSpawnPoint	群组生成点
+ScriptType	HandMorphTest	手部变形测试
+ScriptType	HandPose	手部姿势
+ScriptType	HideoutBossFightBehavior	藏身处首领战斗行为
+ScriptType	HideoutSpawnPointGroup	藏身处生成点组
+ScriptType	ItemVisualizer	物品可视化器
+ScriptType	JavelinBarrel	标枪桶
+ScriptType	LadderQueueManager	梯子排队管理器
+ScriptType	LightCycle	灯光周期
+ScriptType	Lightning	闪电
+ScriptType	Mangonel	投石机
+ScriptType	MangonelSpawner	投石机生成器
+ScriptType	MapAtmosphereProbe	地图大气探针
+ScriptType	MapColorGradeManager	地图调色管理器
+ScriptType	Markable	可标记对象
+ScriptType	MissionSail	任务船帆
+ScriptType	MissionShip	任务船舶
+ScriptType	MissionShipRam	任务船舶撞角
+ScriptType	Mover	移动器
+ScriptType	MultiplayerBallistaSpawner	多人弩炮生成器
+ScriptType	MultiplayerBatteringRamSpawner	多人攻城锤生成器
+ScriptType	MultiplayerFireBallistaSpawner	多人火焰弩炮生成器
+ScriptType	MultiplayerFireMangonelSpawner	多人火焰投石机生成器
+ScriptType	MultiplayerFireTrebuchetSpawner	多人火焰抛石机生成器
+ScriptType	MultiplayerMangonelSpawner	多人投石机生成器
+ScriptType	MultiplayerSceneValidator	多人场景检查器
+ScriptType	MultiplayerSiegeTowerSpawner	多人攻城塔生成器
+ScriptType	MultiplayerTrebuchetSpawner	多人抛石机生成器
+ScriptType	MusicianGroup	乐师群组
+ScriptType	NavalPhysics	船舶物理
+ScriptType	NavalPhysicsAgentCollisionSolver	船舶与角色碰撞处理
+ScriptType	NavigationMeshDeactivator	导航网格禁用器
+ScriptType	None	无
+ScriptType	OceanWave2Sine	双正弦海浪
+ScriptType	Passage	通道
+ScriptType	PassageUsePoint	通道交互点
+ScriptType	PatrolArea	巡逻区域
+ScriptType	PatrolPoint	巡逻点
+ScriptType	PirateSpawnPoint	海盗生成点
+ScriptType	PlankBridgeSteppedAgentManager	木板桥踩踏角色管理器
+ScriptType	PlantMissionObject	种植对象
+ScriptType	PlayMusicPoint	音乐播放点
+ScriptType	PopupSceneBanner	展示场景旗帜
+ScriptType	PopupSceneCameraPath	展示场景相机路径
+ScriptType	PopupSceneEmissionHandler	展示场景自发光处理器
+ScriptType	PopupSceneSequence	展示场景序列
+ScriptType	PopupSceneShipController	展示场景船舶控制器
+ScriptType	PopupSceneShipSpawnPoint	展示场景船舶生成点
+ScriptType	PopupSceneSkeletonAnimationScript	展示场景骨骼动画脚本
+ScriptType	PopupSceneSpawnPoint	展示场景生成点
+ScriptType	PopupSceneSwitchCameraSequence	展示场景切换相机序列
+ScriptType	PopupSceneSwitchItemSequence	展示场景切换物品序列
+ScriptType	ProceduralTerrainTestScript	程序化地形测试脚本
+ScriptType	RandomParticleSpawner	随机粒子生成器
+ScriptType	ReflectionCapturer	反射捕获器
+ScriptType	RoadPoint	道路点
+ScriptType	RoadStart	道路起点
+ScriptType	RopePile	绳索堆
+ScriptType	RopePileBaked	烘焙绳索堆
+ScriptType	RotateObjectScript	对象旋转脚本
+ScriptType	SceneLeveler	场景等级工具
+ScriptType	ScenePropDecal	场景物件贴花
+ScriptType	ScenePropNegativeLight	场景物件负光源
+ScriptType	ScenePropPositiveLight	场景物件正光源
+ScriptType	SettlementPositionScript	定居点位置脚本
+ScriptType	ShadowingSecureZoneUsePoint	跟踪安全区域交互点
+ScriptType	ShipAttachmentMachine	船舶连接装置
+ScriptType	ShipAttachmentMachineConnectionLogic	船舶连接装置连接逻辑
+ScriptType	ShipAttachmentPointMachine	船舶连接点装置
+ScriptType	ShipBallista	船载弩炮
+ScriptType	ShipBallistaSpawner	船载弩炮生成器
+ScriptType	ShipBridge	船舶跳板
+ScriptType	ShipBridgeNavmeshHolder	船舶跳板导航网格容器
+ScriptType	ShipBurningSystem	船舶燃烧系统
+ScriptType	ShipClothFixer	船舶布料修正器
+ScriptType	ShipColorAssigner	船舶颜色分配器
+ScriptType	ShipControllerMachine	船舶控制装置
+ScriptType	ShipDoorUsePoint	船门交互点
+ScriptType	ShipFireBallista	船载火焰弩炮
+ScriptType	ShipFireBallistaSpawner	船载火焰弩炮生成器
+ScriptType	ShipFloatsamManager	船舶漂浮残骸管理器
+ScriptType	ShipMangonel	船载投石机
+ScriptType	ShipOarDeck	船桨甲板
+ScriptType	ShipOarMachine	船桨装置
+ScriptType	ShipPullingMachine	船舶牵引装置
+ScriptType	ShipShieldComponent	船舶盾牌组件
+ScriptType	ShipTargetMissionObject	船舶目标任务对象
+ScriptType	ShipUnmannedOar	无人操控船桨
+ScriptType	ShipVisual	船舶外观
+ScriptType	SiegeLadder	攻城梯
+ScriptType	SiegeLadderSpawner	攻城梯生成器
+ScriptType	SiegeMachineStonePile	攻城器械石堆
+ScriptType	SiegeTower	攻城塔
+ScriptType	SiegeTowerSpawner	攻城塔生成器
+ScriptType	SkeletalMeshEditer	骨骼网格编辑器
+ScriptType	SkeletonAnimatedCamera	骨骼动画相机
+ScriptType	SmithingMachine	锻造装置
+ScriptType	SnowAndRainTextureDefiner	雨雪纹理定义器
+ScriptType	SoundPlayer	声音播放器
+ScriptType	SoundSpline	声音样条
+ScriptType	SpawnPointDebugView	生成点调试视图
+ScriptType	SpawnedItemEntity	已生成物品实体
+ScriptType	SpawnerBase	生成器基类
+ScriptType	StandingPoint	站立点
+ScriptType	StandingPointForRangedArea	远程攻击区域站立点
+ScriptType	StandingPointWithAgentLimit	限制角色的站立点
+ScriptType	StandingPointWithSwimmingLimit	限制游泳的站立点
+ScriptType	StandingPointWithTeamLimit	限制队伍的站立点
+ScriptType	StandingPointWithVolumeBox	带空间盒的站立点
+ScriptType	StandingPointWithWeaponRequirement	要求武器的站立点
+ScriptType	StealthAreaMarker	潜行区域标记
+ScriptType	StealthAreaUsePoint	潜行区域交互点
+ScriptType	StealthBox	潜行区域盒
+ScriptType	StealthIndoorLightingArea	潜行室内照明区域
+ScriptType	StonePile	石堆
+ScriptType	StrategicArea	战略区域
+ScriptType	SwingingObject	摆动对象
+ScriptType	SynMissionBuildingObject	同步建筑对象
+ScriptType	SynMissionDebrisObject	同步残骸对象
+ScriptType	SynMissionFlora	同步植被
+ScriptType	SynMissionObject	同步场景对象
+ScriptType	SynMissionRock	同步岩石
+ScriptType	SynMissionTree	同步树木
+ScriptType	SynMissionTreerainRock	同步地形岩石
+ScriptType	SynchedMissionObject	同步任务对象
+ScriptType	TacticalPosition	战术位置
+ScriptType	TacticalRegion	战术区域
+ScriptType	TeleportUsePoint	传送交互点
+ScriptType	TestScript	测试脚本
+ScriptType	Tile	棋盘格
+ScriptType	Town Entity Manager	城镇实体管理器
+ScriptType	Town Scene Manager	城镇场景管理器
+ScriptType	TrainingIcon	训练图标
+ScriptType	TrajectoryVisualizer	弹道可视化器
+ScriptType	TreasureBox	宝箱
+ScriptType	Trebuchet	抛石机
+ScriptType	TrebuchetSpawner	抛石机生成器
+ScriptType	TutorialArea	教程区域
+ScriptType	UsableGameObjectGroup	可交互游戏对象组
+ScriptType	UsablePlace	可交互场所
+ScriptType	VertexAnimator	顶点动画器
+ScriptType	VisibilityMask	可见性遮罩
+ScriptType	VolumeBox	空间盒
+ScriptType	Volume_generator	体积生成器
+ScriptType	WallSegment	城墙段
+ScriptType	WaterPathPoint	水面路径点
+ScriptType	WaveFloater	波浪漂浮对象
+ScriptType	WeaponSpawner	武器生成器
+ScriptType	WindMill	风车
+ScriptType	WorkshopAreaMarker	工坊区域标记
+ScriptType	_debug_script	调试脚本
+ScriptType	animation_instance	动画实例
+ScriptType	barrier_builder	屏障生成器
+ScriptType	camera_instance	相机实例
+ScriptType	child_level_fixer	子实体层级修正器
+ScriptType	combat_particle_grid_instance	战斗粒子网格实例
+ScriptType	comment_script	注释脚本
+ScriptType	decal_instance	贴花实例
+ScriptType	decal_placer	贴花放置器
+ScriptType	disable_cloth_script	禁用布料脚本
+ScriptType	editor_script_component_definition	编辑器脚本组件定义
+ScriptType	face_visual_test_script	面部外观测试脚本
+ScriptType	flickering_light	闪烁灯光
+ScriptType	gi_partial_bake_probe	全局光照局部烘焙探针
+ScriptType	holster_script	武器收纳脚本
+ScriptType	mass_selection	批量选择
+ScriptType	mesh_bender	网格弯曲器
+ScriptType	mesh_seasonal_material	网格季节材质
+ScriptType	multi_material_paint	多材质绘制
+ScriptType	object_mover	对象移动器
+ScriptType	object_shaker	对象震动器
+ScriptType	path_converger	路径汇合器
+ScriptType	path_navigator	路径导航器
+ScriptType	physics_test	物理测试
+ScriptType	physics_test_manager_script	物理测试管理脚本
+ScriptType	pulley_system	滑轮系统
+ScriptType	reflective_entity_duplicator	镜像实体复制器
+ScriptType	reverb_instance	混响实例
+ScriptType	river_generator	河流生成器
+ScriptType	road_generator	道路生成器
+ScriptType	road_instance	道路实例
+ScriptType	rope_segment	绳索段
+ScriptType	rope_segment_cosmetics	装饰绳索段
+ScriptType	rotator	旋转器
+ScriptType	sail_visual	船帆外观
+ScriptType	ship_visual_creator	船舶外观创建器
+ScriptType	ship_water_effects	船舶水面效果
+ScriptType	show_component_bbox_radius_script	组件包围盒与半径显示脚本
+ScriptType	signed_distance_field	有符号距离场
+ScriptType	skinned_mesh_viewer	蒙皮网格查看器
+ScriptType	sound_emitter	声音发射器
+ScriptType	terrain_mesh_exporter	地形网格导出器
+ScriptType	terrain_slope_tool	地形坡度工具
+ScriptType	trajectory_visualizer	轨迹可视化器
+ScriptType	water_body	水体
+ScriptType	water_flowmap	水流贴图
+ScriptType	worldmap_budget_checker	世界地图资源预算检查器
+NativePropertyLabel	Agent Only	仅角色
+NativePropertyLabel	Ai Limiter	AI 限制区域
+NativePropertyLabel	Align Road to Terrain	将道路对齐地形
+NativePropertyLabel	Align Terrain to Road	将地形对齐道路
+NativePropertyLabel	AmbientMultiplier	环境光倍率
+NativePropertyLabel	Animation Name	动画名称
+NativePropertyLabel	Animation Phase	动画相位
+NativePropertyLabel	AnimationName	动画名称
+NativePropertyLabel	Apply	应用
+NativePropertyLabel	Apply Random Rotation to Selected Objects	对选中对象应用随机旋转
+NativePropertyLabel	Apply Scale	应用缩放
+NativePropertyLabel	AttenuationCoef	衰减系数
+NativePropertyLabel	Auto Arrange Bridge Ramp Physics'	自动调整登船坡道物理
+NativePropertyLabel	Background Color	背景颜色
+NativePropertyLabel	Barrier	屏障
+NativePropertyLabel	Bend Amount	弯曲量
+NativePropertyLabel	Bend Center Ratio	弯曲中心比例
+NativePropertyLabel	Bounding Box Constraint	包围盒约束
+NativePropertyLabel	BoxOffset	盒体偏移
+NativePropertyLabel	Button	按钮
+NativePropertyLabel	Check Meshes	检查网格
+NativePropertyLabel	Connection Fade	连接渐变
+NativePropertyLabel	Connection Node	连接节点
+NativePropertyLabel	Connection Path Name	连接路径名称
+NativePropertyLabel	Connection Type	连接类型
+NativePropertyLabel	Create	创建
+NativePropertyLabel	Create Physics Body Around Spline	在样条周围创建物理碰撞体
+NativePropertyLabel	Current Volume Count	当前体积数量
+NativePropertyLabel	DOF Focus	景深焦距
+NativePropertyLabel	DOF Focus End	景深聚焦结束距离
+NativePropertyLabel	DOF Focus Start	景深聚焦开始距离
+NativePropertyLabel	Decal 1	贴花 1
+NativePropertyLabel	Decal 2	贴花 2
+NativePropertyLabel	Decal 3	贴花 3
+NativePropertyLabel	Decal 4	贴花 4
+NativePropertyLabel	Decal Count	贴花数量
+NativePropertyLabel	Decal Material	贴花材质
+NativePropertyLabel	Density	密度
+NativePropertyLabel	Display floater volumes	显示浮力体积
+NativePropertyLabel	Downscale Width	降采样宽度
+NativePropertyLabel	End Fadeout	结束淡出
+NativePropertyLabel	Event Path	事件路径
+NativePropertyLabel	Extra Pixel Count	额外像素数量
+NativePropertyLabel	FOV(Degrees)	视野角度
+NativePropertyLabel	Factor Color	调制颜色
+NativePropertyLabel	FallMaterial	秋季材质
+NativePropertyLabel	SpringMaterial	春季材质
+NativePropertyLabel	Far	远裁剪面
+NativePropertyLabel	Fix Nodes	修复节点
+NativePropertyLabel	Flip	翻转
+NativePropertyLabel	Flip UV Channels	翻转 UV 通道
+NativePropertyLabel	Floater Volume Depth	浮力体积深度
+NativePropertyLabel	Floater Volume Width	浮力体积宽度
+NativePropertyLabel	FlowMap	流向贴图
+NativePropertyLabel	Freeze Animation	冻结动画
+NativePropertyLabel	Generate	生成
+NativePropertyLabel	Generate Volumes	生成体积
+NativePropertyLabel	Height	高度
+NativePropertyLabel	HeightMap	高度贴图
+NativePropertyLabel	Holster Index	武器挂点索引
+NativePropertyLabel	Include all bodies while generating	生成时包含全部碰撞体
+NativePropertyLabel	Is Master Sound	主环境音
+NativePropertyLabel	Is Master Supressor	抑制主环境音
+NativePropertyLabel	Is Static	静态
+NativePropertyLabel	Is Triggered	已触发
+NativePropertyLabel	IsGlobal	全局模式
+NativePropertyLabel	IsParallaxCorrected	启用视差校正
+NativePropertyLabel	Keep Ship Symmetry	保持船体对称
+NativePropertyLabel	Lower	降低
+NativePropertyLabel	Make Floaters Square	将浮力体积设为方形
+NativePropertyLabel	Mask	遮罩
+NativePropertyLabel	Match with editor camera	匹配编辑器相机
+NativePropertyLabel	Material	材质
+NativePropertyLabel	Maximum Decal Size	最大贴花尺寸
+NativePropertyLabel	Maximum Distance from Nav Mesh	距导航网格的最大距离
+NativePropertyLabel	Maximum Height from Terrain	距地形的最大高度
+NativePropertyLabel	Mesh	网格
+NativePropertyLabel	Mesh 1 Local Rotation	网格 1 局部旋转
+NativePropertyLabel	Mesh 2 Local Rotation	网格 2 局部旋转
+NativePropertyLabel	Mesh 3 Local Rotation	网格 3 局部旋转
+NativePropertyLabel	Mesh Mod	网格模式
+NativePropertyLabel	Mesh Random Variation Seed	网格随机变体种子
+NativePropertyLabel	MeshName	网格名称
+NativePropertyLabel	Minimum Decal Size	最小贴花尺寸
+NativePropertyLabel	Minimum Height from Terrain	距地形的最小高度
+NativePropertyLabel	Minimum Volume Height Cutoff	体积高度最小截断值
+NativePropertyLabel	Mip	MIP 层级
+NativePropertyLabel	Missile Only	仅投射物
+NativePropertyLabel	Mock Volume Count	模拟体积数量
+NativePropertyLabel	Mock generation	模拟生成
+NativePropertyLabel	ModeAIntensity	模式 A 强度
+NativePropertyLabel	ModeAStayTime	模式 A 持续时间
+NativePropertyLabel	ModeBIntensity	模式 B 强度
+NativePropertyLabel	ModeBStayTime	模式 B 持续时间
+NativePropertyLabel	Morph Animation Name	形态动画名称
+NativePropertyLabel	Morph Animation Phase	形态动画相位
+NativePropertyLabel	Move Amount	移动幅度
+NativePropertyLabel	Move Duration	移动持续时间
+NativePropertyLabel	Near	近裁剪面
+NativePropertyLabel	NormalMap	法线贴图
+NativePropertyLabel	Override Factor Color	覆盖调制颜色
+NativePropertyLabel	Override Sound	覆盖声音
+NativePropertyLabel	Overrided Max Distance	覆盖最大距离
+NativePropertyLabel	Overrided Min Distance	覆盖最小距离
+NativePropertyLabel	Overrided Volume Multiplier	覆盖音量倍数
+NativePropertyLabel	Partial Bake For Current Level	部分烘焙当前层级
+NativePropertyLabel	Path Name	路径名称
+NativePropertyLabel	Place Decals	放置贴花
+NativePropertyLabel	Placement Surface	放置表面
+NativePropertyLabel	Placement Terrain Physics Material	放置地形物理材质
+NativePropertyLabel	Play On Startup	启动时播放
+NativePropertyLabel	Ragdoll Enabled	已启用布娃娃
+NativePropertyLabel	Random Rotate Max	随机旋转最大值
+NativePropertyLabel	Random Rotate Min	随机旋转最小值
+NativePropertyLabel	RayCast Quality	射线检测质量
+NativePropertyLabel	Rebuild Grid	重建网格
+NativePropertyLabel	Refresh River Area Texture	刷新河流区域纹理
+NativePropertyLabel	Regenerate	重新生成
+NativePropertyLabel	Render Skybox	渲染天空盒
+NativePropertyLabel	Reset Every Frame	每帧重置
+NativePropertyLabel	Revert Last Rotations	还原上次旋转
+NativePropertyLabel	Rise	升高
+NativePropertyLabel	River Mod	河流模式
+NativePropertyLabel	Road Elevation Offset From Terrain	道路相对地形的高度偏移
+NativePropertyLabel	Road Material Name	道路材质名称
+NativePropertyLabel	Road Max Turn Angle	道路最大转角
+NativePropertyLabel	Road Mesh Variation 1	道路网格变体 1
+NativePropertyLabel	Road Mesh Variation 2	道路网格变体 2
+NativePropertyLabel	Road Mesh Variation 3	道路网格变体 3
+NativePropertyLabel	Road Tesselation Distance Threshold	道路细分距离阈值
+NativePropertyLabel	Road Width	道路宽度
+NativePropertyLabel	Rotate To Camera	朝向相机旋转
+NativePropertyLabel	Save Image	保存图像
+NativePropertyLabel	Seed	随机种子
+NativePropertyLabel	Select Decals	选择贴花
+NativePropertyLabel	Select Objects	选择对象
+NativePropertyLabel	Select Prefabs	选择预制体
+NativePropertyLabel	Selection Set	选择集
+NativePropertyLabel	Shape	形状
+NativePropertyLabel	Show	显示
+NativePropertyLabel	Show Display	显示画面
+NativePropertyLabel	Show Panel	显示面板
+NativePropertyLabel	Show River Area	显示河流区域
+NativePropertyLabel	Skeleton Name	骨架名称
+NativePropertyLabel	SkeletonName	骨架名称
+NativePropertyLabel	Slice Volumes Vertically	垂直切分体积
+NativePropertyLabel	Snap Terrain to Entity	将地形吸附到实体
+NativePropertyLabel	Snap To Water Planes	吸附到水面平面
+NativePropertyLabel	Snapshot Name	快照名称
+NativePropertyLabel	Speed	速度
+NativePropertyLabel	Speed Multiplier	速度倍率
+NativePropertyLabel	Start Fadeout	开始淡出
+NativePropertyLabel	Start Offset	起始偏移
+NativePropertyLabel	SummerMaterial	夏季材质
+NativePropertyLabel	TestType	测试类型
+NativePropertyLabel	Terrain Height Offset	地形高度偏移
+NativePropertyLabel	Text	文本
+NativePropertyLabel	Texture Tile Forward	纹理纵向平铺
+NativePropertyLabel	Texture Tile Side	纹理横向平铺
+NativePropertyLabel	Tiling	平铺
+NativePropertyLabel	TimeOffset	时间偏移
+NativePropertyLabel	TimeToModeA	转为模式 A 的时间
+NativePropertyLabel	TimeToModeB	转为模式 B 的时间
+NativePropertyLabel	Toggle Enable Physics	切换物理启用状态
+NativePropertyLabel	Trigger Shape	触发区域形状
+NativePropertyLabel	Up Movement Amount	向上移动幅度
+NativePropertyLabel	Up Movement Frequency	向上移动频率
+NativePropertyLabel	Value	值
+NativePropertyLabel	Visualize Last Operation	显示上次操作
+NativePropertyLabel	Volume Maximum Aspect Ratio	体积最大宽高比
+NativePropertyLabel	Water Plane Height Offset	水面高度偏移
+NativePropertyLabel	Water Prefab	水面预制体
+NativePropertyLabel	Width	宽度
+NativePropertyLabel	WinterMaterial	冬季材质
+NativePropertyLabel	Z Scale	Z 轴缩放
+NativePropertyLabel	path_cache_point_index	路径缓存点索引
+NativePropertyButton	Apply	应用
+NativePropertyButton	Apply Random Rotation to Selected Objects	对选中对象应用随机旋转
+NativePropertyButton	Auto Arrange Bridge Ramp Physics'	自动调整登船坡道物理
+NativePropertyButton	Button	按钮
+NativePropertyButton	Check Meshes	检查网格
+NativePropertyButton	Create	创建
+NativePropertyButton	Create Physics Body Around Spline	在样条周围创建物理碰撞体
+NativePropertyButton	Fix Nodes	修复节点
+NativePropertyButton	Generate	生成
+NativePropertyButton	Generate Volumes	生成体积
+NativePropertyButton	Match with editor camera	匹配编辑器相机
+NativePropertyButton	Partial Bake For Current Level	部分烘焙当前层级
+NativePropertyButton	Place Decals	放置贴花
+NativePropertyButton	Rebuild Grid	重建网格
+NativePropertyButton	Refresh River Area Texture	刷新河流区域纹理
+NativePropertyButton	Regenerate	重新生成
+NativePropertyButton	Revert Last Rotations	还原上次旋转
+NativePropertyButton	Save Image	保存图像
+NativePropertyButton	Select Objects	选择对象
+NativePropertyButton	Show Display	显示画面
+NativePropertyButton	Show Panel	显示面板
+NativePropertyButton	Snap Terrain to Entity	将地形吸附到实体
+NativePropertyButton	Toggle Enable Physics	切换物理启用状态
+NativePropertyButton	Visualize Last Operation	显示上次操作
+NativeUiButton	Debug Operation A	调试操作 A
+NativeUiButton	Debug Operation B	调试操作 B
+NativeUiButton	Send Validate Callback	发送验证回调
+NativeUiButton	Debug Operation C	调试操作 C
+NativeUiButton	Debug Operation D	调试操作 D
+NativeUiButton	Debug Operation E	调试操作 E
+NativeUiButton	Octahedral	八面体
+NativeUiButton	B-Bone	弯曲骨骼
+NativeUiButton	Stick	线段
+*	Thumbnail	缩略图
+*	Model Viewer	模型查看器
+NativeUiLabel	Atmosphere:	氛围：
+NativeUiLabel	Season	季节
+NativeUiLabel	Ignore Water Surface	忽略水面
+NativeUiEnum	summer	夏季
+NativeUiEnum	fall	秋季
+NativeUiEnum	winter	冬季
+NativeUiEnum	spring	春季
+NativeUiLabel	render_reflection	渲染反射
+NativeUiLabel	uses_instancing	使用实例化
+NativeUiLabel	is_compute_shader	计算着色器
+NativeUiLabel	render_refraction	渲染折射
+NativeUiLabel	render_refraction_optional	可选折射渲染
+NativeUiLabel	uses_geometry_pass	使用几何渲染通道
+NativeUiLabel	tessellation_always	始终进行曲面细分
+NativeUiLabel	tessellation_displacement	曲面细分置换
+NativeUiLabel	disable_early_depth_stencil	禁用提前深度模板测试
+NativeUiLabel	require_local_wind_params	需要局部风参数
+NativeUiLabel	deferred_pass	延迟渲染通道
+NativeUiLabel	require_albedo	需要基础颜色
+NativeUiLabel	require_gbuffer	需要几何缓冲
+NativeUiLabel	require_gbuffer_optional	可选几何缓冲
+NativeUiLabel	require_world_inverse	需要世界逆变换
+NativeUiLabel	custom_inverse_world_matrix	自定义世界逆矩阵
+NativeUiLabel	uses_gpu_billboards	使用 GPU 公告板
+NativeUiLabel	uses_gpu_cloth_animation	使用 GPU 布料动画
+NativeUiLabel	uses_decal_rendering	使用贴花渲染
+NativeUiLabel	enforces_vector_arguments_to_mesh	强制网格向量参数
+NativeUiLabel	uses_depth	使用深度
+NativeUiLabel	shader_cache_always_valid	着色器缓存始终有效
+NativeUiLabel	depth_prepass	深度预处理通道
+NativeUiLabel	output_alpha_to_gbuffer	输出透明度到几何缓冲
+NativeUiLabel	blood_enabled	启用血迹
+NativeUiLabel	rain_enabled	启用雨效果
+NativeUiLabel	snow_enabled	启用雪效果
+NativeUiLabel	use_compressed_flora_instancing	使用压缩植被实例化
+NativeUiLabel	use_point_lights	使用点光源
+NativeUiLabel	enable_cloth_simulation	启用布料模拟
+NativeUiLabel	low_quality_shaders	低质量着色器
+NativeUiLabel	high_quality_shaders	高质量着色器
+NativeUiLabel	use_ssr	使用屏幕空间反射
+NativeUiLabel	dont_fetch_textures	不读取纹理
+NativeUiLabel	instancing_enabled	启用实例化
+NativeUiLabel	use_dxt5_normalmap	使用 DXT5 法线贴图
+NativeUiLabel	use_dxt5_detail_normalmap	使用 DXT5 细节法线贴图
+NativeUiLabel	use_bc5_normalmap	使用 BC5 法线贴图
+NativeUiLabel	use_bc5_detail_normalmap	使用 BC5 细节法线贴图
+NativeUiLabel	use_smooth_fade_out	使用平滑淡出
+NativeUiLabel	use_depth_buffer_flipping	使用深度缓冲翻转
+NativeUiLabel	two_sided_render	双面渲染
+NativeUiLabel	write_motion_vectors	写入运动向量
+NativeUiLabel	draw_entity_ids	绘制实体编号
+NativeUiLabel	use_custom_clipping	使用自定义裁剪
+NativeUiLabel	use_dynamic_instancing	使用动态实例化
+NativeUiLabel	use_prt_ambient	使用 PRT 环境光
+NativeUiLabel	show_shader_complexity	显示着色器复杂度
+NativeUiLabel	show_vertex_colors	显示顶点颜色
+NativeUiLabel	show_texture_density	显示纹理密度
+NativeUiLabel	show_tiled_render_light_overdraw	显示分块灯光重复绘制
+NativeUiLabel	show_tiled_render_decal_overdraw	显示分块贴花重复绘制
+NativeUiButton	 Set to Current Local 	设为当前局部值
+NativeUiButton	 Reset to Default 	重置为默认值
+NativeUiLabel	Barrier3d	三维屏障
+NativeUiLabel	ID	编号
+NativeUiLabel	Textures	纹理
+NativeUiLabel	Swing 1 Limit	摆动 1 限制
+NativeUiLabel	Swing 2 Limit	摆动 2 限制
+NativeUiButton	Grow	扩展
+NativeUiButton	Grow3D	三维扩展
+NativeUiButton	Shrink	收缩
+NativeUiLabel	2nd Material Mask(B)	第二材质遮罩（B 通道）
+NativeUiLabel	DiffuseMap	漫反射贴图
+NativeUiLabel	SpecularMap	高光贴图
+NativeUiLabel	Size	尺寸
+NativeUiLabel	Flora: 	植被：
+NativeUiLabel	Female	女性
+NativeUiLabel	Duration	持续时间
+NativeUiLabel	Source 1	源 1
+NativeUiLabel	Source 2	源 2
+NativeUiLabel	Param 1	参数 1
+NativeUiLabel	Param 2	参数 2
+NativeUiLabel	Priority	优先级
+NativeUiButton	Re-cook	重新生成
+NativeUiLabel	Gust	阵风
+NativeUiLabel	grass	草类
+NativeUiLabel	rock	岩石类
+NativeUiLabel	tree	树木类
+NativeUiLabel	worldmap_tree	世界地图树木类
+NativeUiLabel	Linear Damping_	线性阻尼
+NativeUiLabel	Angular Damping_	角阻尼
+NativeUiLabel	Dont Stick Missiles_	不附着投射物
+NativeUiLabel	Export BO_body	导出碰撞体
+NativeUiLabel	Y Value	Y 值
+NativeUiLabel	Locked	锁定
+NativeUiLabel	Param 3	参数 3
+NativeUiChoice	default	默认
+NativeUiChoice	standard	标准
+NativeUiChoice	metallic	金属
+NativeUiChoice	terrain	地形
+NativeUiChoice	deferred	延迟渲染
+NativeUiChoice	face	面部
+NativeUiChoice	flora	植被
+NativeUiChoice	flora_billboard	植被广告牌
+NativeUiChoice	grass	草地
+NativeUiChoice	flora_billboard_dynamic_shadowed	带动态阴影的植被广告牌
+NativeUiChoice	skybox	天空盒
+NativeUiChoice	translucent_face	半透明面部
+NativeUiChoice	none	无
+NativeUiChoice	Albedo(DXT1/DXT5 - RGBA_8)	颜色（DXT1/DXT5 - RGBA_8）
+NativeUiChoice	Albedo_HQ(BC7 - RGBA_8)	高质颜色（BC7 - RGBA_8）
+NativeUiChoice	Normal(DXT5/BC5 - RGBA_8)	法线（DXT5/BC5 - RGBA_8）
+NativeUiChoice	Specular(DXT1/DXT5 - RGBA_8)	高光（DXT1/DXT5 - RGBA_8）
+NativeUiChoice	HDR(BC6 - RGBA_16F)	HDR图（BC6 - RGBA_16F）
+NativeUiChoice	Heightmap(BC4 - R8)	高度图（BC4 - R8）
+NativeUiChoice	animated	动画
+NativeUiChoice	select_random	随机选择
+NativeUiChoice	Low	低
+NativeUiChoice	Medium	中
+NativeUiChoice	High	高
+NativeUiChoice	Export only lod_0(s)	仅导出 LOD 0
+NativeUiChoice	Export all lods	导出全部 LOD
+
+# Display-only exact atmosphere choices; canonical names stay unchanged
+AtmosphereChoice	brightness_calibration_screen	亮度校准画面 (brightness_calibration_screen)
+AtmosphereChoice	character_menu	角色菜单 (character_menu)
+AtmosphereChoice	character_menu_a	角色菜单 A (character_menu_a)
+AtmosphereChoice	character_pose_atmosphere	角色姿势氛围 (character_pose_atmosphere)
+AtmosphereChoice	conv_aserai_lordshall_0	对话·阿塞莱领主大厅 0 (conv_aserai_lordshall_0)
+AtmosphereChoice	conv_aserai_tavern_0	对话·阿塞莱酒馆 0 (conv_aserai_tavern_0)
+AtmosphereChoice	conv_aserai_town_night_0	对话·阿塞莱城镇夜晚 0 (conv_aserai_town_night_0)
+AtmosphereChoice	conv_aserai_town_noon_0	对话·阿塞莱城镇正午 0 (conv_aserai_town_noon_0)
+AtmosphereChoice	conv_aserai_town_sunset_0	对话·阿塞莱城镇日落 0 (conv_aserai_town_sunset_0)
+AtmosphereChoice	conv_battania_lordshall_0	对话·巴旦尼亚领主大厅 0 (conv_battania_lordshall_0)
+AtmosphereChoice	conv_battania_tavern_0	对话·巴旦尼亚酒馆 0 (conv_battania_tavern_0)
+AtmosphereChoice	conv_battania_town_night_0	对话·巴旦尼亚城镇夜晚 0 (conv_battania_town_night_0)
+AtmosphereChoice	conv_battania_town_noon_0	对话·巴旦尼亚城镇正午 0 (conv_battania_town_noon_0)
+AtmosphereChoice	conv_battania_town_sunset_0	对话·巴旦尼亚城镇日落 0 (conv_battania_town_sunset_0)
+AtmosphereChoice	conv_desert_night_0	对话·沙漠夜晚 0 (conv_desert_night_0)
+AtmosphereChoice	conv_desert_noon_0	对话·沙漠正午 0 (conv_desert_noon_0)
+AtmosphereChoice	conv_desert_sunset_0	对话·沙漠日落 0 (conv_desert_sunset_0)
+AtmosphereChoice	conv_empire_lordshall_0	对话·帝国领主大厅 0 (conv_empire_lordshall_0)
+AtmosphereChoice	conv_empire_tavern_0	对话·帝国酒馆 0 (conv_empire_tavern_0)
+AtmosphereChoice	conv_empire_town_night_0	对话·帝国城镇夜晚 0 (conv_empire_town_night_0)
+AtmosphereChoice	conv_empire_town_noon_0	对话·帝国城镇正午 0 (conv_empire_town_noon_0)
+AtmosphereChoice	conv_empire_town_sunset_0	对话·帝国城镇日落 0 (conv_empire_town_sunset_0)
+AtmosphereChoice	conv_forest_night_0	对话·森林夜晚 0 (conv_forest_night_0)
+AtmosphereChoice	conv_forest_noon_0	对话·森林正午 0 (conv_forest_noon_0)
+AtmosphereChoice	conv_forest_sunset_0	对话·森林日落 0 (conv_forest_sunset_0)
+AtmosphereChoice	conv_khuzait_lordshall_0	对话·库赛特领主大厅 0 (conv_khuzait_lordshall_0)
+AtmosphereChoice	conv_khuzait_tavern_0	对话·库赛特酒馆 0 (conv_khuzait_tavern_0)
+AtmosphereChoice	conv_khuzait_town_night_0	对话·库赛特城镇夜晚 0 (conv_khuzait_town_night_0)
+AtmosphereChoice	conv_khuzait_town_noon_0	对话·库赛特城镇正午 0 (conv_khuzait_town_noon_0)
+AtmosphereChoice	conv_khuzait_town_sunset_0	对话·库赛特城镇日落 0 (conv_khuzait_town_sunset_0)
+AtmosphereChoice	conv_plains_night_0	对话·平原夜晚 0 (conv_plains_night_0)
+AtmosphereChoice	conv_plains_noon_0	对话·平原正午 0 (conv_plains_noon_0)
+AtmosphereChoice	conv_plains_sunset_0	对话·平原日落 0 (conv_plains_sunset_0)
+AtmosphereChoice	conv_snow_night_0	对话·雪地夜晚 0 (conv_snow_night_0)
+AtmosphereChoice	conv_snow_noon_0	对话·雪地正午 0 (conv_snow_noon_0)
+AtmosphereChoice	conv_snow_sunset_0	对话·雪地日落 0 (conv_snow_sunset_0)
+AtmosphereChoice	conv_steppe_night_0	对话·草原夜晚 0 (conv_steppe_night_0)
+AtmosphereChoice	conv_steppe_noon_0	对话·草原正午 0 (conv_steppe_noon_0)
+AtmosphereChoice	conv_steppe_sunset_0	对话·草原日落 0 (conv_steppe_sunset_0)
+AtmosphereChoice	conv_sturgia_lordshall_0	对话·斯特吉亚领主大厅 0 (conv_sturgia_lordshall_0)
+AtmosphereChoice	conv_sturgia_tavern_0	对话·斯特吉亚酒馆 0 (conv_sturgia_tavern_0)
+AtmosphereChoice	conv_sturgia_town_night_0	对话·斯特吉亚城镇夜晚 0 (conv_sturgia_town_night_0)
+AtmosphereChoice	conv_sturgia_town_noon_0	对话·斯特吉亚城镇正午 0 (conv_sturgia_town_noon_0)
+AtmosphereChoice	conv_sturgia_town_sunset_0	对话·斯特吉亚城镇日落 0 (conv_sturgia_town_sunset_0)
+AtmosphereChoice	conv_vlandia_lordshall_0	对话·瓦兰迪亚领主大厅 0 (conv_vlandia_lordshall_0)
+AtmosphereChoice	conv_vlandia_tavern_0	对话·瓦兰迪亚酒馆 0 (conv_vlandia_tavern_0)
+AtmosphereChoice	conv_vlandia_town_night_0	对话·瓦兰迪亚城镇夜晚 0 (conv_vlandia_town_night_0)
+AtmosphereChoice	conv_vlandia_town_noon_0	对话·瓦兰迪亚城镇正午 0 (conv_vlandia_town_noon_0)
+AtmosphereChoice	conv_vlandia_town_sunset_0	对话·瓦兰迪亚城镇日落 0 (conv_vlandia_town_sunset_0)
+AtmosphereChoice	crafting_thumbnail_atmo	锻造缩略图氛围 (crafting_thumbnail_atmo)
+AtmosphereChoice	default_atmosphere	默认氛围 (default_atmosphere)
+AtmosphereChoice	default_fall	默认秋季 (default_fall)
+AtmosphereChoice	default_spring	默认春季 (default_spring)
+AtmosphereChoice	default_summer	默认夏季 (default_summer)
+AtmosphereChoice	default_winter	默认冬季 (default_winter)
+AtmosphereChoice	editor_atmosphere	编辑器氛围 (editor_atmosphere)
+AtmosphereChoice	editor_default	编辑器默认 (editor_default)
+AtmosphereChoice	exposure_calibration_interior	室内曝光校准 (exposure_calibration_interior)
+AtmosphereChoice	GG_atmosphere	GG 氛围 (GG_atmosphere)
+AtmosphereChoice	ibl_prop_test	图像照明道具测试 (ibl_prop_test)
+AtmosphereChoice	ibl_shop	图像照明商店 (ibl_shop)
+AtmosphereChoice	ibl_studio	图像照明工作室 (ibl_studio)
+AtmosphereChoice	interior	室内 (interior)
+AtmosphereChoice	inventory	物品栏 (inventory)
+AtmosphereChoice	item_scene_atmosphere	物品场景氛围 (item_scene_atmosphere)
+AtmosphereChoice	main_menu_a_new	新版主菜单 A (main_menu_a_new)
+AtmosphereChoice	MP_naval_01_00_SemiCloudy	多人海战 01:00·局部多云 (MP_naval_01_00_SemiCloudy)
+AtmosphereChoice	MP_naval_02_30_night	多人海战 02:30·夜晚 (MP_naval_02_30_night)
+AtmosphereChoice	MP_naval_04_30_Cloudy	多人海战 04:30·多云 (MP_naval_04_30_Cloudy)
+AtmosphereChoice	MP_naval_06_00_Cloudy	多人海战 06:00·多云 (MP_naval_06_00_Cloudy)
+AtmosphereChoice	MP_naval_10_00_Cloudy	多人海战 10:00·多云 (MP_naval_10_00_Cloudy)
+AtmosphereChoice	MP_naval_11_00_Cloudy	多人海战 11:00·多云 (MP_naval_11_00_Cloudy)
+AtmosphereChoice	night_clear	晴朗夜晚 (night_clear)
+AtmosphereChoice	prefab_atmosphere	预制体氛围 (prefab_atmosphere)
+AtmosphereChoice	scene_atmosphere	场景氛围 (scene_atmosphere)
+AtmosphereChoice	test	测试 (test)
+AtmosphereChoice	TOD_01_00_HeavyRain	时段 01:00·大雨 (TOD_01_00_HeavyRain)
+AtmosphereChoice	TOD_01_00_SemiCloudy	时段 01:00·局部多云 (TOD_01_00_SemiCloudy)
+AtmosphereChoice	TOD_02_00_SemiCloudy	时段 02:00·局部多云 (TOD_02_00_SemiCloudy)
+AtmosphereChoice	TOD_03_00_SemiCloudy	时段 03:00·局部多云 (TOD_03_00_SemiCloudy)
+AtmosphereChoice	TOD_04_00_SemiCloudy	时段 04:00·局部多云 (TOD_04_00_SemiCloudy)
+AtmosphereChoice	TOD_05_00_SemiCloudy	时段 05:00·局部多云 (TOD_05_00_SemiCloudy)
+AtmosphereChoice	TOD_06_00_Foggy	时段 06:00·有雾 (TOD_06_00_Foggy)
+AtmosphereChoice	TOD_06_00_Overcast	时段 06:00·阴天 (TOD_06_00_Overcast)
+AtmosphereChoice	TOD_06_00_SemiCloudy	时段 06:00·局部多云 (TOD_06_00_SemiCloudy)
+AtmosphereChoice	TOD_06_30_cloudy_sunset2	时段 06:30·多云日落 2 (TOD_06_30_cloudy_sunset2)
+AtmosphereChoice	TOD_07_00_SemiCloudy	时段 07:00·局部多云 (TOD_07_00_SemiCloudy)
+AtmosphereChoice	TOD_08_00_Overcast	时段 08:00·阴天 (TOD_08_00_Overcast)
+AtmosphereChoice	TOD_08_00_SemiCloudy	时段 08:00·局部多云 (TOD_08_00_SemiCloudy)
+AtmosphereChoice	TOD_09_00_SemiCloudy	时段 09:00·局部多云 (TOD_09_00_SemiCloudy)
+AtmosphereChoice	TOD_10_00_SemiCloudy	时段 10:00·局部多云 (TOD_10_00_SemiCloudy)
+AtmosphereChoice	TOD_11_00_SemiCloudy	时段 11:00·局部多云 (TOD_11_00_SemiCloudy)
+AtmosphereChoice	TOD_12_00_HeavyRain	时段 12:00·大雨 (TOD_12_00_HeavyRain)
+AtmosphereChoice	TOD_12_00_Overcast	时段 12:00·阴天 (TOD_12_00_Overcast)
+AtmosphereChoice	TOD_12_00_SemiCloudy	时段 12:00·局部多云 (TOD_12_00_SemiCloudy)
+AtmosphereChoice	TOD_photo_01_00_SemiCloudy	拍照时段 01:00·局部多云 (TOD_photo_01_00_SemiCloudy)
+AtmosphereChoice	TOD_photo_02_00_SemiCloudy	拍照时段 02:00·局部多云 (TOD_photo_02_00_SemiCloudy)
+AtmosphereChoice	TOD_photo_02_30_night	拍照时段 02:30·夜晚 (TOD_photo_02_30_night)
+AtmosphereChoice	TOD_photo_02_30_rainy_night	拍照时段 02:30·雨夜 (TOD_photo_02_30_rainy_night)
+AtmosphereChoice	TOD_photo_04_00_night	拍照时段 04:00·夜晚 (TOD_photo_04_00_night)
+AtmosphereChoice	TOD_photo_05_00_sunset	拍照时段 05:00·日落 (TOD_photo_05_00_sunset)
+AtmosphereChoice	TOD_photo_05_00_sunset2	拍照时段 05:00·日落 2 (TOD_photo_05_00_sunset2)
+AtmosphereChoice	TOD_photo_06_00_Cloudy	拍照时段 06:00·多云 (TOD_photo_06_00_Cloudy)
+AtmosphereChoice	TOD_photo_06_00_Foggy	拍照时段 06:00·有雾 (TOD_photo_06_00_Foggy)
+AtmosphereChoice	TOD_photo_06_00_sunset	拍照时段 06:00·日落 (TOD_photo_06_00_sunset)
+AtmosphereChoice	TOD_photo_06_30_cloudy_sunst2	拍照时段 06:30·多云日落 2 (TOD_photo_06_30_cloudy_sunst2)
+AtmosphereChoice	TOD_photo_07_00_Cloudy	拍照时段 07:00·多云 (TOD_photo_07_00_Cloudy)
+AtmosphereChoice	TOD_photo_08_00_Cloudy	拍照时段 08:00·多云 (TOD_photo_08_00_Cloudy)
+AtmosphereChoice	TOD_photo_08_00_Cloudy2	拍照时段 08:00·多云 2 (TOD_photo_08_00_Cloudy2)
+AtmosphereChoice	TOD_photo_08_00_rain_storm	拍照时段 08:00·暴风雨 (TOD_photo_08_00_rain_storm)
+AtmosphereChoice	TOD_photo_09_00_Cloudy	拍照时段 09:00·多云 (TOD_photo_09_00_Cloudy)
+AtmosphereChoice	TOD_photo_09_00_Cloudy2	拍照时段 09:00·多云 2 (TOD_photo_09_00_Cloudy2)
+AtmosphereChoice	TOD_photo_09_00_rain	拍照时段 09:00·降雨 (TOD_photo_09_00_rain)
+AtmosphereChoice	TOD_photo_10_00_Cloudy	拍照时段 10:00·多云 (TOD_photo_10_00_Cloudy)
+AtmosphereChoice	TOD_photo_10_00_rain_storm	拍照时段 10:00·暴风雨 (TOD_photo_10_00_rain_storm)
+AtmosphereChoice	TOD_photo_10_00_semi_cloudy	拍照时段 10:00·局部多云 (TOD_photo_10_00_semi_cloudy)
+AtmosphereChoice	TOD_photo_10_00_SemiCloudy	拍照时段 10:00·局部多云 (TOD_photo_10_00_SemiCloudy)
+AtmosphereChoice	TOD_photo_11_00_Cloudy	拍照时段 11:00·多云 (TOD_photo_11_00_Cloudy)
+AtmosphereChoice	TOD_photo_11_00_overcast	拍照时段 11:00·阴天 (TOD_photo_11_00_overcast)
+AtmosphereChoice	TOD_photo_11_00_SemiCloudy	拍照时段 11:00·局部多云 (TOD_photo_11_00_SemiCloudy)
+AtmosphereChoice	visual_test_atmosphere	视觉测试氛围 (visual_test_atmosphere)
+AtmosphereChoice	visual_test_atmosphere_with_envmap	含环境贴图的视觉测试氛围 (visual_test_atmosphere_with_envmap)
+AtmosphereChoice	visual_test_darklights_atmosphere	暗光视觉测试氛围 (visual_test_darklights_atmosphere)
+AtmosphereChoice	visual_test_envmap_atmo	环境贴图视觉测试氛围 (visual_test_envmap_atmo)
+AtmosphereChoice	visual_test_face_atmosphere	面部视觉测试氛围 (visual_test_face_atmosphere)
+AtmosphereChoice	visual_test_hair_atmosphere	头发视觉测试氛围 (visual_test_hair_atmosphere)
+AtmosphereChoice	visual_test_lights	灯光视觉测试 (visual_test_lights)
+AtmosphereChoice	visual_test_vegetation_atmosphere	植被视觉测试氛围 (visual_test_vegetation_atmosphere)
+AtmosphereChoice	worldmap_base_atmosphere	世界地图基础氛围 (worldmap_base_atmosphere)
+AtmosphereChoice	coastal_nord	诺德海岸 (coastal_nord)
+AtmosphereChoice	conv_aserai_shipyard_night_0	对话·阿塞莱船坞夜晚 0 (conv_aserai_shipyard_night_0)
+AtmosphereChoice	conv_aserai_shipyard_noon_0	对话·阿塞莱船坞正午 0 (conv_aserai_shipyard_noon_0)
+AtmosphereChoice	conv_aserai_shipyard_sunset_0	对话·阿塞莱船坞日落 0 (conv_aserai_shipyard_sunset_0)
+AtmosphereChoice	conv_battania_shipyard_night_0	对话·巴旦尼亚船坞夜晚 0 (conv_battania_shipyard_night_0)
+AtmosphereChoice	conv_battania_shipyard_noon_0	对话·巴旦尼亚船坞正午 0 (conv_battania_shipyard_noon_0)
+AtmosphereChoice	conv_battania_shipyard_sunset_0	对话·巴旦尼亚船坞日落 0 (conv_battania_shipyard_sunset_0)
+AtmosphereChoice	conv_empire_shipyard_night_0	对话·帝国船坞夜晚 0 (conv_empire_shipyard_night_0)
+AtmosphereChoice	conv_empire_shipyard_noon_0	对话·帝国船坞正午 0 (conv_empire_shipyard_noon_0)
+AtmosphereChoice	conv_empire_shipyard_sunset_0	对话·帝国船坞日落 0 (conv_empire_shipyard_sunset_0)
+AtmosphereChoice	conv_khuzait_shipyard_night_0	对话·库赛特船坞夜晚 0 (conv_khuzait_shipyard_night_0)
+AtmosphereChoice	conv_khuzait_shipyard_noon_0	对话·库赛特船坞正午 0 (conv_khuzait_shipyard_noon_0)
+AtmosphereChoice	conv_khuzait_shipyard_sunset_0	对话·库赛特船坞日落 0 (conv_khuzait_shipyard_sunset_0)
+AtmosphereChoice	conv_nord_lordshall_0	对话·诺德领主大厅 0 (conv_nord_lordshall_0)
+AtmosphereChoice	conv_nord_shipyard_night_0	对话·诺德船坞夜晚 0 (conv_nord_shipyard_night_0)
+AtmosphereChoice	conv_nord_shipyard_noon_0	对话·诺德船坞正午 0 (conv_nord_shipyard_noon_0)
+AtmosphereChoice	conv_nord_shipyard_sunset_0	对话·诺德船坞日落 0 (conv_nord_shipyard_sunset_0)
+AtmosphereChoice	conv_nord_tavern_0	对话·诺德酒馆 0 (conv_nord_tavern_0)
+AtmosphereChoice	conv_nord_town_night_0	对话·诺德城镇夜晚 0 (conv_nord_town_night_0)
+AtmosphereChoice	conv_nord_town_noon_0	对话·诺德城镇正午 0 (conv_nord_town_noon_0)
+AtmosphereChoice	conv_nord_town_sunset_0	对话·诺德城镇日落 0 (conv_nord_town_sunset_0)
+AtmosphereChoice	conv_nord_village_night_0	对话·诺德村庄夜晚 0 (conv_nord_village_night_0)
+AtmosphereChoice	conv_nord_village_noon_0	对话·诺德村庄正午 0 (conv_nord_village_noon_0)
+AtmosphereChoice	conv_nord_village_sunset_0	对话·诺德村庄日落 0 (conv_nord_village_sunset_0)
+AtmosphereChoice	conv_sturgia_shipyard_night_0	对话·斯特吉亚船坞夜晚 0 (conv_sturgia_shipyard_night_0)
+AtmosphereChoice	conv_sturgia_shipyard_noon_0	对话·斯特吉亚船坞正午 0 (conv_sturgia_shipyard_noon_0)
+AtmosphereChoice	conv_sturgia_shipyard_sunset_0	对话·斯特吉亚船坞日落 0 (conv_sturgia_shipyard_sunset_0)
+AtmosphereChoice	conv_vlandia_shipyard_night_0	对话·瓦兰迪亚船坞夜晚 0 (conv_vlandia_shipyard_night_0)
+AtmosphereChoice	conv_vlandia_shipyard_noon_0	对话·瓦兰迪亚船坞正午 0 (conv_vlandia_shipyard_noon_0)
+AtmosphereChoice	conv_vlandia_shipyard_sunset_0	对话·瓦兰迪亚船坞日落 0 (conv_vlandia_shipyard_sunset_0)
+AtmosphereChoice	GG_nvl_atmos	GG 海战氛围 (GG_nvl_atmos)
+AtmosphereChoice	GG_nvl_fog_atmos	GG 海战雾天氛围 (GG_nvl_fog_atmos)
+AtmosphereChoice	naval_atmosphere_test	海战氛围测试 (naval_atmosphere_test)
+AtmosphereChoice	naval_overcast	海战阴天 (naval_overcast)
+AtmosphereChoice	overcast_nord	诺德阴天 (overcast_nord)
+AtmosphereChoice	overcast_nord_2	诺德阴天 2 (overcast_nord_2)
+AtmosphereChoice	overcast_village1	村庄阴天 1 (overcast_village1)
+AtmosphereChoice	TOD_naval_01_00_SemiCloudy	海战时段 01:00·局部多云 (TOD_naval_01_00_SemiCloudy)
+AtmosphereChoice	TOD_naval_02_00_SemiCloudy	海战时段 02:00·局部多云 (TOD_naval_02_00_SemiCloudy)
+AtmosphereChoice	TOD_naval_02_30_night	海战时段 02:30·夜晚 (TOD_naval_02_30_night)
+AtmosphereChoice	TOD_naval_03_00_sunset	海战时段 03:00·日落 (TOD_naval_03_00_sunset)
+AtmosphereChoice	TOD_naval_04_00_Cloudy	海战时段 04:00·多云 (TOD_naval_04_00_Cloudy)
+AtmosphereChoice	TOD_naval_04_30_Cloudy	海战时段 04:30·多云 (TOD_naval_04_30_Cloudy)
+AtmosphereChoice	TOD_naval_05_00_sunset	海战时段 05:00·日落 (TOD_naval_05_00_sunset)
+AtmosphereChoice	TOD_naval_05_30_Cloudy	海战时段 05:30·多云 (TOD_naval_05_30_Cloudy)
+AtmosphereChoice	TOD_naval_05_30_sunset	海战时段 05:30·日落 (TOD_naval_05_30_sunset)
+AtmosphereChoice	TOD_naval_06_00_Cloudy	海战时段 06:00·多云 (TOD_naval_06_00_Cloudy)
+AtmosphereChoice	TOD_naval_06_00_Foggy	海战时段 06:00·有雾 (TOD_naval_06_00_Foggy)
+AtmosphereChoice	TOD_naval_06_00_sunset	海战时段 06:00·日落 (TOD_naval_06_00_sunset)
+AtmosphereChoice	TOD_naval_06_30_sunset	海战时段 06:30·日落 (TOD_naval_06_30_sunset)
+AtmosphereChoice	TOD_naval_07_00_Cloudy	海战时段 07:00·多云 (TOD_naval_07_00_Cloudy)
+AtmosphereChoice	TOD_naval_07_00_sunset2	海战时段 07:00·日落 2 (TOD_naval_07_00_sunset2)
+AtmosphereChoice	TOD_naval_08_00_Cloudy	海战时段 08:00·多云 (TOD_naval_08_00_Cloudy)
+AtmosphereChoice	TOD_naval_08_00_Cloudy2	海战时段 08:00·多云 2 (TOD_naval_08_00_Cloudy2)
+AtmosphereChoice	TOD_naval_08_00_Overcast	海战时段 08:00·阴天 (TOD_naval_08_00_Overcast)
+AtmosphereChoice	TOD_naval_08_00_rain_storm	海战时段 08:00·暴风雨 (TOD_naval_08_00_rain_storm)
+AtmosphereChoice	TOD_naval_09_00_Cloudy	海战时段 09:00·多云 (TOD_naval_09_00_Cloudy)
+AtmosphereChoice	TOD_naval_09_00_Cloudy2	海战时段 09:00·多云 2 (TOD_naval_09_00_Cloudy2)
+AtmosphereChoice	TOD_naval_09_00_Overcast	海战时段 09:00·阴天 (TOD_naval_09_00_Overcast)
+AtmosphereChoice	TOD_naval_10_00_Cloudy	海战时段 10:00·多云 (TOD_naval_10_00_Cloudy)
+AtmosphereChoice	TOD_naval_10_00_rain_storm	海战时段 10:00·暴风雨 (TOD_naval_10_00_rain_storm)
+AtmosphereChoice	TOD_naval_10_00_SemiCloudy	海战时段 10:00·局部多云 (TOD_naval_10_00_SemiCloudy)
+AtmosphereChoice	TOD_naval_11_00_Cloudy	海战时段 11:00·多云 (TOD_naval_11_00_Cloudy)
+AtmosphereChoice	TOD_naval_11_00_Overcast	海战时段 11:00·阴天 (TOD_naval_11_00_Overcast)
+AtmosphereChoice	TOD_naval_11_00_SemiCloudy	海战时段 11:00·局部多云 (TOD_naval_11_00_SemiCloudy)
+AtmosphereChoice	TOD_naval_12_00_SemiCloudy	海战时段 12:00·局部多云 (TOD_naval_12_00_SemiCloudy)
+FloraPresetChoice	G_forest_foliage	森林植被 G (G_forest_foliage)
+FloraPresetChoice	battania_town_a_flora	巴旦尼亚城镇 A 植被 (battania_town_a_flora)
+FloraPresetChoice	battania_town_a_forest	巴旦尼亚城镇 A 森林 (battania_town_a_forest)
+FloraPresetChoice	battania_town_d_flora	巴旦尼亚城镇 D 植被 (battania_town_d_flora)
+FloraPresetChoice	bozkir_fall	草原秋季 (bozkir_fall)
+FloraPresetChoice	bozkir_spring	草原春季 (bozkir_spring)
+FloraPresetChoice	bozkir_summer	草原夏季 (bozkir_summer)
+FloraPresetChoice	bozkir_wintyer	草原冬季 (bozkir_wintyer)
+FloraPresetChoice	debug_forest	调试森林 (debug_forest)
+FloraPresetChoice	desert_plants	沙漠植物 (desert_plants)
+FloraPresetChoice	destert_hideout_oasis_flora	沙漠藏身处绿洲植被 (destert_hideout_oasis_flora)
+FloraPresetChoice	empire_castle_004_forest	帝国城堡 004 森林 (empire_castle_004_forest)
+FloraPresetChoice	empire_castle_005_flora1	帝国城堡 005 植被 1 (empire_castle_005_flora1)
+FloraPresetChoice	empire_castle_005_flora2	帝国城堡 005 植被 2 (empire_castle_005_flora2)
+FloraPresetChoice	empire_castle_005_forest	帝国城堡 005 森林 (empire_castle_005_forest)
+FloraPresetChoice	empire_grass_village	帝国村庄草地 (empire_grass_village)
+FloraPresetChoice	empire_grass_winter	帝国冬季草地 (empire_grass_winter)
+FloraPresetChoice	empire_village	帝国村庄 (empire_village)
+FloraPresetChoice	empire_village_grass	帝国村庄草丛 (empire_village_grass)
+FloraPresetChoice	empire_village_road	帝国村庄道路 (empire_village_road)
+FloraPresetChoice	empty	空白 (empty)
+FloraPresetChoice	flora_empire_a	帝国植被 A (flora_empire_a)
+FloraPresetChoice	flora_fall_set	秋季植被组 (flora_fall_set)
+FloraPresetChoice	flora_khuzait_a	库赛特植被 A (flora_khuzait_a)
+FloraPresetChoice	flora_spring_set	春季植被组 (flora_spring_set)
+FloraPresetChoice	flora_sturgia_a	斯特吉亚植被 A (flora_sturgia_a)
+FloraPresetChoice	flora_summer_set	夏季植被组 (flora_summer_set)
+FloraPresetChoice	flora_winter_set	冬季植被组 (flora_winter_set)
+FloraPresetChoice	forest_test	森林测试 (forest_test)
+FloraPresetChoice	habitat_flora_a	生境植被 A (habitat_flora_a)
+FloraPresetChoice	habitat_flora_b	生境植被 B (habitat_flora_b)
+FloraPresetChoice	khuzait_steppe_dry	库赛特干燥草原 (khuzait_steppe_dry)
+FloraPresetChoice	khuzait_steppe_green	库赛特翠绿草原 (khuzait_steppe_green)
+FloraPresetChoice	khuzait_summer	库赛特夏季 (khuzait_summer)
+FloraPresetChoice	khuzait_village_flora_bora	库赛特村庄植被 Bora (khuzait_village_flora_bora)
+FloraPresetChoice	khuzait_village_tree_bora	库赛特村庄树木 Bora (khuzait_village_tree_bora)
+FloraPresetChoice	layer_copy_set	图层复制组 (layer_copy_set)
+FloraPresetChoice	mountain_hideout_001	山地藏身处 001 (mountain_hideout_001)
+FloraPresetChoice	mountain_hideout_001_forest_flora	山地藏身处 001 森林植被 (mountain_hideout_001_forest_flora)
+FloraPresetChoice	mountain_hideout_001_pine_forest	山地藏身处 001 松林 (mountain_hideout_001_pine_forest)
+FloraPresetChoice	otgiller_vlandia_city_a	瓦兰迪亚城市 A 草本植物 (otgiller_vlandia_city_a)
+FloraPresetChoice	rocks	岩石 (rocks)
+FloraPresetChoice	siege_003_forest	攻城 003 森林 (siege_003_forest)
+FloraPresetChoice	siege_003_grass	攻城 003 草丛 (siege_003_grass)
+FloraPresetChoice	sturgia_town	斯特吉亚城镇 (sturgia_town)
+FloraPresetChoice	sturgia_town_c_clearing	斯特吉亚城镇 C 林间空地 (sturgia_town_c_clearing)
+FloraPresetChoice	sturgia_town_c_forest	斯特吉亚城镇 C 森林 (sturgia_town_c_forest)
+FloraPresetChoice	sturgia_town_c_sparegrass	斯特吉亚城镇 C 稀疏草丛 (sturgia_town_c_sparegrass)
+FloraPresetChoice	temp	临时 (temp)
+FloraPresetChoice	training_field_flora	训练场植被 (training_field_flora)
+FloraPresetChoice	training_field_green_flora	训练场翠绿植被 (training_field_green_flora)
+FloraPresetChoice	training_field_sparse	训练场稀疏植被 (training_field_sparse)
+FloraPresetChoice	trees_01	树木 01 (trees_01)
+FloraPresetChoice	trees_02	树木 02 (trees_02)
+FloraPresetChoice	trees_03	树木 03 (trees_03)
+FloraPresetChoice	trees_04	树木 04 (trees_04)
+FloraPresetChoice	trees_05	树木 05 (trees_05)
+FloraPresetChoice	trees_empire_a	帝国树木 A (trees_empire_a)
+FloraPresetChoice	vlandia_castle_005	瓦兰迪亚城堡 005 (vlandia_castle_005)
+FloraPresetChoice	flora_nord_summer	诺德夏季植被 (flora_nord_summer)
+FloraPresetChoice	tree_nord_summer	诺德夏季树木 (tree_nord_summer)
+AtmosphereTypeChoice	Dark Night	暗夜
+AtmosphereTypeChoice	Bright Night	明亮夜晚
+AtmosphereTypeChoice	After Sunset	日落之后
+AtmosphereTypeChoice	Sunset	日落
+AtmosphereTypeChoice	Overcast	阴天
+AtmosphereTypeChoice	Semi-Cloudy	少云
+AtmosphereTypeChoice	Late Day Sunny	傍晚晴天
+AtmosphereTypeChoice	ÖĞLE GÜNEŞİ	正午阳光
+# Atmosphere Curve Editor: scoped display only; canonical keys/resources remain unchanged.
+CurveColorGrade	10_heat_death	热寂 (10_heat_death)
+CurveColorGrade	12_rhagaeas_heart	拉盖娅之心 (12_rhagaeas_heart)
+CurveColorGrade	13_calradian_vibes	卡拉迪亚风情 (13_calradian_vibes)
+CurveColorGrade	14_desaturated	降低饱和度 (14_desaturated)
+CurveColorGrade	15_comic	漫画风格 (15_comic)
+CurveColorGrade	1_pop	流行 (1_pop)
+CurveColorGrade	2_aserai_heat	阿塞莱炎热 (2_aserai_heat)
+CurveColorGrade	3_sturgian_cold	斯特吉亚寒冷 (3_sturgian_cold)
+CurveColorGrade	4_calradian_autumn	卡拉迪亚之秋 (4_calradian_autumn)
+CurveColorGrade	5_joys_of_butter	黄油之喜 (5_joys_of_butter)
+CurveColorGrade	6_cinematic_edgy	电影前卫 (6_cinematic_edgy)
+CurveColorGrade	7_cinematic_warm	电影温暖 (7_cinematic_warm)
+CurveColorGrade	8_vintage	复古 (8_vintage)
+CurveColorGrade	9_battanian_badlands	巴旦尼亚荒地 (9_battanian_badlands)
+CurveColorGrade	cg_25c	市场 (cg_25c)
+CurveColorGrade	cg_25c_5b	乡村 (cg_25c_5b)
+CurveColorGrade	cg_50c_5b	山坡 (cg_50c_5b)
+CurveColorGrade	cg_75c	乌云 (cg_75c)
+CurveColorGrade	cg_75c_5b	轻云 (cg_75c_5b)
+CurveColorGrade	cg_blue_20	寒风 (cg_blue_20)
+CurveColorGrade	cg_blue_40	阴影覆盖 (cg_blue_40)
+CurveColorGrade	cg_blue_50	蓝色调50 (cg_blue_50)
+CurveColorGrade	cg_blue_60	诺德之日 (cg_blue_60)
+CurveColorGrade	cg_cooling_lbb	冷却滤镜LBB (cg_cooling_lbb)
+CurveColorGrade	cg_cooling_lbb_10	冷却滤镜LBB10 (cg_cooling_lbb_10)
+CurveColorGrade	cg_cyan_20	青色调20 (cg_cyan_20)
+CurveColorGrade	cg_green_20	绿色调20 (cg_green_20)
+CurveColorGrade	cg_greyscale_100	灰度 (cg_greyscale_100)
+CurveColorGrade	cg_greyscale_50	灰度50 (cg_greyscale_50)
+CurveColorGrade	cg_sepia_20	怀旧棕褐色调20 (cg_sepia_20)
+CurveColorGrade	cg_underwater_20	水下色调20 (cg_underwater_20)
+CurveColorGrade	cg_warming_85	暖色滤镜85 (cg_warming_85)
+CurveColorGrade	cg_yellow_20	黄色调20 (cg_yellow_20)
+CurveColorGrade	color_grade	调色 (color_grade)
+CurveColorGrade	color_grade_aserai_harsh	阿塞莱强烈调色 (color_grade_aserai_harsh)
+CurveColorGrade	color_grade_aserai_soft	阿塞莱柔和 (color_grade_aserai_soft)
+CurveColorGrade	color_grade_battania_harsh	巴旦尼亚强烈调色 (color_grade_battania_harsh)
+CurveColorGrade	color_grade_battania_soft	巴旦尼亚柔和 (color_grade_battania_soft)
+CurveColorGrade	color_grade_empire_harsh	帝国强烈调色 (color_grade_empire_harsh)
+CurveColorGrade	color_grade_empire_soft	帝国柔和 (color_grade_empire_soft)
+CurveColorGrade	color_grade_interior_dungeon	地牢室内调色 (color_grade_interior_dungeon)
+CurveColorGrade	color_grade_khuzait	库赛特 (color_grade_khuzait)
+CurveColorGrade	color_grade_soft_warm	柔暖 (color_grade_soft_warm)
+CurveColorGrade	color_grade_sturgia_harsh	斯特吉亚强烈调色 (color_grade_sturgia_harsh)
+CurveColorGrade	color_grade_sturgia_soft	斯特吉亚柔和 (color_grade_sturgia_soft)
+CurveColorGrade	color_grade_visual_test	视觉测试调色 (color_grade_visual_test)
+CurveColorGrade	color_grade_vlandia_harsh	瓦兰迪亚强烈调色 (color_grade_vlandia_harsh)
+CurveColorGrade	color_grade_vlandia_soft	瓦兰迪亚柔和 (color_grade_vlandia_soft)
+CurveColorGrade	colorgrade_sketch	素描 (colorgrade_sketch)
+CurveColorGrade	colorgrade_tapestry	挂毯 (colorgrade_tapestry)
+CurveColorGrade	colorgrade_tdm_guney	团队死斗南方调色 (colorgrade_tdm_guney)
+CurveColorGrade	filmic_color_grade	胶片调色 (filmic_color_grade)
+CurveColorGrade	worldmap_colorgrade_centraleurope	大地图·中欧调色 (worldmap_colorgrade_centraleurope)
+CurveColorGrade	worldmap_colorgrade_desert	沙漠 (worldmap_colorgrade_desert)
+CurveColorGrade	worldmap_colorgrade_highlands	大地图·高地调色 (worldmap_colorgrade_highlands)
+CurveColorGrade	worldmap_colorgrade_mediterranean	大地图·地中海调色 (worldmap_colorgrade_mediterranean)
+CurveColorGrade	worldmap_colorgrade_night	大地图·夜晚调色 (worldmap_colorgrade_night)
+CurveColorGrade	worldmap_colorgrade_normandy	诺曼底 (worldmap_colorgrade_normandy)
+CurveColorGrade	worldmap_colorgrade_north	北方 (worldmap_colorgrade_north)
+CurveColorGrade	worldmap_colorgrade_rain	大地图·雨天调色 (worldmap_colorgrade_rain)
+CurveColorGrade	worldmap_colorgrade_steppe	草原 (worldmap_colorgrade_steppe)
+CurveColorGrade	worldmap_colorgrade_stratosphere	大地图·平流层调色 (worldmap_colorgrade_stratosphere)
+CurveColorLabel	Fog Ambient Color	雾环境光色
+CurveParameter	CloudShadow	云影
+CurveParameter	Fog&Scatter	雾与散射
+CurveParameter	Misc	其他
+CurveParameter	Postfx	后期效果
+CurveParameter	Sky	天空
+CurveParameter	Sun	太阳
+CurveParameter	ambient_multiplier	环境光倍率
+CurveParameter	banding_noise_amount	色带抑制噪声
+CurveParameter	bloom_amount	辉光量
+CurveParameter	bloom_strength	辉光强度
+CurveParameter	brightpass_exposure	高亮提取曝光
+CurveParameter	cloud_shadow_amount	云影量
+CurveParameter	cloud_shadow_begin_height	云影起始高度
+CurveParameter	cloud_shadow_contrast	云影对比度
+CurveParameter	cloud_shadow_end_height	云影结束高度
+CurveParameter	cloud_shadow_scale	云影比例
+CurveParameter	cloud_shadow_speed	云影速度
+CurveParameter	colorgrade_texture	调色纹理
+CurveParameter	envmap_positions	环境贴图位置
+CurveParameter	fog_density	雾密度
+CurveParameter	fog_density_elevation_modifier	雾密度高度修正
+CurveParameter	fog_falloff	雾衰减
+CurveParameter	fog_falloff_altitude	雾衰减高度
+CurveParameter	fog_scatter_blend	雾散射混合
+CurveParameter	fog_start_distance	雾起始距离
+CurveParameter	grain_amount	胶片颗粒量
+CurveParameter	horizon_distance	地平线距离
+CurveParameter	max_exposure	最大曝光
+CurveParameter	middle_grey	中灰
+CurveParameter	min_exposure	最小曝光
+CurveParameter	min_fog	最低雾量
+CurveParameter	minimum_ambient	最低环境光
+CurveParameter	scatter_strength	散射强度
+CurveParameter	scatter_strength_elevation_modifier	散射强度高度修正
+CurveParameter	scene_scale	场景比例
+CurveParameter	sky_brightness	天空亮度
+CurveParameter	sky_noise	天空噪声
+CurveParameter	skybox_altitude	天空盒高度
+CurveParameter	skybox_distance	天空盒距离
+CurveParameter	skybox_rotation	天空盒旋转
+CurveParameter	skybox_texture	天空盒纹理
+CurveParameter	sun_altitude	太阳高度角
+CurveParameter	sun_angle	太阳角度
+CurveParameter	sun_intesity	太阳强度
+CurveParameter	sun_rotation	太阳方位角
+CurveParameter	sun_scatter_focus	太阳散射聚焦
+CurveParameter	sun_scatter_strength	太阳散射强度
+CurveParameter	sun_shadow_opacity	太阳阴影不透明度
+CurveParameter	sun_shafts_intesity	太阳光束强度
+CurveParameter	sun_size	太阳大小
+CurveParameter	sun_texture_name	太阳纹理
+CurveParameter	target_exposure	目标曝光
+CurveSkybox	carpentry_shop_02_4k	木工作坊02·4K (carpentry_shop_02_4k)
+CurveSkybox	cine_cloudy_day02	电影多云白昼02 (cine_cloudy_day02)
+CurveSkybox	cine_cloudy_day03	电影多云白昼03 (cine_cloudy_day03)
+CurveSkybox	clear_day_10	晴朗白昼10 (clear_day_10)
+CurveSkybox	cloudy_08_am	上午8时多云 (cloudy_08_am)
+CurveSkybox	cloudy_09_am	上午9时多云 (cloudy_09_am)
+CurveSkybox	cloudy_2	多云2 (cloudy_2)
+CurveSkybox	cloudy_3	多云3 (cloudy_3)
+CurveSkybox	cloudy_4	多云4 (cloudy_4)
+CurveSkybox	conv_aserai_lordshall_skybox	阿塞莱领主大厅·对话天空盒 (conv_aserai_lordshall_skybox)
+CurveSkybox	conv_aserai_shipyard_night_skybox	阿塞莱船厂夜晚·对话天空盒 (conv_aserai_shipyard_night_skybox)
+CurveSkybox	conv_aserai_shipyard_noon_skybox	阿塞莱船厂正午·对话天空盒 (conv_aserai_shipyard_noon_skybox)
+CurveSkybox	conv_aserai_shipyard_sunset_skybox	阿塞莱船厂日落·对话天空盒 (conv_aserai_shipyard_sunset_skybox)
+CurveSkybox	conv_aserai_tavern_skybox	阿塞莱酒馆·对话天空盒 (conv_aserai_tavern_skybox)
+CurveSkybox	conv_aserai_town_night_skybox	阿塞莱城镇夜晚·对话天空盒 (conv_aserai_town_night_skybox)
+CurveSkybox	conv_aserai_town_noon_skybox	阿塞莱城镇正午·对话天空盒 (conv_aserai_town_noon_skybox)
+CurveSkybox	conv_aserai_town_sunset_skybox	阿塞莱城镇日落·对话天空盒 (conv_aserai_town_sunset_skybox)
+CurveSkybox	conv_battania_lordshall_skybox	巴旦尼亚领主大厅·对话天空盒 (conv_battania_lordshall_skybox)
+CurveSkybox	conv_battania_shipyard_night_skybox	巴旦尼亚船厂夜晚·对话天空盒 (conv_battania_shipyard_night_skybox)
+CurveSkybox	conv_battania_shipyard_noon_skybox	巴旦尼亚船厂正午·对话天空盒 (conv_battania_shipyard_noon_skybox)
+CurveSkybox	conv_battania_shipyard_sunset_skybox	巴旦尼亚船厂日落·对话天空盒 (conv_battania_shipyard_sunset_skybox)
+CurveSkybox	conv_battania_tavern_b_skybox	巴旦尼亚酒馆·对话天空盒 (conv_battania_tavern_b_skybox)
+CurveSkybox	conv_battania_town_night_skybox	巴旦尼亚城镇夜晚·对话天空盒 (conv_battania_town_night_skybox)
+CurveSkybox	conv_battania_town_noon_skybox	巴旦尼亚城镇正午·对话天空盒 (conv_battania_town_noon_skybox)
+CurveSkybox	conv_battania_town_sunset_skybox	巴旦尼亚城镇日落·对话天空盒 (conv_battania_town_sunset_skybox)
+CurveSkybox	conv_desert_night_skybox	沙漠夜晚·对话天空盒 (conv_desert_night_skybox)
+CurveSkybox	conv_desert_noon_skybox	沙漠正午·对话天空盒 (conv_desert_noon_skybox)
+CurveSkybox	conv_desert_sunset_skybox	沙漠日落·对话天空盒 (conv_desert_sunset_skybox)
+CurveSkybox	conv_empire_lordshall_skybox	帝国领主大厅·对话天空盒 (conv_empire_lordshall_skybox)
+CurveSkybox	conv_empire_shipyard_night_skybox	帝国船厂夜晚·对话天空盒 (conv_empire_shipyard_night_skybox)
+CurveSkybox	conv_empire_shipyard_noon_skybox	帝国船厂正午·对话天空盒 (conv_empire_shipyard_noon_skybox)
+CurveSkybox	conv_empire_shipyard_sunset_skybox	帝国船厂日落·对话天空盒 (conv_empire_shipyard_sunset_skybox)
+CurveSkybox	conv_empire_tavern_skybox	帝国酒馆·对话天空盒 (conv_empire_tavern_skybox)
+CurveSkybox	conv_empire_town_night_skybox	帝国城镇夜晚·对话天空盒 (conv_empire_town_night_skybox)
+CurveSkybox	conv_empire_town_noon_skybox	帝国城镇正午·对话天空盒 (conv_empire_town_noon_skybox)
+CurveSkybox	conv_empire_town_sunset_skybox	帝国城镇日落·对话天空盒 (conv_empire_town_sunset_skybox)
+CurveSkybox	conv_forest_night_skybox	森林夜晚·对话天空盒 (conv_forest_night_skybox)
+CurveSkybox	conv_forest_noon_skybox	森林正午·对话天空盒 (conv_forest_noon_skybox)
+CurveSkybox	conv_forest_sunset_skybox	森林日落·对话天空盒 (conv_forest_sunset_skybox)
+CurveSkybox	conv_khuzait_lordshall_skybox	库赛特领主大厅·对话天空盒 (conv_khuzait_lordshall_skybox)
+CurveSkybox	conv_khuzait_shipyard_night_skybox	库赛特船厂夜晚·对话天空盒 (conv_khuzait_shipyard_night_skybox)
+CurveSkybox	conv_khuzait_shipyard_noon_skybox	库赛特船厂正午·对话天空盒 (conv_khuzait_shipyard_noon_skybox)
+CurveSkybox	conv_khuzait_shipyard_sunset_skybox	库赛特船厂日落·对话天空盒 (conv_khuzait_shipyard_sunset_skybox)
+CurveSkybox	conv_khuzait_tavern_skybox	库赛特酒馆·对话天空盒 (conv_khuzait_tavern_skybox)
+CurveSkybox	conv_khuzait_town_night_skybox	库赛特城镇夜晚·对话天空盒 (conv_khuzait_town_night_skybox)
+CurveSkybox	conv_khuzait_town_noon_skybox	库赛特城镇正午·对话天空盒 (conv_khuzait_town_noon_skybox)
+CurveSkybox	conv_khuzait_town_sunset_skybox	库赛特城镇日落·对话天空盒 (conv_khuzait_town_sunset_skybox)
+CurveSkybox	conv_nord_lordshall_skybox	诺德领主大厅·对话天空盒 (conv_nord_lordshall_skybox)
+CurveSkybox	conv_nord_shipyard_night_skybox	诺德船厂夜晚·对话天空盒 (conv_nord_shipyard_night_skybox)
+CurveSkybox	conv_nord_shipyard_noon_skybox	诺德船厂正午·对话天空盒 (conv_nord_shipyard_noon_skybox)
+CurveSkybox	conv_nord_shipyard_sunset_skybox	诺德船厂日落·对话天空盒 (conv_nord_shipyard_sunset_skybox)
+CurveSkybox	conv_nord_tavern_skybox	诺德酒馆·对话天空盒 (conv_nord_tavern_skybox)
+CurveSkybox	conv_nord_town_night_skybox	诺德城镇夜晚·对话天空盒 (conv_nord_town_night_skybox)
+CurveSkybox	conv_nord_town_noon_skybox	诺德城镇正午·对话天空盒 (conv_nord_town_noon_skybox)
+CurveSkybox	conv_nord_town_sunset_skybox	诺德城镇日落·对话天空盒 (conv_nord_town_sunset_skybox)
+CurveSkybox	conv_nord_village_night_skybox	诺德村庄夜晚·对话天空盒 (conv_nord_village_night_skybox)
+CurveSkybox	conv_nord_village_noon_skybox	诺德村庄正午·对话天空盒 (conv_nord_village_noon_skybox)
+CurveSkybox	conv_nord_village_sunset_skybox	诺德村庄日落·对话天空盒 (conv_nord_village_sunset_skybox)
+CurveSkybox	conv_plains_night_skybox	平原夜晚·对话天空盒 (conv_plains_night_skybox)
+CurveSkybox	conv_plains_noon_skybox	平原正午·对话天空盒 (conv_plains_noon_skybox)
+CurveSkybox	conv_plains_sunset_skybox	平原日落·对话天空盒 (conv_plains_sunset_skybox)
+CurveSkybox	conv_snow_night_skybox	雪地夜晚·对话天空盒 (conv_snow_night_skybox)
+CurveSkybox	conv_snow_noon_skybox	雪地正午·对话天空盒 (conv_snow_noon_skybox)
+CurveSkybox	conv_snow_sunset_skybox	雪地日落·对话天空盒 (conv_snow_sunset_skybox)
+CurveSkybox	conv_steppe_night_skybox	草原夜晚·对话天空盒 (conv_steppe_night_skybox)
+CurveSkybox	conv_steppe_noon_skybox	草原正午·对话天空盒 (conv_steppe_noon_skybox)
+CurveSkybox	conv_steppe_sunset_skybox	草原日落·对话天空盒 (conv_steppe_sunset_skybox)
+CurveSkybox	conv_sturgia_lordshall_skybox	斯特吉亚领主大厅·对话天空盒 (conv_sturgia_lordshall_skybox)
+CurveSkybox	conv_sturgia_shipyard_night_skybox	斯特吉亚船厂夜晚·对话天空盒 (conv_sturgia_shipyard_night_skybox)
+CurveSkybox	conv_sturgia_shipyard_noon_skybox	斯特吉亚船厂正午·对话天空盒 (conv_sturgia_shipyard_noon_skybox)
+CurveSkybox	conv_sturgia_shipyard_sunset_skybox	斯特吉亚船厂日落·对话天空盒 (conv_sturgia_shipyard_sunset_skybox)
+CurveSkybox	conv_sturgia_tavern_skybox	斯特吉亚酒馆·对话天空盒 (conv_sturgia_tavern_skybox)
+CurveSkybox	conv_sturgia_town_night_skybox	斯特吉亚城镇夜晚·对话天空盒 (conv_sturgia_town_night_skybox)
+CurveSkybox	conv_sturgia_town_noon_skybox	斯特吉亚城镇正午·对话天空盒 (conv_sturgia_town_noon_skybox)
+CurveSkybox	conv_sturgia_town_sunset_skybox	斯特吉亚城镇日落·对话天空盒 (conv_sturgia_town_sunset_skybox)
+CurveSkybox	conv_vlandia_lordshall_skybox	瓦兰迪亚领主大厅·对话天空盒 (conv_vlandia_lordshall_skybox)
+CurveSkybox	conv_vlandia_shipyard_night_skybox	瓦兰迪亚船厂夜晚·对话天空盒 (conv_vlandia_shipyard_night_skybox)
+CurveSkybox	conv_vlandia_shipyard_noon_skybox	瓦兰迪亚船厂正午·对话天空盒 (conv_vlandia_shipyard_noon_skybox)
+CurveSkybox	conv_vlandia_shipyard_sunset_skybox	瓦兰迪亚船厂日落·对话天空盒 (conv_vlandia_shipyard_sunset_skybox)
+CurveSkybox	conv_vlandia_tavern_skybox	瓦兰迪亚酒馆·对话天空盒 (conv_vlandia_tavern_skybox)
+CurveSkybox	conv_vlandia_town_night_skybox	瓦兰迪亚城镇夜晚·对话天空盒 (conv_vlandia_town_night_skybox)
+CurveSkybox	conv_vlandia_town_noon_skybox	瓦兰迪亚城镇正午·对话天空盒 (conv_vlandia_town_noon_skybox)
+CurveSkybox	conv_vlandia_town_sunset_skybox	瓦兰迪亚城镇日落·对话天空盒 (conv_vlandia_town_sunset_skybox)
+CurveSkybox	eilenriede_park_4k	艾伦里德公园·4K (eilenriede_park_4k)
+CurveSkybox	goegap_4k	赫哈普自然保护区·4K (goegap_4k)
+CurveSkybox	graffiti_shelter_4k	涂鸦棚屋·4K (graffiti_shelter_4k)
+CurveSkybox	hotel_room_4k	酒店房间·4K (hotel_room_4k)
+CurveSkybox	infinite_dark	无尽黑暗 (infinite_dark)
+CurveSkybox	main_map_skybox	大地图天空盒 (main_map_skybox)
+CurveSkybox	mutianyu_4k	慕田峪·4K (mutianyu_4k)
+CurveSkybox	partial_eclipse_4k	偏食·4K (partial_eclipse_4k)
+CurveSkybox	photo_sky_cloudy_heavy	摄影天空·厚云 (photo_sky_cloudy_heavy)
+CurveSkybox	photo_sky_cloudy_light	摄影天空·薄云 (photo_sky_cloudy_light)
+CurveSkybox	photo_sky_cloudy_night	摄影天空·多云夜晚 (photo_sky_cloudy_night)
+CurveSkybox	photo_sky_cloudy_noon	摄影天空·多云正午 (photo_sky_cloudy_noon)
+CurveSkybox	photo_sky_cloudy_noon2	摄影天空·多云正午2 (photo_sky_cloudy_noon2)
+CurveSkybox	photo_sky_cloudy_noon3	摄影天空·多云正午3 (photo_sky_cloudy_noon3)
+CurveSkybox	photo_sky_cloudy_noon_overcast	摄影天空·正午阴云 (photo_sky_cloudy_noon_overcast)
+CurveSkybox	photo_sky_cloudy_noon_overcast_godrays	摄影天空·正午阴云光束 (photo_sky_cloudy_noon_overcast_godrays)
+CurveSkybox	photo_sky_cloudy_overcast	摄影天空·阴云 (photo_sky_cloudy_overcast)
+CurveSkybox	photo_sky_cloudy_sunset	摄影天空·多云日落 (photo_sky_cloudy_sunset)
+CurveSkybox	photo_sky_cloudy_sunset2	摄影天空·多云日落2 (photo_sky_cloudy_sunset2)
+CurveSkybox	photo_sky_cloudy_sunset3	摄影天空·多云日落3 (photo_sky_cloudy_sunset3)
+CurveSkybox	photo_sky_cloudy_sunset4	摄影天空·多云日落4 (photo_sky_cloudy_sunset4)
+CurveSkybox	photo_sky_cloudy_sunset5	摄影天空·多云日落5 (photo_sky_cloudy_sunset5)
+CurveSkybox	photo_sky_overcast_noon	摄影天空·阴天正午 (photo_sky_overcast_noon)
+CurveSkybox	photo_sky_overcast_sunset2	摄影天空·阴天日落2 (photo_sky_overcast_sunset2)
+CurveSkybox	photo_sky_overcast_sunset_3	摄影天空·阴天日落3 (photo_sky_overcast_sunset_3)
+CurveSkybox	photo_sky_overcast_sunset_4	摄影天空·阴天日落4 (photo_sky_overcast_sunset_4)
+CurveSkybox	photo_sky_overcast_sunset_purple	摄影天空·阴天紫色日落 (photo_sky_overcast_sunset_purple)
+CurveSkybox	photo_sky_semi_cloudy_2	摄影天空·局部多云2 (photo_sky_semi_cloudy_2)
+CurveSkybox	photo_sky_semi_cloudy_stratus2	摄影天空·局部层云2 (photo_sky_semi_cloudy_stratus2)
+CurveSkybox	photo_sky_semi_cloudy_sunset	摄影天空·局部多云日落 (photo_sky_semi_cloudy_sunset)
+CurveSkybox	photo_sky_semi_cloudy_sunset_dark	摄影天空·昏暗局部多云日落 (photo_sky_semi_cloudy_sunset_dark)
+CurveSkybox	photo_sky_semi_cloudy_sunset_dark2	摄影天空·昏暗局部多云日落2 (photo_sky_semi_cloudy_sunset_dark2)
+CurveSkybox	photo_sky_semi_cloudy_sunset_dark3	摄影天空·昏暗局部多云日落3 (photo_sky_semi_cloudy_sunset_dark3)
+CurveSkybox	plain_white_skybox	纯白天空盒 (plain_white_skybox)
+CurveSkybox	pond_bridge_night_4k	池塘桥夜景·4K (pond_bridge_night_4k)
+CurveSkybox	preller_drive_4k	普雷勒街道·4K (preller_drive_4k)
+CurveSkybox	semi_cloudy_03_am	凌晨3时局部多云 (semi_cloudy_03_am)
+CurveSkybox	semi_cloudy_1	局部多云1 (semi_cloudy_1)
+CurveSkybox	semi_cloudy_10_am	上午10时局部多云 (semi_cloudy_10_am)
+CurveSkybox	semi_cloudy_11_am	上午11时局部多云 (semi_cloudy_11_am)
+CurveSkybox	semi_cloudy_2	局部多云2 (semi_cloudy_2)
+CurveSkybox	semi_cloudy_22	局部多云22 (semi_cloudy_22)
+CurveSkybox	semi_cloudy_35	局部多云35 (semi_cloudy_35)
+CurveSkybox	semi_cloudy_5	局部多云5 (semi_cloudy_5)
+CurveSkybox	semi_cloudy_5_am	凌晨5时局部多云 (semi_cloudy_5_am)
+CurveSkybox	semi_cloudy_6	局部多云6 (semi_cloudy_6)
+CurveSkybox	semi_cloudy_6_am	清晨6时局部多云 (semi_cloudy_6_am)
+CurveSkybox	sky_clear_tod_06	晴空·6时 (sky_clear_tod_06)
+CurveSkybox	sky_clear_tod_09	晴空·9时 (sky_clear_tod_09)
+CurveSkybox	sky_clear_tod_11	晴空·11时 (sky_clear_tod_11)
+CurveSkybox	sky_clear_tod_12	晴空·12时 (sky_clear_tod_12)
+CurveSkybox	sky_clear_tod_24	晴空·24时 (sky_clear_tod_24)
+CurveSkybox	sky_night	夜空 (sky_night)
+CurveSkybox	sky_photo_clear_01	摄影晴空01 (sky_photo_clear_01)
+CurveSkybox	sky_photo_clear_02	摄影晴空02 (sky_photo_clear_02)
+CurveSkybox	sky_photo_cloudy_01	摄影多云天空01 (sky_photo_cloudy_01)
+CurveSkybox	sky_photo_cloudy_02	摄影多云天空02 (sky_photo_cloudy_02)
+CurveSkybox	sky_photo_overcast_01	摄影阴天天空01 (sky_photo_overcast_01)
+CurveSkybox	sky_photo_overcast_sunset_01	摄影阴天日落01 (sky_photo_overcast_sunset_01)
+CurveSkybox	sky_photo_sunset_01	摄影日落天空01 (sky_photo_sunset_01)
+CurveSkybox	sky_sunset_clear	晴朗日落天空 (sky_sunset_clear)
+CurveSkybox	skybox_test	天空盒测试 (skybox_test)
+CurveSkybox	studio_small_07_4k	小型摄影棚07·4K (studio_small_07_4k)
+CurveSkybox	sun_core2	太阳核心2 (sun_core2)
+CurveSkybox	z_sky_night_semi_cloudy	局部多云夜空 (z_sky_night_semi_cloudy)
+CurveSunTexture	moon	月亮 (moon)
+CurveSunTexture	moon_crescent	月牙 (moon_crescent)
+CurveSunTexture	sun_core2	太阳核心2 (sun_core2)
+# 可交互门：仅翻译编辑器显示，不更改场景中的字段名
+ScriptType	ExtractionSwingDoor	可交互门
+PropertyLabel	MaxHitPoints	最大血量
+PropertyLabel	HingeOffsetX	门轴 X 偏移
+PropertyLabel	HingeOffsetY	门轴 Y 偏移
+PropertyLabel	HingeOffsetZ	门轴 Z 偏移
+PropertyLabel	OpenClockwise	顺时针开门
+NativePropertyLabel	MaxHitPoints	最大血量
+NativePropertyLabel	HingeOffsetX	门轴 X 偏移
+NativePropertyLabel	HingeOffsetY	门轴 Y 偏移
+NativePropertyLabel	HingeOffsetZ	门轴 Z 偏移
+NativePropertyLabel	OpenClockwise	顺时针开门
+ScriptType	ExtractionElevatorTrigger	电梯触发器

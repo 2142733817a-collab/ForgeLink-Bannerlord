@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);FORGELINK_ROOM</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Compile Include="../ForgeLink.Editor/TemporaryMaps.cs" Link="TemporaryMaps.cs" />
+    <Compile Include="../ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../ForgeLink.Protocol/PlayerNames.cs" Link="PlayerNames.cs" />
+    <Compile Include="../ForgeLink.Protocol/ManagedScriptCatalogWire.cs" Link="ManagedScriptCatalogWire.cs" />
+    <Compile Include="../ForgeLink.Protocol/MaterialWire.cs" Link="MaterialWire.cs" />
+    <Compile Include="../ForgeLink.Protocol/PrefabResourceIndex.cs" Link="PrefabResourceIndex.cs" />
+    <Compile Include="../ForgeLink.Protocol/MapTransfer.cs" Link="MapTransfer.cs" />
+    <Compile Include="../ForgeLink.Protocol/SceneWriteGate.cs" Link="SceneWriteGate.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainDelta.cs" Link="TerrainDelta.cs" />
+    <Compile Include="../ForgeLink.Protocol/TerrainTransfer.cs" Link="TerrainTransfer.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Module>
+  <Name value="ForgeTools"/><Id value="ForgeTools"/><Version value="v0.5.69"/>
+  <SingleplayerModule value="true"/><MultiplayerModule value="false"/>
+  <DependedModules><DependedModule Id="Native"/></DependedModules>
+  <SubModules><SubModule><Name value="ForgeTools"/><DLLName value="ForgeTools.Editor.dll"/>
+    <SubModuleClassType value="ForgeLink.Editor.SubModule"/>
+    <Tags><Tag key="DedicatedServerType" value="none"/><Tag key="IsNoRenderModeElement" value="false"/></Tags>
+  </SubModule></SubModules>
+</Module>

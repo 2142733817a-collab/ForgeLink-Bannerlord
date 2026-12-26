@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net472</TargetFramework><PlatformTarget>x64</PlatformTarget><LangVersion>latest</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Drawing" /><Reference Include="System.Windows.Forms" />
+    <Compile Include="../../src/ForgeLink.Editor/AiClipboardImage.cs" Link="AiClipboardImage.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/AiImages.cs" Link="AiImages.cs" />
+  </ItemGroup>
+</Project>

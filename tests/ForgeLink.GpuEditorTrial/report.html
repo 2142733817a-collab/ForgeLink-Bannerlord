@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForgeLink · GPU 烘焙实拍对比</title>
+<style>
+:root{color-scheme:dark;--ink:#f4f1eb;--sub:#b4bec0;--line:#394043;--accent:#8ad4b7;--split:50%}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#121617;font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1420px;margin:auto;padding:30px 4vw 42px}
+header,.row,.toolbar,nav,footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.toolbar{justify-content:space-between}
+header{padding-bottom:22px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(22px,2.4vw,34px);margin:5px 0 0;line-height:1.25;letter-spacing:.03em}
+h2{font-size:18px;font-weight:600;margin:0 0 10px}
+small,#message{color:var(--sub);font-size:13px}
+.eyebrow{font:600 12px/1.3 Consolas,monospace;letter-spacing:.15em;color:var(--accent)}
+button,select{font:inherit;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:#222829;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{background:#223e34;color:#b3f6da;border-color:#658e7f}
+button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{gap:6px}.toolbar{padding:17px 0}.row{gap:7px}label{font-size:13px;color:var(--sub)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:25px}
+figure{margin:0}
+#frame{--split:50%;position:relative;width:100%;background:#090c0c;isolation:isolate;border:1px solid #414545;border-radius:9px;overflow:hidden;aspect-ratio:1123/804;user-select:none}
+#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#imageA{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;left:var(--split);top:0;height:100%;border-left:2px solid #fff;filter:drop-shadow(0 0 3px #0007);transform:translateX(-1px)}
+#divider b{position:absolute;top:50%;transform:translate(-52%,-50%);font-size:18px;border:1px solid #fff;border-radius:50%;background:#192422;color:white;width:37px;height:37px;display:grid;place-items:center}
+#frame span{position:absolute;top:12px;background:#0e1112d9;color:white;border:1px solid #ffffff38;border-radius:5px;font-size:13px;padding:4px 11px}
+#la{left:12px}#lb{right:12px}
+input{opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:ew-resize;margin:0;touch-action:none}
+#frame:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+figcaption{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+aside{display:flex;flex-direction:column;gap:24px}
+section{border-top:1px solid var(--line);padding-top:16px}
+section:first-child{border:0;padding-top:0}
+p{color:#c3cacc;margin:8px 0 0;font-size:14px}
+strong{color:var(--ink);font-weight:600}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #2f3435;gap:6px;color:#d9dcd9;font-size:14px}
+.stat b{font:600 17px/1.5 Consolas,monospace;color:var(--accent);white-space:nowrap}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+footer{margin-top:25px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+[hidden]{display:none!important}
+@media(max-width:960px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}section{border:0;padding:0}}
+@media(max-width:600px){main{padding:18px 12px}.row{width:100%}select,button{padding:6px 8px;font-size:13px}label{font-size:12px}#message{max-width:74%}}
+</style>
+<main>
+<header><div><div class="eyebrow">FORGELINK　/　0.5.61</div><h1>场景光照实拍对比</h1></div>
+<nav><button id="indoor" aria-pressed="true">酒馆 · PRT 烘焙</button><button id="sun" aria-pressed="false">庭院 · 太阳投影</button></nav></header>
+<div class="toolbar"><div class="row"><label for="left">左侧</label><select id="left"></select>
+<button id="swap" aria-label="交换左右画面">⇄</button><label for="right">右侧</label><select id="right"></select></div>
+<nav id="views"><button data-view="0">长桌</button><button data-view="1">桌椅近景</button><button data-view="2" aria-pressed="true">楼梯全景</button></nav></div>
+<div class="layout"><figure>
+<div id="frame"><img id="imageB" alt="右侧实拍"><img id="imageA" alt="左侧实拍">
+<span id="la"></span><span id="lb"></span><div id="divider"><b>↔</b></div>
+<input id="slider" type="range" min="0" max="100" step="0.1" value="50" aria-label="拖动比较左右两张画面"></div>
+<figcaption><small id="message">拖动分隔线对比，同一机位的原始截图未调色。也可用键盘方向键微调。</small><button id="reset">居中</button></figcaption>
+</figure>
+<aside>
+<section><h2 id="focusTitle">看桌下和墙角的明暗</h2><p id="focus"></p><p id="tip"></p></section>
+<section id="timing"><h2>本机烘焙用时</h2>
+<div class="stat">原版完整单层<b>278.12 s</b></div>
+<div class="stat">GPU 快速首次<b>@@quick@@ s</b></div>
+<div class="stat">高质量复用模型<b>@@quality@@ s</b></div>
+<div class="stat">增量无改动<b>@@reuse@@ s</b></div>
+<p>酒馆实测。原版与 GPU 的布点和算法不同。GPU 时间来自编辑器面板，包含写回和文件校验。</p>
+</section>
+<section><h2>在编辑器里操作</h2>
+<p>打开 PRT Inspector，在“场景烘焙”下展开 <strong>ForgeLink · GPU 烘焙</strong>。</p>
+<p>先保存地图，离线烘焙。完成后重开地图查看光照。实时投影开关只改变当前视口。</p>
+<p><a href="@@product@@/dock.png" target="_blank">查看中文面板 ↗</a>　<a href="https://moddocs.bannerlord.com/editor/scene-editor/prt/" target="_blank" rel="noopener">原版 PRT 说明 ↗</a></p>
+</section>
+</aside></div>
+<footer><span>Bannerlord v1.5.7　·　RTX 5070 Ti Laptop GPU　·　i7-14700HX</span><span>编辑器隔离副本　/　<a href="@@photos@@/editor.log">机位记录</a>　<a href="@@town@@/editor.log">城镇测试</a>　<a href="@@outdoor@@/editor.log">投影测试</a></span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),left=el('left'),right=el('right'),a=el('imageA'),b=el('imageB'),frame=el('frame')
+const room={cpufull:'原版完整',quick61:'GPU 快速',quality61:'GPU 高质量',none:'未烘焙'},outside={'sun-off':'隐藏实时阴影','sun-on':'显示实时阴影','sun-before':'首次显示'}
+let sun=false, view=2
+const fill=(s,v)=>{s.replaceChildren(...Object.entries(sun?outside:room).map(([id,name])=>new Option(name,id)));s.value=v}
+function split(){frame.style.setProperty('--split',el('slider').value+'%')}
+function update(){
+ const key=s=>sun?'@@outdoor@@/'+s.value+'.bmp':'@@photos@@/prt_lab_v3_'+s.value+'_'+view+'.bmp'
+ a.src=key(left);b.src=key(right)
+ for(const [id,s] of [['la',left],['lb',right]])el(id).textContent=s.selectedOptions[0].text
+ document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view==view)))
+ el('focusTitle').textContent=sun?'看树枝和石柱的投影':'看桌下和墙角的明暗'
+ el('focus').textContent=sun?'同一张地图、同一机位和太阳方向。拖动查看地面的树枝、石柱和城墙阴影。两次开启之间只切换了视口的阴影显示，PRT 文件保持不变。':'比较地面、桌腿和墙角的环境遮光、反弹光和局部灯光。原版与 GPU 在部分墙面、地毯和桌下的亮度有差异。'
+ el('tip').textContent=sun?'日影方向随太阳变化。想看到清晰的地面投影，点“显示实时阴影”即可，日影不会固定写入 PRT。':'快速模式每方向 128 条路径，最多反射 2 次。高质量每方向 512 条路径，最多反射 4 次。两者都会写入地图的 prt_data.bin。'
+}
+function setMode(value){
+ sun=value
+ el('sun').setAttribute('aria-pressed',String(sun));el('indoor').setAttribute('aria-pressed',String(!sun))
+ el('views').hidden=sun;el('timing').hidden=sun
+ fill(left,sun?'sun-off':'cpufull');fill(right,sun?'sun-on':'quality61');update()
+}
+a.onload=()=>frame.style.aspectRatio=a.naturalWidth+'/'+a.naturalHeight
+el('indoor').onclick=()=>setMode(false);el('sun').onclick=()=>setMode(true)
+el('slider').oninput=split;el('reset').onclick=()=>{el('slider').value=50;split()}
+el('swap').onclick=()=>{let v=left.value;left.value=right.value;right.value=v;update()}
+left.onchange=right.onchange=update
+document.querySelectorAll('[data-view]').forEach(x=>x.onclick=()=>{view=Number(x.dataset.view);update()})
+setMode(false)
+</script>
+</html>
