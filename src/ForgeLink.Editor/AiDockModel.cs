@@ -118,8 +118,8 @@ namespace ForgeLink.Editor
                 string label = sceneLabel(), identity = sceneIdentity();
                 bool activeBox = identity != null && policy.TryGetBox(identity, out _);
                 return "场景：" + (label ?? "未打开") + (identity == null ? "" :
-                    activeBox ? "   Box：已生效" : "   Box：未生效") +
-                    (activeBox && AutoMap ? " · 新任务附文字地图" : "");
+                    activeBox ? "   " + UiLanguage.T("Box：已生效") : "   " + UiLanguage.T("Box：未生效")) +
+                    (activeBox && AutoMap ? " · " + UiLanguage.T("新任务附文字地图") : "");
             }
         }
         private AiChatStore Store
@@ -227,8 +227,8 @@ namespace ForgeLink.Editor
         public string ApiModel { get; set; }
         public string[] Models { get; private set; } = new[] { "默认模型" };
         private static string ModelLabel(AiCodexModel value) => value.DisplayName +
-            (value.SupportsImages == false ? " · 数据" : value.SupportsImages == true ? " · 视觉+数据" : " · 视觉未知") +
-            (value.SupportsTools == false ? " · 仅建议" : "");
+            (" · " + UiLanguage.T(value.SupportsImages == false ? "数据" : value.SupportsImages == true ? "视觉+数据" : "视觉未知")) +
+            (value.SupportsTools == false ? " · " + UiLanguage.T("仅建议") : "");
         private AiCodexModel CurrentModel => selectedModel >= 0 && selectedModel < availableModels.Length ? availableModels[selectedModel] : null;
         private bool AutoMap => client is AiCompatibleClient && CurrentModel != null &&
             (CurrentModel.SupportsTools == false || CurrentModel.SupportsImages != true);
@@ -320,7 +320,7 @@ namespace ForgeLink.Editor
                 try
                 {
                     using (var picker = new System.Windows.Forms.FolderBrowserDialog {
-                        Description = "选择编辑器训练记录的保存文件夹", SelectedPath = Directory.Exists(initial) ? initial : "", ShowNewFolderButton = true
+                        Description = UiLanguage.T("选择编辑器训练记录的保存文件夹"), SelectedPath = Directory.Exists(initial) ? initial : "", ShowNewFolderButton = true
                     }) if ((ownerWindow == IntPtr.Zero ? picker.ShowDialog() : picker.ShowDialog(new FolderPickerOwner(ownerWindow))) == System.Windows.Forms.DialogResult.OK)
                         result = picker.SelectedPath;
                 }

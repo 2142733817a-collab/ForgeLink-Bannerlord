@@ -6,6 +6,7 @@
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
     <Compile Include="../../src/ForgeLink.Editor/AiApiKeyStore.cs" Link="AiApiKeyStore.cs" />
     <Compile Include="../../src/ForgeLink.Editor/AiSharedApiStore.cs" Link="AiSharedApiStore.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/UiLanguage.cs" Link="UiLanguage.cs" />
     <Compile Include="../../src/ForgeLink.Editor/AiDockModel.cs" Link="AiDockModel.cs" />
     <Compile Include="../../src/ForgeLink.Editor/AiConversationHub.cs" Link="AiConversationHub.cs" />
     <Compile Include="../../src/ForgeLink.Editor/AiSavedTerrainMetadata.cs" Link="AiSavedTerrainMetadata.cs" />

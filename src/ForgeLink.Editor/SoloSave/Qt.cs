@@ -149,7 +149,9 @@ namespace ForgeLink.Editor.SoloSave
             for (int i = 0; i < actions.Count; ++i)
             {
                 string text = Get(actions[i], ActionText).Replace("&", "").Trim();
-                if (text == "帮助" || text == "帮助(H)" || text.Equals("Help", StringComparison.OrdinalIgnoreCase)) return i;
+                if (text.EndsWith("(H)", StringComparison.OrdinalIgnoreCase))
+                    text = text.Substring(0, text.Length - 3).TrimEnd();
+                if (UiLanguage.Matches(text, "Help", "帮助") || text.Equals("Help", StringComparison.OrdinalIgnoreCase)) return i;
             }
             return -1;
         }
@@ -188,7 +190,7 @@ namespace ForgeLink.Editor.SoloSave
         internal static void Warn(IntPtr root, string message)
         {
             var status = Child(root, "QStatusBar");
-            if (status != Zero) Set(status, message, (IntPtr obj, ref IntPtr text) => Status(obj, ref text, 12000));
+            if (status != Zero) Set(status, UiLanguage.T(message), (IntPtr obj, ref IntPtr text) => Status(obj, ref text, 12000));
         }
     }
 }

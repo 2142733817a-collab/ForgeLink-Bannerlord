@@ -47,7 +47,7 @@ namespace ForgeLink.Editor.SoloSave
                 var widget = Marshal.ReadIntPtr(args);
                 if (widget == Zero || !Qt.Inherits(widget, "QDialog") || Qt.Inherits(widget, "QMessageBox")) return false;
                 string title = Qt.Get(widget, Qt.WindowTitle).Trim();
-                if (title != "Scene Saving" && title != "正在保存场景") return false;
+                if (!UiLanguage.Matches(title, "Scene Saving", "正在保存场景")) return false;
                 if (Qt.Child(widget, "QProgressBar") == Zero) return false;
                 Qt.SetAttribute(widget, ShowWithoutActivating, true);
                 Qt.SetAttribute(widget, DontShowOnScreen, true);

@@ -40,7 +40,7 @@ namespace ForgeLink.Editor
         {
             status = text;
             Log.FileOnly("GPU 烘焙 " + text);
-            NativeMenu.ShowStatus("ForgeTools · " + text);
+            NativeMenu.ShowStatus("ForgeTools · " + UiLanguage.T(text));
         }
 
         private static void Refresh()
@@ -100,9 +100,9 @@ namespace ForgeLink.Editor
                 {
                     using (var dialog = new System.Windows.Forms.SaveFileDialog
                     {
-                        Title = "另存原版地图光照",
+                        Title = UiLanguage.T("另存原版地图光照"),
                         FileName = "prt_data.bin", DefaultExt = "bin",
-                        Filter = "原版地图光照 (*.bin)|*.bin", OverwritePrompt = true,
+                        Filter = UiLanguage.T("原版地图光照") + " (*.bin)|*.bin", OverwritePrompt = true,
                         RestoreDirectory = true, CheckPathExists = true,
                         InitialDirectory = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments)
                     })
@@ -515,6 +515,20 @@ namespace ForgeLink.Editor
 
             internal string Message()
             {
+                if (UiLanguage.Active != "zh-CN")
+                {
+                    string time = watch.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture) + " " + UiLanguage.T("秒");
+                    if (Extract) return UiLanguage.T("已提取原版探针") + " · " + time + " · " + UiLanguage.T("点击「载入原版探针」开始编辑");
+                    var summary = Files.Traced == 0 ? UiLanguage.T("已复用缓存") : UiLanguage.T("已烘焙层级") + " " + Files.LayerCount;
+                    summary += " · " + time + " · " + UiLanguage.T("探针计数") + " " +
+                        (mode == BakeChoice.Incremental ? Files.Traced + "/" : "") + Files.Total;
+                    if (Files.Full > 0) summary += " · " + UiLanguage.T("完整计算层级") + " " + Files.Full;
+                    if (Files.Neutral > 0) summary += " · " + UiLanguage.T("默认反射色实例") + " " + Files.Neutral;
+                    if (Files.ActivationChanged) summary += " · " + UiLanguage.T("已启用地图光照");
+                    return summary + " · " + UiLanguage.T(pendingReload ? "点「应用光照」保存并重开地图" : "光照文件未变") +
+                        (string.IsNullOrEmpty(Files.ProbeMessage) ? "" : " · " + UiLanguage.T(Files.ProbeMessage)) +
+                        (string.IsNullOrEmpty(gridSummary) ? "" : Environment.NewLine + gridSummary);
+                }
                 string timing = watch.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture) + " 秒";
                 if (Extract) return "已提取原版探针 · " + timing + " · 点击「载入原版探针」开始编辑";
                 string notes = mode == BakeChoice.Incremental ? $" · 重算 {Files.Traced}/{Files.Total} 个探针" : $" · {Files.Total} 个探针";

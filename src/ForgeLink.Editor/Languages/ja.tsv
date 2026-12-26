@@ -1,0 +1,523 @@
+# format=escaped-fields-v1
+# ForgeTools editor captions · ja
+*	Resource Browser	リソース一覧
+*	Texture Editor %1	テクスチャ編集 %1
+*	Material Editor %1	材質編集 %1
+*	Body Editor - %1	当たり判定 - %1
+*	Skeleton Editor %1	骨格編集 %1
+*	Inspector	インスペクター
+*	Meta Mesh Editor %1	メタメッシュ編集 %1
+*	Gpu particle editor %1	GPU 粒子編集 %1
+*	Particle Editor %1	粒子編集 %1
+*	Prefab Editor	プレハブ編集
+*	Cloth Editor	布の編集
+*	Flora Kind Editor	植生種の編集
+*	Exit Game	ゲーム終了
+*	Console Window	コンソール
+*	Prefabs Window	プレハブ
+*	Edit Mode	編集モード
+*	Leave Edit Mode	編集を終了
+*	Fullscreen	全画面
+*	Wireframe	ワイヤー
+*	Move Camera To..	カメラを移動…
+*	Take Screenshot	画面撮影
+*	Scene Window	シーン画面
+*	Inspector Window	インスペクター
+*	Documentation	資料
+*	Finish Mission	ミッション終了
+*	Save Scene As...	シーンを別名保存…
+*	Quick Save Scene	クイック保存
+*	Save Scene	シーン保存
+*	Close Scene	シーンを閉じる
+*	New Scene	新規シーン
+*	Start Mission	ミッション開始
+*	Rotate	回転
+*	Translate	移動
+*	Use World Coords	ワールド座標
+*	Start Mission As...	役割を選んで開始…
+*	Visibility Window	表示設定
+*	Save Layout As...	配置を別名保存…
+*	Change Undo Stack Size	履歴数を変更
+*	Check Resource Modifications	リソースの変更確認
+*	Add Light	ライト追加
+*	Add Particle System	粒子系を追加
+*	Add Meta Mesh	メタメッシュ追加
+*	Use Local Coords	ローカル座標
+*	Use Screen Coords	画面座標
+*	Entities	エンティティ
+*	Terrain Save Load	地形の保存・読込
+*	Calculate Visibility Grid	可視グリッド計算
+*	Change Style	スタイル変更
+*	Save as Prefab	プレハブとして保存
+*	Revert to Prefab	プレハブに戻す
+*	Display Prefabs	プレハブ表示
+*	Analyze Scene	シーン解析
+*	Open Other Scene	別のシーンを開く
+*	Add GPU Particle System	GPU 粒子系を追加
+*	Remove Component	部品削除
+*	Add Empty Entity	空の物体を追加
+*	Unlock All Entities For Selection	全選択ロック解除
+*	Data Window	データ
+*	Include Only Fully Inside	完全に内側のみ
+*	Include Intersecting	交差も含む
+*	Enable Terrain Tesselation	地形細分化
+*	Add New Path	パス追加
+*	Rule of Thirds	三分割法
+*	Show Replay Editor	リプレイ編集
+*	Flora Editor	植生編集
+*	Show Model Viewer	モデル表示
+*	Animation Editor	アニメ編集
+*	Show Resource Browser	リソース一覧を表示
+*	Flora Select	植生選択
+*	About	情報
+*	Scene Options Window	シーン設定
+*	Atmosphere Window	大気設定
+*	Physics Materials Editor	物理材質編集
+*	Scripts Window	スクリプト
+*	Particle System Editor	粒子系の編集
+*	Fix Duplicates	重複を修正
+*	Export Selected Entities as .obj	選択を .obj 出力
+*	Publish Module	モジュール公開
+*	Third Party Software	外部ソフト
+*	Create New Module	モジュール作成
+*	Use Camera Frame For Placement	カメラ基準で配置
+*	Finalize Scene	シーン確定
+*	Detect and Revert Broken Prefabs	破損プレハブを復元
+*	Save Navigation Mesh	ナビメッシュ保存
+*	View	表示
+*	Graphic Options	描画設定
+*	Edit	編集
+*	Selection Options	選択設定
+*	Add Gpu Particle System	GPU 粒子系を追加
+*	File	ファイル
+*	Help	ヘルプ
+*	Module Data Windows	モジュールデータ
+*	Component	部品
+*	Show Hidden Prefabs	隠しプレハブ表示
+*	No scene loaded	シーン未読込
+*	Clear All	全消去
+*	Visibility	表示
+*	Cut	切り取り
+*	Paste	貼り付け
+*	Delete	削除
+*	Hide	非表示
+*	Density	密度
+*	Speed	速度
+*	Decal Material	デカール材質
+*	Sphere	球
+*	Back	戻る
+*	Forward	前方
+*	Both	両方
+*	Apply	適用
+*	Selection Set	選択セット
+*	Lower	下げる
+*	Create	作成
+*	Everything	すべて
+*	Local	ローカル
+*	World	ワールド
+*	Screen	画面
+*	Position	位置
+*	Rotation	回転
+*	Scale	拡縮
+*	Effects	効果
+*	Solid	ソリッド
+*	Left	左
+*	Right	右
+*	Front	正面
+*	Perspective	透視投影
+*	Vertex Color B	頂点色 B
+*	Vertex Color G	頂点色 G
+*	Vertex Color A	頂点色 A
+*	Vertex Color R	頂点色 R
+*	Terrain Angle	傾斜角
+*	Angle Limit	角度制限
+*	Baking probes	プローブ計算中
+*	Terrain Elevation	地形標高
+*	Select Terrain	地形を選択
+*	Scene Options	シーン設定
+*	Editors	編集ツール
+*	Selection	選択
+*	Distance Tool (Alt + D)	距離 (Alt + D)
+*	Vertex Snapping (Alt + V)	頂点スナップ (Alt + V)
+*	Override	上書き
+*	All Modules	全モジュール
+*	All Files	全ファイル
+*	Find References	参照を検索
+*	Select All	すべて選択
+*	Stationary	固定
+*	Dynamic	動的
+*	Visible	表示
+*	Save As	別名保存
+*	Transform	変形
+*	Mobility	可動性
+*	No Shadow	影なし
+*	Physics	物理
+*	Show Physics	物理表示
+*	Auto Place Center Of Mass	重心自動配置
+*	Use Convex Hull	凸包を使用
+*	Components	部品
+*	Add New Script	スクリプト追加
+*	Scripts	スクリプト
+*	Animation	アニメ
+*	Translation	移動
+*	Align Pivot Options	基点整列設定
+*	Game Entities	ゲーム物体
+*	Levels	階層
+*	Shadows	影
+*	Water	水
+*	Light	ライト
+*	Animations	アニメ一覧
+*	Material Options	材質設定
+*	Layer	レイヤー
+*	Erase	消去
+*	Flatten	平坦化
+*	Operations	操作
+*	Points	点
+*	Linear	線形
+*	Road Connection	道路接続
+*	Decal	デカール
+*	Road Generation	道路生成
+*	Radius	半径
+*	Fadeout Amount	減衰量
+*	Hardness	硬さ
+*	Weight	重み
+*	Corner	角
+*	All Levels	全階層
+*	Face	面
+*	Vertex	頂点
+*	Opacity	不透明度
+*	No Direction	方向なし
+*	Terrain angle	傾斜角
+*	Terrain height	地形の高さ
+*	Cell Height	セル高さ
+*	Remove	除去
+*	Grid Size	グリッド幅
+*	Save Scale	拡縮保存
+*	Save Rotation	回転保存
+*	Publish	公開
+*	Editor	エディター
+*	Checkerboard	市松模様
+*	Alpha Channel	アルファ
+*	Transparency	透明度
+*	Render Order	描画順
+*	Display	表示
+*	Close	閉じる
+*	X-Ray	透過表示
+*	Collision	衝突
+*	Collision Body	衝突形状
+*	Mass	質量
+*	Blend Weight	混合比
+*	Blend Mode	混合モード
+*	Blend	混合
+*	Node Properties	ノード属性
+*	Variation	変化
+*	No Filter	フィルターなし
+*	Add Layer	レイヤー追加
+*	Duplicate Layer	レイヤー複製
+*	Delete Layer	レイヤー削除
+*	Noise	ノイズ
+*	Pattern	パターン
+*	Author	作者
+*	Rename Level...	階層名変更…
+*	Rename Level	階層名変更
+*	Revision	改訂
+*	Alpha	アルファ
+*	Wind Direction	風向
+*	Level	階層
+*	Strength	強さ
+*	Labels	ラベル
+*	Label	ラベル
+*	Camera	カメラ
+*	Selected Atmosphere	選択中の大気
+*	Overcast	曇り
+*	Sun Intensity	太陽光強度
+*	Skybox Distance	天球距離
+*	Scene Scale	シーン倍率
+*	Time of Day	時刻
+*	Temperature	温度
+*	Humidity	湿度
+*	Color Grade	色調補正
+*	Open Atmosphere Curve Editor	大気曲線を編集
+*	Faction	勢力
+*	Child Count	子の数
+*	Properties	プロパティ
+*	Resolution	解像度
+*	Lighting	照明
+*	Pitch	ピッチ
+*	Roll	ロール
+*	Yaw	ヨー
+*	Position Offset	位置オフセット
+*	Favorites	お気に入り
+*	Add to Favorites	お気に入りに追加
+*	Go To	移動先
+*	Duplicate	複製
+*	Advanced	詳細
+*	Uncheck all	全解除
+*	Check all	全選択
+*	Package	パッケージ
+*	Open	開く
+*	New	新規
+*	&Edit	編集(&E)
+*	&File	ファイル(&F)
+*	Emission	放射
+*	Gravity	重力
+*	Loop	ループ
+*	Frame rate	フレーム率
+*	Frequency	周波数
+*	Behavior	挙動
+*	Time of day	時刻
+*	Movement	移動
+*	Collision body	衝突形状
+*	Anchor	アンカー
+*	Capsules	カプセル
+*	Navigation Mesh	ナビメッシュ
+*	Atmosphere	大気
+*	Vertex Paint	頂点ペイント
+*	Add	追加
+*	Select	選択
+*	Paint	ペイント
+*	Vertex Color	頂点色
+*	Specular	鏡面反射
+*	Window	ウィンドウ
+*	Test	テスト
+*	Debug	デバッグ
+*	Save	保存
+*	Name	名前
+*	Cancel	取消
+*	Ok	OK
+*	Yes	はい
+*	No	いいえ
+*	Reset	リセット
+*	Default	既定
+*	Clear	クリア
+*	Copy	コピー
+*	Undo	元に戻す
+*	Redo	やり直す
+*	Import	読込
+*	Export	書出
+*	Show	表示
+*	Enabled	有効
+*	Disabled	無効
+*	Type	種類
+*	Value	値
+*	Warning	警告
+*	Error	エラー
+*	Confirm	確定
+*	Confirmation	確認
+*	Overwrite	上書き
+*	Edit Objects	物体編集
+*	Open Scene	シーンを開く
+*	Version	バージョン
+*	General	一般
+*	Data	データ
+*	Assets	アセット
+*	Mesh	メッシュ
+*	Material	マテリアル
+*	Texture	テクスチャ
+*	Shader	シェーダー
+*	Skeleton	骨格
+*	Body	ボディ
+*	None	なし
+*	Current	現在
+*	Base	基本
+*	All	すべて
+*	File Name	ファイル名
+*	Save all	すべて保存
+*	Save as	別名保存
+*	Module	モジュール
+*	Local Transform	ローカル変形
+*	Materials	マテリアル
+*	Revert to prefab	プレハブに戻す
+*	Go to	移動先
+*	Edit Instance	個別編集
+*	Point light	点光源
+*	Spot light	スポット光
+*	Movable	可動
+*	Dynamic Shadow	動的な影
+*	Diffuse Color	拡散色
+*	Intensity	強度
+*	Static	静的
+*	Safe Mode	安全モード
+*	Tools	ツール
+*	Render Lights	ライト描画
+*	Render Decals	デカール描画
+*	Manual	手動
+*	Histogram	ヒストグラム
+*	Show Invisible	非表示分を表示
+*	High	高
+*	Medium	中
+*	Low	低
+*	Very Low	最低
+*	Very High	最高
+*	Filter	フィルター
+*	Terrain	地形
+*	Terrain Height	地形の高さ
+*	WARNING	警告
+*	Scene Saving	シーン保存中
+*	Entity	エンティティ
+*	Terrain Paint	地形ペイント
+*	Terrain Elevate	地形隆起
+*	PRT Probe Editing	PRT 編集
+*	Functions	機能
+*	Console	コンソール
+*	Ignore	無視
+*	New layer	新規レイヤー
+*	Offset	オフセット
+*	File not found	ファイルなし
+*	Empty	空
+*	Parameters	パラメータ
+*	Length	長さ
+*	Direction	方向
+*	Vertex Count	頂点数
+*	Group	グループ
+*	Ungroup	グループ解除
+*	Branch	枝
+*	Copy Frame	フレーム複製
+*	Collapse	折り畳む
+*	Prefab	プレハブ
+ModuleCaption	All Modules	全モジュール
+ResourceFilter	Material	マテリアル
+ResourceFilter	Shader	シェーダー
+ResourceFilter	Skeleton	骨格
+ResourceFilter	Texture	テクスチャ
+*	General Info	一般情報
+*	No probe instance	プローブなし
+*	Scene Bake	シーンベイク
+*	Load From Local	ローカル読込
+*	Save To Local	ローカル保存
+*	Light Only Bake - Single Level	光のみ・現階層
+*	Update Ray Cast Scene	レイ判定を更新
+*	Probe Operations	プローブ操作
+*	Grid Width	グリッド幅
+*	Grid Height	グリッド高さ
+*	Show Probe Placement Grid	配置グリッド表示
+*	Selected Probe Parameters	選択プローブ設定
+*	Requires Visibility	可視性が必要
+*	Full Bake - Single Level	全計算・現階層
+*	Light Only Bake - All Level	光のみ・全階層
+*	Full Bake - All Levels	全計算・全階層
+*	Bake Selected Probes	選択分をベイク
+*	Auto Height Boundary	高さ自動境界
+*	Copy Bake Level	階層コピー
+*	Activate Probes Inside Particle Systems	粒子系内のプローブ有効化
+*	Activate Probes Inside Dynamic Meshes	動的メッシュ内を有効化
+*	Select Outer Border	外周を選択
+*	Poly Lasso	多角形選択
+*	Move Selection Up	選択を上へ
+*	Move Selection Down	選択を下へ
+*	Visibility Tools	表示設定
+*	Show Active Probes	有効プローブ表示
+*	Show Deactive Probes	無効プローブ表示
+*	Show Visibility Probes	可視プローブ表示
+*	Fallback Probe	予備プローブ
+*	Move To Grid Center	グリッド中央へ
+*	Selection Tools	選択ツール
+*	Select Border	境界を選択
+*	Select Inner Border	内周を選択
+*	Lasso Mode Off	投げ縄オフ
+*	Confirm Load	読込確認
+*	Level To Show	表示階層
+*	Show Probe Radius	半径表示
+*	Box Tool	ボックス
+*	Grid Helpers	グリッド補助
+*	Debug Tools	デバッグ
+*	Add New Label	ラベル追加
+*	Render All	全描画
+*	End Frame	終了フレーム
+*	Export as Obj	OBJ 出力
+*	visibility Window	表示設定
+QtStandard	Save	保存
+QtStandard	Save All	すべて保存
+QtStandard	Open	開く
+QtStandard	&Yes	はい(&Y)
+QtStandard	Yes to &All	すべてはい(&A)
+QtStandard	&No	いいえ(&N)
+QtStandard	N&o to All	すべていいえ(&O)
+QtStandard	Abort	中止
+QtStandard	Retry	再試行
+QtStandard	Ignore	無視
+QtStandard	Close	閉じる
+QtStandard	Cancel	取消
+QtStandard	Discard	破棄
+QtStandard	Help	ヘルプ
+QtStandard	Apply	適用
+QtStandard	Reset	リセット
+QtStandard	Restore Defaults	既定値に戻す
+QtStandard	&Save	保存(&S)
+QtStandard	&Open	開く(&O)
+QtStandard	&Close	閉じる(&C)
+QtStandard	&Help	ヘルプ(&H)
+QtStandard	&Next	次へ(&N)
+QtStandard	&Finish	完了(&F)
+QtStandard	Select All	すべて選択
+QtStandard	Find Directory	フォルダ検索
+PropertyLabel	Active	有効
+PropertyLabel	Alpha	アルファ
+PropertyLabel	Enabled	有効
+PropertyLabel	Focus	焦点
+PropertyLabel	Index	番号
+PropertyLabel	Mass	質量
+PropertyLabel	Preview	プレビュー
+PropertyLabel	Radius	半径
+PropertyLabel	Reset	リセット
+PropertyLabel	Rotation	回転
+PropertyLabel	Scale	拡縮
+PropertyLabel	Side	側面
+PropertyLabel	Speed	速度
+PropertyLabel	Translate	移動
+PropertyLabel	Type	種類
+PropertyLabel	factor	係数
+PropertyLabel	radius	半径
+PropertyLabel	temperature	温度
+PropertyLabel	Distance	距離
+EnumLabel	Body	ボディ
+EnumLabel	Left	左
+EnumLabel	Linear	線形
+EnumLabel	Medium	中
+EnumLabel	None	なし
+EnumLabel	Right	右
+*	Scene	シーン
+NativeToggle	base	基本
+NativeStatus	Entity	エンティティ
+NativeStatus	Terrain Paint	地形ペイント
+NativeStatus	Terrain Elevate	地形隆起
+NativeStatus	PRT Probe Editing	PRT 編集
+NativeStatus	Select	選択
+NativeStatus	Add	追加
+NativeStatus	Paint	ペイント
+NativePropertyLabel	Apply	適用
+NativePropertyLabel	Button	ボタン
+NativePropertyLabel	Create	作成
+NativePropertyLabel	Decal Material	デカール材質
+NativePropertyLabel	Density	密度
+NativePropertyLabel	Flip	反転
+NativePropertyLabel	Height	高さ
+NativePropertyLabel	Lower	下げる
+NativePropertyLabel	Material	マテリアル
+NativePropertyLabel	Mesh	メッシュ
+NativePropertyLabel	Render Skybox	天球描画
+NativePropertyLabel	Seed	シード
+NativePropertyLabel	Selection Set	選択セット
+NativePropertyLabel	Show	表示
+NativePropertyLabel	Speed	速度
+NativePropertyLabel	Text	テキスト
+NativePropertyLabel	Value	値
+NativePropertyLabel	Width	幅
+NativePropertyButton	Apply	適用
+NativePropertyButton	Button	ボタン
+NativePropertyButton	Create	作成
+NativeUiLabel	Season	季節
+NativeUiButton	Shrink	縮小
+NativeUiLabel	Size	サイズ
+NativeUiLabel	Duration	長さ
+NativeUiLabel	Priority	優先度
+NativeUiLabel	rock	岩
+NativeUiChoice	default	既定
+NativeUiChoice	terrain	地形
+NativeUiChoice	face	面
+NativeUiChoice	none	なし
+NativeUiChoice	Low	低
+NativeUiChoice	Medium	中
+NativeUiChoice	High	高
+*	PRT Inspector	PRT 設定
+*	Save-Load	保存・読込

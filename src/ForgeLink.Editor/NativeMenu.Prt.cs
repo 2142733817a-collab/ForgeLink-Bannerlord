@@ -29,7 +29,7 @@ namespace ForgeLink.Editor
             private static string lastWarning;
             internal static BakeChoice Choice { get; private set; }
             internal static bool ForceProbeBounds { get; set; }
-            private static string lastStatus, lastReload;
+            private static string lastStatus, lastReload, lastShow, showCaption, reloadCaption, statusCaption;
             private const string Widgets = "Qt5Widgets.dll";
             [DllImport(Widgets, EntryPoint="?isVisible@QWidget@@QEBA_NXZ")]
             [return:MarshalAs(UnmanagedType.I1)] private static extern bool Visible(IntPtr item);
@@ -143,7 +143,7 @@ namespace ForgeLink.Editor
                 var expanded = ChildrenOf(groups).FirstOrDefault(x =>
                 {
                     var title = GroupTitle(x, true);
-                    return title == "Save-Load" || title == "保存与加载";
+                    return UiLanguage.Matches(title, "Save-Load", "保存与加载");
                 });
                 if (expanded == IntPtr.Zero)
                 {
@@ -162,12 +162,12 @@ namespace ForgeLink.Editor
                     Set(note, "QLabel#ForgeLink_Prt_fileNote { background:#2e3636; color:#c5dcd6; padding:6px 9px; border-radius:3px; }", StyleSheet);
                     InsertWidget(layout, index + 1, note, 0, 0);
                 }
-                string text = loaded && pending ? "当前显示的探针可能是旧版。请先应用光照，再载入本地探针，避免保存旧数据。" :
+                string text = UiLanguage.T(loaded && pending ? "当前显示的探针可能是旧版。请先应用光照，再载入本地探针，避免保存旧数据。" :
                     loaded ? "原版探针已载入。调整后先「保存到本地」，再选「沿用本地探针」烘焙。" :
                     local ? "已有本地探针。下方「载入原版探针」可刷新此面板并加载。" :
-                    canReload ? "可从已有光照提取原版探针，无需重新烘焙。" : "烘焙后可在这里加载和保存原版探针。";
-                if (pending && !loaded) text += " 光照待应用。";
-                if (canReload) text += " 原版保存的是探针。游戏读取地图里的光照文件，可在下方另存。";
+                    canReload ? "可从已有光照提取原版探针，无需重新烘焙。" : "烘焙后可在这里加载和保存原版探针。");
+                if (pending && !loaded) text += " " + UiLanguage.T("光照待应用。");
+                if (canReload) text += " " + UiLanguage.T("原版保存的是探针。游戏读取地图里的光照文件，可在下方另存。");
                 if (Read(note, true) != text) Set(note, text, LabelText);
                 SetShown(note, true);
             }
@@ -179,8 +179,8 @@ namespace ForgeLink.Editor
                 foreach (var group in ChildrenOf(groups))
                 {
                     string title = GroupTitle(group, false);
-                    if (title == "Scene Bake" || title == "场景烘焙") bake = IndexOf(parent, group);
-                    if (title == "Probe Operations" || title == "探针操作") probe = IndexOf(parent, group);
+                    if (UiLanguage.Matches(title, "Scene Bake", "场景烘焙")) bake = IndexOf(parent, group);
+                    if (UiLanguage.Matches(title, "Probe Operations", "探针操作")) probe = IndexOf(parent, group);
                 }
                 if (bake < 0 || probe != bake + 1) throw new InvalidOperationException("无法确认 PRT 检查器中场景烘焙和探针操作的位置。");
                 return probe;
@@ -190,8 +190,12 @@ namespace ForgeLink.Editor
             {
                 var btn = New(p => ButtonCtor(p, owner));
                 Set(btn, Prefix + id, SetObjectName);
-                Set(btn, label, ButtonText);
-                Set(btn, tip, ToolTip);
+                var full = UiLanguage.T(label);
+                int limit = Modes.Contains(id) ? 68 : id == "single" || id == "all" ? 228 :
+                    id == "cancel" || id == "restore" || id == "folder" ? 62 : 112;
+                var visible = QtCaption.Fit(btn, UiLanguage.Compact(label), limit);
+                Set(btn, visible, ButtonText);
+                Set(btn, (visible == full ? "" : full + "\n") + UiLanguage.T(tip), ToolTip);
                 SetCheckable(btn, true);
                 MinHeight(btn, id == "header" ? 22 : 25);
                 AddWidget(layout, btn, 0, 0);
@@ -209,7 +213,7 @@ namespace ForgeLink.Editor
 
             private static void Fold(IntPtr header, IntPtr content)
             {
-                Set(header, folded ? "▶  ForgeTools  ·  GPU 烘焙" : "▼  ForgeTools  ·  GPU 烘焙", ButtonText);
+                Set(header, (folded ? "▶  " : "▼  ") + "ForgeTools  ·  " + UiLanguage.T("GPU 烘焙"), ButtonText);
                 if (folded) Hide(content); else Show(content);
             }
 
@@ -220,6 +224,7 @@ namespace ForgeLink.Editor
                 try
                 {
                     Set(panel, Prefix + "panel", SetObjectName);
+                    QtCaption.UseUiFont(panel);
                     var outer = New(p => VBoxCtor(p, panel));
                     Margins(outer, 0, 0, 0, 0);
                     Spacing(outer, 0);
@@ -305,6 +310,7 @@ QLabel#ForgeLink_Prt_status { color:#b8c9c4; padding-top:2px; }", StyleSheet);
                     if (panel == IntPtr.Zero)
                     {
                         panel = Build(groups);
+                        lastShow = lastReload = lastStatus = null;
                         priorProbeMode = !useSaved;
                         nextNote = 0;
                     }
@@ -360,11 +366,20 @@ QLabel#ForgeLink_Prt_status { color:#b8c9c4; padding-top:2px; }", StyleSheet);
                         priorProbeMode = useSaved;
                         SetChecked(controls["probeMode"], useSaved);
                     }
-                    string show = probesShown ? "隐藏启用探针" : "显示启用探针";
-                    if (Caption(controls["showProbes"]) != show) Set(controls["showProbes"], show, ButtonText);
-                    string reload = pendingReload ? "应用光照 · 保存并重开地图" : "重新加载地图光照…";
-                    if (reload != lastReload || Caption(controls["reload"]) != reload)
-                    { Set(controls["reload"], reload, ButtonText); lastReload = reload; }
+                    string show = UiLanguage.T(probesShown ? "隐藏启用探针" : "显示启用探针");
+                    if (lastShow != show)
+                    {
+                        showCaption = QtCaption.Fit(controls["showProbes"], show, 112);
+                        lastShow = show;
+                    }
+                    if (Caption(controls["showProbes"]) != showCaption) Set(controls["showProbes"], showCaption, ButtonText);
+                    string reload = UiLanguage.Compact(pendingReload ? "应用光照 · 保存并重开地图" : "重新加载地图光照…");
+                    if (reload != lastReload)
+                    {
+                        reloadCaption = QtCaption.Fit(controls["reload"], reload, 112);
+                        lastReload = reload;
+                    }
+                    if (Caption(controls["reload"]) != reloadCaption) Set(controls["reload"], reloadCaption, ButtonText);
                     SetEnabled(controls["single"], unlocked);
                     SetEnabled(controls["all"], unlocked);
                     SetEnabled(controls["shadowOn"], unlocked);
@@ -374,11 +389,15 @@ QLabel#ForgeLink_Prt_status { color:#b8c9c4; padding-top:2px; }", StyleSheet);
                     if (useSaved) prompt = "沿用已保存探针的范围、间距和位置。关闭后可切换烘焙范围。";
                     var caption = confirming ? "保存并重开会清空编辑器撤销历史。重开后可重新载入探针。" :
                         string.IsNullOrEmpty(status) ? prompt : status;
-                    if (caption != lastStatus || Read(controls["status"], true) != caption)
+                    caption = UiLanguage.T(caption);
+                    if (caption != lastStatus)
                     {
-                        Set(controls["status"], caption, LabelText); Set(controls["status"], caption, ToolTip);
+                        statusCaption = QtCaption.Wrap(controls["status"], caption, 110);
+                        Set(controls["status"], caption, ToolTip);
                         lastStatus = caption;
                     }
+                    if (Read(controls["status"], true) != statusCaption)
+                        Set(controls["status"], statusCaption, LabelText);
                     BakeCommand? pending = null;
                     foreach (var cmd in Commands)
                     {

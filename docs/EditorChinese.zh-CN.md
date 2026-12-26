@@ -4,9 +4,30 @@
 
 **工具只勾选 ForgeTools 一项。** 地图模组和它依赖的资源照常勾选。请关闭旧版 ForgeLink 和独立的 Editor Chinese，避免重复加载。
 
-打开场景编辑器即可使用中文界面。顶部菜单提供「保存设置」「ForgeTools 连接」和「AI 助手」。GPU 烘焙位于 PRT 属性面板，原版烘焙按钮保留。联机双方需要相同版本的工具和地图所需的资源。
+顶部菜单提供「保存设置」和「ForgeTools 连接」。AI 助手开发中。GPU 烘焙位于 PRT 属性面板，原版烘焙按钮保留。联机双方需要相同版本的工具和地图所需的资源。
 
 新安装的日志、AI 记录和烘焙缓存保存在文档目录的 Mount and Blade II Bannerlord\ForgeTools 下。如果只有旧版 ForgeLink 数据目录，程序会继续使用它，无需搬动旧文件。
+
+## 界面语言 / Language
+
+打开顶部「保存设置」，在第一个下拉框选择语言，点「确定」，完全退出并重启编辑器。取消或按 Esc 会放弃选择。默认 Auto 跟随 Windows 显示语言，未支持的语言使用英语。协作者可选择不同语言。
+
+Choose a language from the first list in the autosave dialog, confirm with OK and restart the editor. Auto follows your Windows display language and falls back to English. A language change does not alter scene assets or require other players to switch.
+
+| Language | Menu | Code |
+| --- | --- | --- |
+| 简体中文 | 保存设置 | zh-CN |
+| English | Autosave | en |
+| Русский | Автосейв | ru |
+| 日本語 | 自動保存 | ja |
+| 한국어 | 자동 저장 | ko |
+| Français | Sauvegarde | fr |
+| Deutsch | Autosave | de |
+| Español | Autoguardado | es |
+
+若无法识别当前菜单，可关闭编辑器，将语言代码单独写入 `Modules/ForgeTools/AutoSave/Language.txt`。写入 `auto` 可恢复自动选择。请保留安装包内的 ModuleData 词表。部分原版高级属性仍使用英文，未覆盖的动态状态或错误可能保留中文。悬停可查看紧凑按钮的说明。
+
+If you cannot find the menu, close the editor and put a single code in `Modules/ForgeTools/AutoSave/Language.txt`. Use `auto` to reset. Keep the packaged ModuleData files. Some advanced native properties remain in English and some diagnostic or dynamic messages remain in Chinese. Hover over compact controls for details.
 
 ## 单机编辑
 
@@ -36,10 +57,13 @@
 | AutoSave\Settings.xml | 个人单机配置 |
 | AutoSave\AutoSave.log | 单机保存过程与异常 |
 | AutoSave\Backups\模组目录名\地图名.zip | 上一次单机自动保存前的地图和编辑数据，每张地图保留一份 |
-| ModuleData\zh-CN.tsv | 简体中文界面词表 |
+| AutoSave\Language.txt | 手动选择的本机语言 |
+| ModuleData\ForgeTools.tsv | ForgeTools 面板多语词表 |
+| ModuleData\zh-CN.tsv | 原版编辑器简体中文词表 |
+| ModuleData 下的 ru、ja、ko、fr、de、es 词表 | 原版编辑器其他语言常用界面 |
 
 原有的 EditorChinese 设置和历史备份保留在原位置。恢复旧图前请先退出编辑器，另存当前地图，解压备份后一起恢复对应的 SceneObj 和 SceneEditData。联机历史继续由房主单独保存。
 
 ## 组件说明
 
-本版合入本地 EditorChinese 0.3.0 的单机保存源码，使用其中的 EditorChinese.Native.dll 0.2.15 汉化组件及 4,387 条界面翻译。ForgeTools 补充了「PRT 检查器」和「保存与加载」两条翻译。汉化仅对编辑器生效，进入任务时暂停，回到编辑模式后恢复。完整独立版与 ForgeTools 同时勾选时，ForgeTools 让独立版负责对应功能，避免重复安装翻译或启动两套单机计时器。要使用新版联机锁定界面，请只保留 ForgeTools 的集成版。
+本版合入本地 EditorChinese 0.3.0 的单机保存源码，使用其中的 EditorChinese.Native.dll 0.2.15 汉化组件及 4,387 条界面翻译。ForgeTools 补充了「PRT 检查器」和「保存与加载」两条翻译。其他语言共用该翻译组件，英文沿用原版界面。翻译仅对编辑器生效，进入任务时暂停，回到编辑模式后恢复。完整独立版与 ForgeTools 同时勾选时，ForgeTools 让独立版负责对应功能，避免重复安装翻译或启动两套单机计时器。要使用新版联机锁定界面，请只保留 ForgeTools 的集成版。

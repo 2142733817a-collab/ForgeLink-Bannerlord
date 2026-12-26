@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][string]$TestExe,[Parameter(Mandatory=$true)][string]$ResultPath,[switch]$DialogPolicyTest,[switch]$RecordTest)
+param([Parameter(Mandatory=$true)][string]$TestExe,[Parameter(Mandatory=$true)][string]$ResultPath,[switch]$DialogPolicyTest,[switch]$RecordTest,[string]$LanguageModule)
 $ErrorActionPreference='Stop'
 Add-Type -Path (Join-Path $PSScriptRoot 'TrialProcess.cs')
 if (-not [ForgeLinkHiddenDesktopTrial]::IsTrialDesktop) {
@@ -12,6 +12,13 @@ $env:QT_DEBUG_PLUGINS='1'
 $env:FORGELINK_QT_ISOLATED='1'
 $env:FORGELINK_QT_DESKTOP=[ForgeLinkHiddenDesktopTrial]::CurrentDesktop
 $env:PATH=$taskGameBin+[IO.Path]::PathSeparator+$env:PATH
+if ($LanguageModule) {
+    $screens = $ResultPath + '.screens'
+    & $TestExe $taskGameBin $screens $LanguageModule *> $ResultPath
+    $code = $LASTEXITCODE
+    Add-Content -LiteralPath $ResultPath -Value "Screens: $screens"
+    exit $code
+}
 if ($RecordTest) {
     $env:FORGELINK_QT_TEST_RESULT=$ResultPath+'.record.txt'
     & $TestExe --offscreen-record *> $ResultPath

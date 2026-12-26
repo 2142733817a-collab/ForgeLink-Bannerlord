@@ -9,4 +9,8 @@
     <Compile Include="../../src/ForgeLink.Editor/NativeToolbarGuard.cs" Link="NativeToolbarGuard.cs" />
     <Compile Include="../../src/ForgeLink.Editor/NativeCloseGuard.cs" Link="NativeCloseGuard.cs" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/ForgeLink.Editor/UiLanguage.cs" Link="UiLanguage.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/QtCaption.cs" Link="QtCaption.cs" />
+  </ItemGroup>
 </Project>

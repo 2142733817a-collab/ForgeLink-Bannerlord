@@ -2,4 +2,8 @@
   <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><PlatformTarget>x64</PlatformTarget><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
   <ItemGroup><Compile Include="../../src/ForgeLink.Editor/NativeAiDock.cs" Link="NativeAiDock.cs" /><Compile Include="../../src/ForgeLink.Editor/AiDroppedImage.cs" Link="AiDroppedImage.cs" /></ItemGroup>
   <ItemGroup><Compile Include="../../scripts/TrialProcess.cs" Link="TrialProcess.cs" /></ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/ForgeLink.Editor/UiLanguage.cs" Link="UiLanguage.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/QtCaption.cs" Link="QtCaption.cs" />
+  </ItemGroup>
 </Project>

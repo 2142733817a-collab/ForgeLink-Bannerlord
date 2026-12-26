@@ -1,0 +1,512 @@
+# format=escaped-fields-v1
+# ForgeTools editor captions · es
+*	Resource Browser	Recursos
+*	Texture Editor %1	Texturas %1
+*	Material Editor %1	Materiales %1
+*	Body Editor - %1	Colisiones - %1
+*	Skeleton Editor %1	Esqueleto %1
+*	Meta Mesh Editor %1	Metamalla %1
+*	Gpu particle editor %1	Partículas GPU %1
+*	Particle Editor %1	Partículas %1
+*	Prefab Editor	Editor de prefabricados
+*	Cloth Editor	Editor de tela
+*	Flora Kind Editor	Tipos de vegetación
+*	Exit Game	Salir del juego
+*	Console Window	Consola
+*	Prefabs Window	Prefabricados
+*	Edit Mode	Modo edición
+*	Leave Edit Mode	Salir de edición
+*	Fullscreen	Pantalla completa
+*	Wireframe	Alámbrico
+*	Move Camera To..	Mover cámara…
+*	Take Screenshot	Capturar pantalla
+*	Scene Window	Ventana de escena
+*	Inspector Window	Inspector
+*	Documentation	Documentación
+*	Finish Mission	Finalizar misión
+*	Save Scene As...	Guardar escena como…
+*	Quick Save Scene	Guardado rápido
+*	Save Scene	Guardar escena
+*	Close Scene	Cerrar escena
+*	New Scene	Nueva escena
+*	Start Mission	Iniciar misión
+*	Rotate	Girar
+*	Translate	Mover
+*	Use World Coords	Coordenadas globales
+*	Start Mission As...	Iniciar misión como…
+*	Visibility Window	Visibilidad
+*	Save Layout As...	Guardar diseño como…
+*	Change Undo Stack Size	Límite de deshacer
+*	Check Resource Modifications	Verificar recursos
+*	Add Light	Añadir luz
+*	Add Particle System	Añadir partículas
+*	Add Meta Mesh	Añadir metamalla
+*	Use Local Coords	Coordenadas locales
+*	Use Screen Coords	Coordenadas de pantalla
+*	Entities	Entidades
+*	Terrain Save Load	Guardar/cargar terreno
+*	Calculate Visibility Grid	Calcular visibilidad
+*	Change Style	Cambiar estilo
+*	Save as Prefab	Guardar prefabricado
+*	Revert to Prefab	Restaurar prefabricado
+*	Display Prefabs	Ver prefabricados
+*	Analyze Scene	Analizar escena
+*	Open Other Scene	Abrir otra escena
+*	Add GPU Particle System	Añadir partículas GPU
+*	Remove Component	Quitar componente
+*	Add Empty Entity	Añadir entidad vacía
+*	Unlock All Entities For Selection	Desbloquear selección
+*	Data Window	Datos
+*	Include Only Fully Inside	Solo dentro
+*	Include Intersecting	Incluir cruces
+*	Enable Terrain Tesselation	Teselar terreno
+*	Add New Path	Nueva ruta
+*	Rule of Thirds	Regla de tercios
+*	Show Replay Editor	Editar repetición
+*	Flora Editor	Editor de vegetación
+*	Show Model Viewer	Ver modelos
+*	Animation Editor	Editor de animación
+*	Show Resource Browser	Ver recursos
+*	Flora Select	Elegir plantas
+*	About	Acerca de
+*	Scene Options Window	Opciones de escena
+*	Atmosphere Window	Atmósfera
+*	Physics Materials Editor	Materiales físicos
+*	Scripts Window	Scripts
+*	Particle System Editor	Editor de partículas
+*	Fix Duplicates	Corregir duplicados
+*	Export Selected Entities as .obj	Exportar selección a .obj
+*	Publish Module	Publicar módulo
+*	Third Party Software	Software externo
+*	Create New Module	Crear módulo
+*	Use Camera Frame For Placement	Colocar según cámara
+*	Finalize Scene	Finalizar escena
+*	Detect and Revert Broken Prefabs	Reparar prefabricados
+*	Save Navigation Mesh	Guardar NavMesh
+*	View	Ver
+*	Graphic Options	Gráficos
+*	Edit	Editar
+*	Selection Options	Opciones de selección
+*	Add Gpu Particle System	Añadir partículas GPU
+*	File	Archivo
+*	Help	Ayuda
+*	Module Data Windows	Datos de módulos
+*	Component	Componente
+*	Show Hidden Prefabs	Ver prefabricados ocultos
+*	No scene loaded	Sin escena
+*	Clear All	Borrar todo
+*	Visibility	Visibilidad
+*	Cut	Cortar
+*	Paste	Pegar
+*	Delete	Eliminar
+*	Hide	Ocultar
+*	Density	Densidad
+*	Speed	Velocidad
+*	Decal Material	Material de calco
+*	Sphere	Esfera
+*	Back	Atrás
+*	Forward	Adelante
+*	Both	Ambos
+*	Apply	Aplicar
+*	Selection Set	Conjunto
+*	Lower	Bajar
+*	Create	Crear
+*	Everything	Todo
+*	World	Mundo
+*	Screen	Pantalla
+*	Position	Posición
+*	Rotation	Rotación
+*	Scale	Escala
+*	Effects	Efectos
+*	Solid	Sólido
+*	Left	Izquierda
+*	Right	Derecha
+*	Front	Frente
+*	Perspective	Perspectiva
+*	Vertex Color B	Color vértice B
+*	Vertex Color G	Color vértice G
+*	Vertex Color A	Color vértice A
+*	Vertex Color R	Color vértice R
+*	Terrain Angle	Pendiente
+*	Angle Limit	Límite de ángulo
+*	Baking probes	Cálculo de sondas
+*	Terrain Elevation	Elevación del terreno
+*	Select Terrain	Elegir terreno
+*	Scene Options	Opciones de escena
+*	Editors	Editores
+*	Selection	Selección
+*	Distance Tool (Alt + D)	Distancia (Alt + D)
+*	Vertex Snapping (Alt + V)	Ajustar a vértice (Alt + V)
+*	Override	Anular
+*	All Modules	Todos los módulos
+*	All Files	Todos los archivos
+*	Find References	Buscar referencias
+*	Select All	Seleccionar todo
+*	Stationary	Estático
+*	Dynamic	Dinámico
+*	Save As	Guardar como
+*	Transform	Transformar
+*	Mobility	Movilidad
+*	No Shadow	Sin sombra
+*	Physics	Física
+*	Show Physics	Ver física
+*	Auto Place Center Of Mass	Centrar masa
+*	Use Convex Hull	Envolvente convexa
+*	Components	Componentes
+*	Add New Script	Nuevo script
+*	Animation	Animación
+*	Translation	Desplazamiento
+*	Align Pivot Options	Alinear pivote
+*	Game Entities	Entidades
+*	Levels	Niveles
+*	Shadows	Sombras
+*	Water	Agua
+*	Light	Luz
+*	Animations	Animaciones
+*	Material Options	Opciones de material
+*	Layer	Capa
+*	Erase	Borrar
+*	Flatten	Aplanar
+*	Operations	Operaciones
+*	Points	Puntos
+*	Linear	Lineal
+*	Road Connection	Unión de vías
+*	Decal	Calcomanía
+*	Road Generation	Crear camino
+*	Radius	Radio
+*	Fadeout Amount	Atenuación
+*	Hardness	Dureza
+*	Weight	Peso
+*	Corner	Esquina
+*	All Levels	Todos los niveles
+*	Face	Cara
+*	Vertex	Vértice
+*	Opacity	Opacidad
+*	No Direction	Sin dirección
+*	Terrain angle	Pendiente
+*	Terrain height	Altura del terreno
+*	Cell Height	Alto de celda
+*	Remove	Quitar
+*	Grid Size	Paso de rejilla
+*	Save Scale	Guardar escala
+*	Save Rotation	Guardar rotación
+*	Publish	Publicar
+*	Checkerboard	Damero
+*	Alpha Channel	Canal alfa
+*	Transparency	Transparencia
+*	Render Order	Orden de dibujo
+*	Display	Vista
+*	Close	Cerrar
+*	X-Ray	Rayos X
+*	Collision	Colisión
+*	Collision Body	Colisión
+*	Mass	Masa
+*	Blend Weight	Peso de mezcla
+*	Blend Mode	Modo de mezcla
+*	Blend	Mezcla
+*	Node Properties	Datos del nodo
+*	Variation	Variante
+*	No Filter	Sin filtro
+*	Add Layer	Añadir capa
+*	Duplicate Layer	Duplicar capa
+*	Delete Layer	Eliminar capa
+*	Noise	Ruido
+*	Pattern	Patrón
+*	Author	Autor
+*	Rename Level...	Renombrar nivel…
+*	Rename Level	Renombrar nivel
+*	Revision	Revisión
+*	Alpha	Alfa
+*	Wind Direction	Dirección del viento
+*	Level	Nivel
+*	Strength	Fuerza
+*	Labels	Etiquetas
+*	Label	Etiqueta
+*	Camera	Cámara
+*	Selected Atmosphere	Atmósfera elegida
+*	Overcast	Nublado
+*	Sun Intensity	Intensidad solar
+*	Skybox Distance	Distancia del cielo
+*	Scene Scale	Escala de escena
+*	Time of Day	Hora del día
+*	Temperature	Temperatura
+*	Humidity	Humedad
+*	Color Grade	Ajuste de color
+*	Open Atmosphere Curve Editor	Curvas de atmósfera
+*	Faction	Facción
+*	Child Count	N.º de hijos
+*	Properties	Propiedades
+*	Resolution	Resolución
+*	Lighting	Iluminación
+*	Pitch	Cabeceo
+*	Roll	Alabeo
+*	Yaw	Guiñada
+*	Position Offset	Desfase de posición
+*	Favorites	Favoritos
+*	Add to Favorites	Añadir a favoritos
+*	Go To	Ir a
+*	Duplicate	Duplicar
+*	Advanced	Avanzado
+*	Uncheck all	Desmarcar todo
+*	Check all	Marcar todo
+*	Package	Paquete
+*	Open	Abrir
+*	New	Nuevo
+*	&Edit	&Editar
+*	&File	Archivo(&F)
+*	Emission	Emisión
+*	Gravity	Gravedad
+*	Loop	Bucle
+*	Frame rate	Fotogramas/s
+*	Frequency	Frecuencia
+*	Behavior	Conducta
+*	Time of day	Hora del día
+*	Movement	Movimiento
+*	Collision body	Colisión
+*	Anchor	Ancla
+*	Capsules	Cápsulas
+*	Navigation Mesh	Malla de navegación
+*	Atmosphere	Atmósfera
+*	Vertex Paint	Pintar vértices
+*	Add	Añadir
+*	Select	Seleccionar
+*	Paint	Pintar
+*	Vertex Color	Color de vértice
+*	Specular	Especular
+*	Window	Ventana
+*	Test	Prueba
+*	Debug	Depurar
+*	Save	Guardar
+*	Name	Nombre
+*	Cancel	Cancelar
+*	OK	Aceptar
+*	Ok	Aceptar
+*	Yes	Sí
+*	Reset	Restablecer
+*	Default	Predeterminado
+*	Clear	Borrar
+*	Copy	Copiar
+*	Undo	Deshacer
+*	Redo	Rehacer
+*	Import	Importar
+*	Export	Exportar
+*	Show	Mostrar
+*	Enabled	Activado
+*	Disabled	Desactivado
+*	Type	Tipo
+*	Value	Valor
+*	Warning	Aviso
+*	Confirm	Confirmar
+*	Confirmation	Confirmación
+*	Overwrite	Sobrescribir
+*	Edit Objects	Editar objetos
+*	Open Scene	Abrir escena
+*	Version	Versión
+*	Data	Datos
+*	Assets	Recursos
+*	Mesh	Malla
+*	Texture	Textura
+*	Shader	Sombreador
+*	Skeleton	Esqueleto
+*	Body	Cuerpo
+*	None	Ninguno
+*	Current	Actual
+*	All	Todo
+*	File Name	Nombre de archivo
+*	Save all	Guardar todo
+*	Save as	Guardar como
+*	Module	Módulo
+*	Local Transform	Transformación local
+*	Materials	Materiales
+*	Revert to prefab	Restaurar prefabricado
+*	Go to	Ir a
+*	Edit Instance	Editar instancia
+*	Point light	Luz puntual
+*	Spot light	Foco
+*	Movable	Móvil
+*	Dynamic Shadow	Sombra dinámica
+*	Diffuse Color	Color difuso
+*	Intensity	Intensidad
+*	Static	Estático
+*	Safe Mode	Modo seguro
+*	Tools	Herramientas
+*	Render Lights	Ver luces
+*	Render Decals	Ver calcos
+*	Histogram	Histograma
+*	Show Invisible	Ver ocultos
+*	High	Alto
+*	Medium	Medio
+*	Low	Bajo
+*	Very Low	Muy bajo
+*	Very High	Muy alto
+*	Filter	Filtro
+*	Terrain	Terreno
+*	Terrain Height	Altura del terreno
+*	WARNING	Aviso
+*	Scene Saving	Guardando escena
+*	Entity	Entidad
+*	Terrain Paint	Pintar terreno
+*	Terrain Elevate	Elevar terreno
+*	PRT Probe Editing	Sondas PRT
+*	Functions	Funciones
+*	Console	Consola
+*	Ignore	Ignorar
+*	New layer	Nueva capa
+*	Offset	Desfase
+*	File not found	Falta el archivo
+*	Empty	Vacío
+*	Parameters	Parámetros
+*	Length	Longitud
+*	Direction	Dirección
+*	Vertex Count	N.º de vértices
+*	Group	Agrupar
+*	Ungroup	Desagrupar
+*	Branch	Rama
+*	Copy Frame	Copiar fotograma
+*	Collapse	Contraer
+*	Prefab	Prefabricado
+ModuleCaption	All Modules	Todos los módulos
+ResourceFilter	Shader	Sombreador
+ResourceFilter	Skeleton	Esqueleto
+ResourceFilter	Texture	Textura
+*	General Info	Información
+*	No probe instance	Sin sondas
+*	Scene Bake	Cálculo de escena
+*	Load From Local	Cargar local
+*	Save To Local	Guardar local
+*	Light Only Bake - Single Level	Luz · un nivel
+*	Update Ray Cast Scene	Actualizar rayos
+*	Probe Operations	Operar sondas
+*	Grid Width	Ancho de malla
+*	Grid Height	Alto de malla
+*	Show Probe Placement Grid	Rejilla de sondas
+*	Selected Probe Parameters	Sonda elegida
+*	Requires Visibility	Requiere visibilidad
+*	Full Bake - Single Level	Completo · un nivel
+*	Light Only Bake - All Level	Luz · todos
+*	Full Bake - All Levels	Completo · todos
+*	Bake Selected Probes	Calcular selección
+*	Auto Height Boundary	Límite de altura auto
+*	Copy Bake Level	Copiar nivel
+*	Activate Probes Inside Particle Systems	Activar en partículas
+*	Activate Probes Inside Dynamic Meshes	Activar en mallas dinámicas
+*	Select Outer Border	Borde exterior
+*	Poly Lasso	Lazo poligonal
+*	Move Selection Up	Subir selección
+*	Move Selection Down	Bajar selección
+*	Visibility Tools	Visibilidad
+*	Show Active Probes	Sondas activas
+*	Show Deactive Probes	Sondas inactivas
+*	Show Visibility Probes	Sondas de visibilidad
+*	Fallback Probe	Sonda auxiliar
+*	Move To Grid Center	Centrar en rejilla
+*	Selection Tools	Selección
+*	Select Border	Elegir borde
+*	Select Inner Border	Borde interior
+*	Lasso Mode Off	Lazo apagado
+*	Confirm Load	Confirmar carga
+*	Level To Show	Nivel visible
+*	Show Probe Radius	Radio de sondas
+*	Box Tool	Caja
+*	Grid Helpers	Guías de rejilla
+*	Debug Tools	Depuración
+*	Add New Label	Nueva etiqueta
+*	Render All	Renderizar todo
+*	End Frame	Fotograma final
+*	Export as Obj	Exportar OBJ
+*	visibility Window	Visibilidad
+QtStandard	OK	Aceptar
+QtStandard	Save	Guardar
+QtStandard	Save All	Guardar todo
+QtStandard	Open	Abrir
+QtStandard	&Yes	Sí(&Y)
+QtStandard	Yes to &All	Sí &a todo
+QtStandard	N&o to All	N&o a todo
+QtStandard	Abort	Interrumpir
+QtStandard	Retry	Reintentar
+QtStandard	Ignore	Ignorar
+QtStandard	Close	Cerrar
+QtStandard	Cancel	Cancelar
+QtStandard	Discard	Descartar
+QtStandard	Help	Ayuda
+QtStandard	Apply	Aplicar
+QtStandard	Reset	Restablecer
+QtStandard	Restore Defaults	Predeterminados
+QtStandard	&OK	Aceptar(&O)
+QtStandard	&Save	Guardar(&S)
+QtStandard	&Open	Abrir(&O)
+QtStandard	&Close	&Cerrar
+QtStandard	&Help	Ayuda(&H)
+QtStandard	&Next	Siguie&nte
+QtStandard	&Finish	&Finalizar
+QtStandard	Select All	Seleccionar todo
+QtStandard	Find Directory	Buscar carpeta
+PropertyLabel	Active	Activo
+PropertyLabel	Alpha	Alfa
+PropertyLabel	Enabled	Activado
+PropertyLabel	Focus	Enfoque
+PropertyLabel	Index	Índice
+PropertyLabel	Mass	Masa
+PropertyLabel	Preview	Vista previa
+PropertyLabel	Radius	Radio
+PropertyLabel	Reset	Restablecer
+PropertyLabel	Rotation	Rotación
+PropertyLabel	Scale	Escala
+PropertyLabel	Side	Lado
+PropertyLabel	Speed	Velocidad
+PropertyLabel	Translate	Mover
+PropertyLabel	Type	Tipo
+PropertyLabel	factor	Factor
+PropertyLabel	radius	Radio
+PropertyLabel	temperature	Temperatura
+PropertyLabel	Distance	Distancia
+EnumLabel	Body	Cuerpo
+EnumLabel	Left	Izquierda
+EnumLabel	Linear	Lineal
+EnumLabel	Medium	Medio
+EnumLabel	None	Ninguno
+EnumLabel	Right	Derecha
+*	Scene	Escena
+NativeToggle	base	Base
+NativeStatus	Entity	Entidad
+NativeStatus	Terrain Paint	Pintar terreno
+NativeStatus	Terrain Elevate	Elevar terreno
+NativeStatus	PRT Probe Editing	Sondas PRT
+NativeStatus	Select	Seleccionar
+NativeStatus	Add	Añadir
+NativeStatus	Paint	Pintar
+NativePropertyLabel	Apply	Aplicar
+NativePropertyLabel	Button	Botón
+NativePropertyLabel	Create	Crear
+NativePropertyLabel	Decal Material	Material de calco
+NativePropertyLabel	Density	Densidad
+NativePropertyLabel	Flip	Voltear
+NativePropertyLabel	Height	Altura
+NativePropertyLabel	Lower	Bajar
+NativePropertyLabel	Mesh	Malla
+NativePropertyLabel	Render Skybox	Ver cielo
+NativePropertyLabel	Seed	Semilla
+NativePropertyLabel	Selection Set	Conjunto
+NativePropertyLabel	Show	Mostrar
+NativePropertyLabel	Speed	Velocidad
+NativePropertyLabel	Text	Texto
+NativePropertyLabel	Value	Valor
+NativePropertyLabel	Width	Ancho
+NativePropertyButton	Apply	Aplicar
+NativePropertyButton	Button	Botón
+NativePropertyButton	Create	Crear
+NativeUiLabel	Season	Estación
+NativeUiButton	Shrink	Reducir
+NativeUiLabel	Size	Tamaño
+NativeUiLabel	Duration	Duración
+NativeUiLabel	Priority	Prioridad
+NativeUiLabel	rock	Roca
+NativeUiChoice	default	Predeterminado
+NativeUiChoice	terrain	Terreno
+NativeUiChoice	face	Cara
+NativeUiChoice	none	Ninguno
+NativeUiChoice	Low	Bajo
+NativeUiChoice	Medium	Medio
+NativeUiChoice	High	Alto
+*	PRT Inspector	Inspector PRT
+*	Save-Load	Guardar y cargar

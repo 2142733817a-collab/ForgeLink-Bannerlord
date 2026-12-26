@@ -66,6 +66,9 @@ if ((Get-FileHash -LiteralPath "$translation\EditorChinese.Native.dll").Hash -ne
     throw 'Unexpected native translation bridge.'
 }
 Copy-ForgeLinkReleaseFile "$translation\EditorChinese.Native.dll" 'bin\Win64_Shipping_wEditor\EditorChinese.Native.dll'
+foreach ($language in @('ForgeTools','ru','ja','ko','fr','de','es')) {
+    Copy-ForgeLinkReleaseFile (Join-Path $root "src\ForgeLink.Editor\Languages\$language.tsv") "ModuleData\$language.tsv"
+}
 Copy-ForgeLinkReleaseFile "$translation\zh-CN.tsv" 'ModuleData\zh-CN.tsv'
 $dictionary = Join-Path $module 'ModuleData\zh-CN.tsv'
 $extra = [IO.File]::ReadAllText((Join-Path $root 'src\ForgeLink.Editor\EditorChinese.extra.tsv')).TrimEnd()

@@ -106,6 +106,8 @@ namespace ForgeLink.Editor
         private static void Set(IntPtr widget, string value, SetString setter)
         {
             value = value ?? "";
+            if (setter == LabelText) value = QtCaption.Wrap(widget, UiLanguage.T(value), 366);
+            if (setter == ButtonText || setter == WindowTitle) value = UiLanguage.T(value);
             IntPtr text = IntPtr.Zero;
             try { FromUtf16(out text, value, value.Length); setter(widget, ref text); }
             finally { if (text != IntPtr.Zero) DestroyString(ref text); }
@@ -124,11 +126,19 @@ namespace ForgeLink.Editor
             catch { free(memory); throw; }
         }
 
+        private static string Members(string value)
+        {
+            if (string.IsNullOrEmpty(value) || UiLanguage.Active == "zh-CN") return value;
+            return value.Replace("（房主）", " " + UiLanguage.T("（房主）"))
+                .Replace("（我）", " " + UiLanguage.T("（我）"));
+        }
+
         private static IntPtr AddLabel(IntPtr dialog, IntPtr layout, string name, string text)
         {
             IntPtr obj = Allocate(memory => LabelCtor(memory, dialog, 0));
             Set(obj, Prefix + name, SetObjectName);
-            Set(obj, text, LabelText);
+            SetWordWrap(obj, true);
+            Set(obj, name == "members" ? Members(text) : text, LabelText);
             AddWidget(layout, obj, 0, 0);
             return obj;
         }
@@ -154,6 +164,7 @@ namespace ForgeLink.Editor
                 Set(dialog, Prefix + "dialog", SetObjectName);
                 Set(dialog, "ForgeTools 连接房间", WindowTitle);
                 MinimumWidth(dialog, 420);
+                QtCaption.UseUiFont(dialog);
                 IntPtr layout = Allocate(memory => VBoxCtor(memory, dialog));
                 AddLabel(dialog, layout, "scene", model.Scene);
                 IntPtr members = AddLabel(dialog, layout, "members", model.Members);
@@ -222,7 +233,7 @@ namespace ForgeLink.Editor
             if (model.RoomCode != entered) Set(input, model.RoomCode, LineText);
             lastRoomCode = model.RoomCode ?? "";
             if (model.Scene != lastScene) { Set(Required(dialog, "scene", "QLabel"), model.Scene, LabelText); lastScene = model.Scene; }
-            if (model.Members != lastMembers) { Set(Required(dialog, "members", "QLabel"), model.Members, LabelText); lastMembers = model.Members; }
+            if (model.Members != lastMembers) { Set(Required(dialog, "members", "QLabel"), Members(model.Members), LabelText); lastMembers = model.Members; }
             if (model.Capability != lastCapability) { Set(Required(dialog, "capability", "QLabel"), model.Capability, LabelText); lastCapability = model.Capability; }
             if (model.Status != lastStatus) { Set(Required(dialog, "status", "QLabel"), model.Status, LabelText); lastStatus = model.Status; }
             if (model.CloseWaitLabel != lastCloseWaitLabel) { Set(Required(dialog, "close_wait", "QPushButton"), model.CloseWaitLabel, ButtonText); lastCloseWaitLabel = model.CloseWaitLabel; }

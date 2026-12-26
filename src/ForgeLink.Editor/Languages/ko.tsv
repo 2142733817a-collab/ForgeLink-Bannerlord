@@ -1,0 +1,526 @@
+# format=escaped-fields-v1
+# ForgeTools editor captions · ko
+*	Resource Browser	리소스 탐색기
+*	Texture Editor %1	텍스처 편집 %1
+*	Material Editor %1	재질 편집 %1
+*	Body Editor - %1	충돌체 - %1
+*	Skeleton Editor %1	골격 편집 %1
+*	Inspector	속성
+*	Meta Mesh Editor %1	메타 메시 편집 %1
+*	Gpu particle editor %1	GPU 파티클 %1
+*	Particle Editor %1	파티클 편집 %1
+*	Prefab Editor	프리팹 편집기
+*	Cloth Editor	천 편집기
+*	Flora Kind Editor	식생 종류 편집
+*	Exit Game	게임 종료
+*	Console Window	콘솔
+*	Prefabs Window	프리팹
+*	Edit Mode	편집 모드
+*	Leave Edit Mode	편집 종료
+*	Fullscreen	전체 화면
+*	Wireframe	와이어프레임
+*	Move Camera To..	카메라 이동…
+*	Take Screenshot	화면 캡처
+*	Scene Window	장면 창
+*	Inspector Window	속성 창
+*	Documentation	문서
+*	Finish Mission	임무 종료
+*	Save Scene As...	다른 이름으로 저장…
+*	Quick Save Scene	빠른 저장
+*	Save Scene	장면 저장
+*	Close Scene	장면 닫기
+*	New Scene	새 장면
+*	Start Mission	임무 시작
+*	Rotate	회전
+*	Translate	이동
+*	Use World Coords	월드 좌표
+*	Start Mission As...	역할 선택 후 시작…
+*	Visibility Window	표시 설정
+*	Save Layout As...	레이아웃 저장…
+*	Change Undo Stack Size	실행 취소 횟수
+*	Check Resource Modifications	리소스 변경 확인
+*	Add Light	조명 추가
+*	Add Particle System	파티클 시스템 추가
+*	Add Meta Mesh	메타 메시 추가
+*	Use Local Coords	로컬 좌표
+*	Use Screen Coords	화면 좌표
+*	Entities	개체
+*	Terrain Save Load	지형 저장 및 로드
+*	Calculate Visibility Grid	가시성 격자 계산
+*	Change Style	스타일 변경
+*	Save as Prefab	프리팹으로 저장
+*	Revert to Prefab	프리팹 복원
+*	Display Prefabs	프리팹 표시
+*	Analyze Scene	장면 분석
+*	Open Other Scene	다른 장면 열기
+*	Add GPU Particle System	GPU 파티클 추가
+*	Remove Component	구성 요소 제거
+*	Add Empty Entity	빈 개체 추가
+*	Unlock All Entities For Selection	모든 선택 잠금 해제
+*	Data Window	데이터
+*	Include Only Fully Inside	내부만 포함
+*	Include Intersecting	교차 포함
+*	Enable Terrain Tesselation	지형 세분화
+*	Add New Path	경로 추가
+*	Rule of Thirds	삼분할
+*	Show Replay Editor	리플레이 편집
+*	Flora Editor	식생 편집기
+*	Show Model Viewer	모델 보기
+*	Animation Editor	애니메이션 편집
+*	Show Resource Browser	리소스 표시
+*	Flora Select	식생 선택
+*	About	정보
+*	Scene Options Window	장면 설정
+*	Atmosphere Window	대기 설정
+*	Physics Materials Editor	물리 재질 편집기
+*	Scripts Window	스크립트
+*	Particle System Editor	파티클 편집기
+*	Fix Duplicates	중복 수정
+*	Export Selected Entities as .obj	선택 항목 .obj 내보내기
+*	Publish Module	모듈 게시
+*	Third Party Software	외부 소프트웨어
+*	Create New Module	새 모듈 만들기
+*	Use Camera Frame For Placement	카메라 기준 배치
+*	Finalize Scene	장면 마무리
+*	Detect and Revert Broken Prefabs	손상된 프리팹 복구
+*	Save Navigation Mesh	탐색 메시 저장
+*	View	보기
+*	Graphic Options	그래픽 설정
+*	Edit	편집
+*	Selection Options	선택 옵션
+*	Add Gpu Particle System	GPU 파티클 추가
+*	File	파일
+*	Help	도움말
+*	Module Data Windows	모듈 데이터
+*	Component	구성 요소
+*	Show Hidden Prefabs	숨긴 프리팹 표시
+*	No scene loaded	장면 없음
+*	Clear All	모두 지우기
+*	Visibility	표시
+*	Cut	잘라내기
+*	Paste	붙여넣기
+*	Delete	삭제
+*	Hide	숨김
+*	Density	밀도
+*	Speed	속도
+*	Decal Material	데칼 재질
+*	Sphere	구
+*	Back	뒤로
+*	Forward	앞으로
+*	Both	모두
+*	Apply	적용
+*	Selection Set	선택 세트
+*	Lower	낮추기
+*	Create	만들기
+*	Everything	모두
+*	Local	로컬
+*	World	월드
+*	Screen	화면
+*	Position	위치
+*	Rotation	회전
+*	Scale	크기
+*	Effects	효과
+*	Solid	솔리드
+*	Left	왼쪽
+*	Right	오른쪽
+*	Front	정면
+*	Perspective	원근
+*	Vertex Color B	정점 색상 B
+*	Vertex Color G	정점 색상 G
+*	Vertex Color A	정점 색상 A
+*	Vertex Color R	정점 색상 R
+*	Terrain Angle	지형 각도
+*	Angle Limit	각도 제한
+*	Baking probes	프로브 계산 중
+*	Terrain Elevation	지형 고도
+*	Select Terrain	지형 선택
+*	Scene Options	장면 옵션
+*	Editors	편집기
+*	Selection	선택
+*	Distance Tool (Alt + D)	거리 (Alt + D)
+*	Vertex Snapping (Alt + V)	정점 스냅 (Alt + V)
+*	Override	재정의
+*	All Modules	모든 모듈
+*	All Files	모든 파일
+*	Find References	참조 찾기
+*	Select All	모두 선택
+*	Stationary	고정
+*	Dynamic	동적
+*	Visible	표시
+*	Save As	다른 이름으로 저장
+*	Transform	변환
+*	Mobility	이동성
+*	No Shadow	그림자 없음
+*	Physics	물리
+*	Show Physics	물리 표시
+*	Auto Place Center Of Mass	질량 중심 자동 배치
+*	Use Convex Hull	볼록 껍질 사용
+*	Components	구성 요소
+*	Add New Script	스크립트 추가
+*	Scripts	스크립트
+*	Animation	애니메이션
+*	Translation	이동
+*	Align Pivot Options	피벗 정렬 옵션
+*	Game Entities	게임 개체
+*	Levels	레벨
+*	Shadows	그림자
+*	Water	물
+*	Light	조명
+*	Animations	애니메이션
+*	Material Options	재질 옵션
+*	Layer	레이어
+*	Erase	지우기
+*	Flatten	평탄화
+*	Operations	작업
+*	Points	점
+*	Linear	선형
+*	Road Connection	도로 연결
+*	Decal	데칼
+*	Road Generation	도로 생성
+*	Radius	반경
+*	Fadeout Amount	감쇠량
+*	Hardness	경도
+*	Weight	가중치
+*	Corner	모서리
+*	All Levels	모든 레벨
+*	Face	면
+*	Vertex	정점
+*	Opacity	불투명도
+*	No Direction	방향 없음
+*	Terrain angle	지형 각도
+*	Terrain height	지형 높이
+*	Cell Height	셀 높이
+*	Remove	제거
+*	Grid Size	격자 크기
+*	Save Scale	크기 저장
+*	Save Rotation	회전 저장
+*	Publish	게시
+*	Editor	편집기
+*	Checkerboard	체크 무늬
+*	Alpha Channel	알파 채널
+*	Transparency	투명도
+*	Render Order	렌더링 순서
+*	Display	표시
+*	Close	닫기
+*	X-Ray	투시
+*	Collision	충돌
+*	Collision Body	충돌체
+*	Mass	질량
+*	Blend Weight	혼합 가중치
+*	Blend Mode	혼합 모드
+*	Blend	혼합
+*	Node Properties	노드 속성
+*	Variation	변형
+*	No Filter	필터 없음
+*	Add Layer	레이어 추가
+*	Duplicate Layer	레이어 복제
+*	Delete Layer	레이어 삭제
+*	Noise	노이즈
+*	Pattern	패턴
+*	Author	제작자
+*	Rename Level...	레벨 이름 변경…
+*	Rename Level	레벨 이름 변경
+*	Revision	수정본
+*	Alpha	알파
+*	Wind Direction	풍향
+*	Level	레벨
+*	Strength	강도
+*	Labels	레이블
+*	Label	레이블
+*	Camera	카메라
+*	Selected Atmosphere	선택한 대기
+*	Overcast	흐림
+*	Sun Intensity	태양광 강도
+*	Skybox Distance	스카이박스 거리
+*	Scene Scale	장면 크기
+*	Time of Day	시간대
+*	Temperature	온도
+*	Humidity	습도
+*	Color Grade	색 보정
+*	Open Atmosphere Curve Editor	대기 곡선 편집
+*	Faction	세력
+*	Child Count	하위 개수
+*	Properties	속성
+*	Resolution	해상도
+*	Lighting	조명
+*	Pitch	피치
+*	Roll	롤
+*	Yaw	요
+*	Position Offset	위치 오프셋
+*	Favorites	즐겨찾기
+*	Add to Favorites	즐겨찾기 추가
+*	Go To	이동
+*	Duplicate	복제
+*	Advanced	고급
+*	Uncheck all	모두 해제
+*	Check all	모두 선택
+*	Package	패키지
+*	Open	열기
+*	New	새로 만들기
+*	&Edit	편집(&E)
+*	&File	파일(&F)
+*	Emission	방출
+*	Gravity	중력
+*	Loop	반복
+*	Frame rate	프레임 속도
+*	Frequency	주파수
+*	Behavior	동작
+*	Time of day	시간대
+*	Movement	이동
+*	Collision body	충돌체
+*	Anchor	기준점
+*	Capsules	캡슐
+*	Navigation Mesh	탐색 메시
+*	Atmosphere	대기
+*	Vertex Paint	정점 페인트
+*	Add	추가
+*	Select	선택
+*	Paint	페인트
+*	Vertex Color	정점 색상
+*	Specular	반사광
+*	Window	창
+*	Test	테스트
+*	Debug	디버그
+*	Save	저장
+*	Name	이름
+*	Cancel	취소
+*	OK	확인
+*	Ok	확인
+*	Yes	예
+*	No	아니요
+*	Reset	초기화
+*	Default	기본값
+*	Clear	지우기
+*	Copy	복사
+*	Undo	실행 취소
+*	Redo	다시 실행
+*	Import	가져오기
+*	Export	내보내기
+*	Show	표시
+*	Enabled	사용
+*	Disabled	사용 안 함
+*	Type	유형
+*	Value	값
+*	Warning	경고
+*	Error	오류
+*	Confirm	확인
+*	Confirmation	확인
+*	Overwrite	덮어쓰기
+*	Edit Objects	물체 편집
+*	Open Scene	장면 열기
+*	Version	버전
+*	General	일반
+*	Data	데이터
+*	Assets	에셋
+*	Mesh	메시
+*	Material	재질
+*	Texture	텍스처
+*	Shader	셰이더
+*	Skeleton	골격
+*	Body	몸체
+*	None	없음
+*	Current	현재
+*	Base	기본
+*	All	모두
+*	File Name	파일 이름
+*	Save all	모두 저장
+*	Save as	다른 이름으로 저장
+*	Module	모듈
+*	Local Transform	로컬 변환
+*	Materials	재질
+*	Revert to prefab	프리팹 복원
+*	Go to	이동
+*	Edit Instance	인스턴스 편집
+*	Point light	점 광원
+*	Spot light	스폿 조명
+*	Movable	이동 가능
+*	Dynamic Shadow	동적 그림자
+*	Diffuse Color	확산색
+*	Intensity	강도
+*	Static	정적
+*	Safe Mode	안전 모드
+*	Tools	도구
+*	Render Lights	조명 렌더링
+*	Render Decals	데칼 렌더링
+*	Manual	수동
+*	Histogram	히스토그램
+*	Show Invisible	숨긴 항목 표시
+*	High	높음
+*	Medium	중간
+*	Low	낮음
+*	Very Low	매우 낮음
+*	Very High	매우 높음
+*	Filter	필터
+*	Terrain	지형
+*	Terrain Height	지형 높이
+*	WARNING	경고
+*	Scene Saving	장면 저장 중
+*	Entity	개체
+*	Terrain Paint	지형 페인트
+*	Terrain Elevate	지형 올리기
+*	PRT Probe Editing	PRT 편집
+*	Functions	기능
+*	Console	콘솔
+*	Ignore	무시
+*	New layer	새 레이어
+*	Offset	오프셋
+*	File not found	파일 없음
+*	Empty	비어 있음
+*	Parameters	매개 변수
+*	Length	길이
+*	Direction	방향
+*	Vertex Count	정점 수
+*	Group	그룹
+*	Ungroup	그룹 해제
+*	Branch	가지
+*	Copy Frame	프레임 복사
+*	Collapse	접기
+*	Prefab	프리팹
+ModuleCaption	All Modules	모든 모듈
+ResourceFilter	Material	재질
+ResourceFilter	Shader	셰이더
+ResourceFilter	Skeleton	골격
+ResourceFilter	Texture	텍스처
+*	General Info	일반 정보
+*	No probe instance	프로브 없음
+*	Scene Bake	장면 베이크
+*	Load From Local	로컬 로드
+*	Save To Local	로컬 저장
+*	Light Only Bake - Single Level	조명만 · 현재 레벨
+*	Update Ray Cast Scene	광선 추적 갱신
+*	Probe Operations	프로브 작업
+*	Grid Width	격자 너비
+*	Grid Height	격자 높이
+*	Show Probe Placement Grid	배치 격자 표시
+*	Selected Probe Parameters	선택 프로브 설정
+*	Requires Visibility	가시성 필요
+*	Full Bake - Single Level	전체 계산 · 현재 레벨
+*	Light Only Bake - All Level	조명만 · 모든 레벨
+*	Full Bake - All Levels	전체 계산 · 모든 레벨
+*	Bake Selected Probes	선택 프로브 계산
+*	Auto Height Boundary	자동 높이 경계
+*	Copy Bake Level	레벨 복사
+*	Activate Probes Inside Particle Systems	파티클 내부 활성화
+*	Activate Probes Inside Dynamic Meshes	동적 메시 내부 활성화
+*	Select Outer Border	외곽 선택
+*	Poly Lasso	다각형 올가미
+*	Move Selection Up	선택 위로
+*	Move Selection Down	선택 아래로
+*	Visibility Tools	표시 도구
+*	Show Active Probes	활성 프로브 표시
+*	Show Deactive Probes	비활성 프로브 표시
+*	Show Visibility Probes	가시성 프로브 표시
+*	Fallback Probe	대체 프로브
+*	Move To Grid Center	격자 중심으로
+*	Selection Tools	선택 도구
+*	Select Border	경계 선택
+*	Select Inner Border	내곽 선택
+*	Lasso Mode Off	올가미 끄기
+*	Confirm Load	로드 확인
+*	Level To Show	표시할 레벨
+*	Show Probe Radius	반경 표시
+*	Box Tool	상자 도구
+*	Grid Helpers	격자 도우미
+*	Debug Tools	디버그 도구
+*	Add New Label	레이블 추가
+*	Render All	모두 렌더링
+*	End Frame	끝 프레임
+*	Export as Obj	OBJ 내보내기
+*	visibility Window	표시 설정
+QtStandard	OK	확인
+QtStandard	Save	저장
+QtStandard	Save All	모두 저장
+QtStandard	Open	열기
+QtStandard	&Yes	예(&Y)
+QtStandard	Yes to &All	모두 예(&A)
+QtStandard	&No	아니요(&N)
+QtStandard	N&o to All	모두 아니요(&O)
+QtStandard	Abort	중단
+QtStandard	Retry	다시 시도
+QtStandard	Ignore	무시
+QtStandard	Close	닫기
+QtStandard	Cancel	취소
+QtStandard	Discard	버리기
+QtStandard	Help	도움말
+QtStandard	Apply	적용
+QtStandard	Reset	초기화
+QtStandard	Restore Defaults	기본값 복원
+QtStandard	&OK	확인(&O)
+QtStandard	&Save	저장(&S)
+QtStandard	&Open	열기(&O)
+QtStandard	&Close	닫기(&C)
+QtStandard	&Help	도움말(&H)
+QtStandard	&Next	다음(&N)
+QtStandard	&Finish	완료(&F)
+QtStandard	Select All	모두 선택
+QtStandard	Find Directory	폴더 찾기
+PropertyLabel	Active	활성
+PropertyLabel	Alpha	알파
+PropertyLabel	Enabled	사용
+PropertyLabel	Focus	초점
+PropertyLabel	Index	인덱스
+PropertyLabel	Mass	질량
+PropertyLabel	Preview	미리보기
+PropertyLabel	Radius	반경
+PropertyLabel	Reset	초기화
+PropertyLabel	Rotation	회전
+PropertyLabel	Scale	크기
+PropertyLabel	Side	측면
+PropertyLabel	Speed	속도
+PropertyLabel	Translate	이동
+PropertyLabel	Type	유형
+PropertyLabel	factor	계수
+PropertyLabel	radius	반경
+PropertyLabel	temperature	온도
+PropertyLabel	Distance	거리
+EnumLabel	Body	몸체
+EnumLabel	Left	왼쪽
+EnumLabel	Linear	선형
+EnumLabel	Medium	중간
+EnumLabel	None	없음
+EnumLabel	Right	오른쪽
+*	Scene	장면
+NativeToggle	base	기본
+NativeStatus	Entity	개체
+NativeStatus	Terrain Paint	지형 페인트
+NativeStatus	Terrain Elevate	지형 올리기
+NativeStatus	PRT Probe Editing	PRT 편집
+NativeStatus	Select	선택
+NativeStatus	Add	추가
+NativeStatus	Paint	페인트
+NativePropertyLabel	Apply	적용
+NativePropertyLabel	Button	버튼
+NativePropertyLabel	Create	만들기
+NativePropertyLabel	Decal Material	데칼 재질
+NativePropertyLabel	Density	밀도
+NativePropertyLabel	Flip	뒤집기
+NativePropertyLabel	Height	높이
+NativePropertyLabel	Lower	낮추기
+NativePropertyLabel	Material	재질
+NativePropertyLabel	Mesh	메시
+NativePropertyLabel	Render Skybox	스카이박스 표시
+NativePropertyLabel	Seed	시드
+NativePropertyLabel	Selection Set	선택 세트
+NativePropertyLabel	Show	표시
+NativePropertyLabel	Speed	속도
+NativePropertyLabel	Text	텍스트
+NativePropertyLabel	Value	값
+NativePropertyLabel	Width	너비
+NativePropertyButton	Apply	적용
+NativePropertyButton	Button	버튼
+NativePropertyButton	Create	만들기
+NativeUiLabel	Season	계절
+NativeUiButton	Shrink	축소
+NativeUiLabel	Size	크기
+NativeUiLabel	Duration	지속 시간
+NativeUiLabel	Priority	우선순위
+NativeUiLabel	rock	바위
+NativeUiChoice	default	기본값
+NativeUiChoice	terrain	지형
+NativeUiChoice	face	면
+NativeUiChoice	none	없음
+NativeUiChoice	Low	낮음
+NativeUiChoice	Medium	중간
+NativeUiChoice	High	높음
+*	PRT Inspector	PRT 속성
+*	Save-Load	저장 및 로드

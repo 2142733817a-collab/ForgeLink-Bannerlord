@@ -28,7 +28,8 @@ namespace ForgeLink.Editor.SoloSave
                 Verify(bin);
                 if (!SetDllDirectory(bin)) throw new Exception("SetDllDirectory failed");
                 Environment.SetEnvironmentVariable("QT_QPA_PLATFORM_PLUGIN_PATH", Path.Combine(bin, "platforms"));
-                Environment.SetEnvironmentVariable("QT_QPA_PLATFORM", "offscreen");
+                if (Environment.GetEnvironmentVariable("FORGELINK_QT_ISOLATED") != "1")
+                    Environment.SetEnvironmentVariable("QT_QPA_PLATFORM", "offscreen");
                 var app = Marshal.AllocHGlobal(4096);
                 var window = Marshal.AllocHGlobal(4096);
                 var arg = Marshal.StringToHGlobalAnsi("ForgeLinkSoloSaveTest");
@@ -40,7 +41,11 @@ namespace ForgeLink.Editor.SoloSave
                 try
                 {
                     NewWindow(window, Zero, 0);
-                    try { TestWindow(window, output); }
+                    try
+                    {
+                        TestWindow(window, output);
+                        if (args.Length > 2) TestLanguages(window, output, args[2]);
+                    }
                     finally { DestroyWindow(window); }
                 }
                 finally

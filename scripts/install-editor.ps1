@@ -34,6 +34,9 @@ foreach ($taskVariant in @('Win64_Shipping_wEditor','Win64_Shipping_Client')) {
 foreach ($taskName in @('EditorChinese.zh-CN.md','bin\Win64_Shipping_wEditor\EditorChinese.Native.dll','ModuleData\zh-CN.tsv')) {
     $taskFiles.Add($taskName)
 }
+foreach ($language in @('ForgeTools','ru','ja','ko','fr','de','es')) {
+    $taskFiles.Add("ModuleData\$language.tsv")
+}
 # Publish the version marker last, only after every program file is installed.
 $taskFiles.Add('SubModule.xml')
 $taskBackupRoot = Join-Path $taskWorkspace ('work\install-backups\' + [Guid]::NewGuid().ToString('N'))

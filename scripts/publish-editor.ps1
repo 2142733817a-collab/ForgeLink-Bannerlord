@@ -38,7 +38,10 @@ try {
             if((Get-FileHash -LiteralPath $path).Hash -ne $digest){throw "Tested file differs from archive $relative"}
         }
     }
-    if($seen.Count -ne 35 -or !$seen.Contains('ForgeTools/SubModule.xml') -or !$seen.Contains('ForgeTools/Gpu/ForgeTools.GpuBake.exe') -or
+    foreach ($language in @('ForgeTools','ru','ja','ko','fr','de','es')) {
+        if (!$seen.Contains("ForgeTools/ModuleData/$language.tsv")) { throw "Missing localization: $language" }
+    }
+    if($seen.Count -ne 42 -or !$seen.Contains('ForgeTools/SubModule.xml') -or !$seen.Contains('ForgeTools/Gpu/ForgeTools.GpuBake.exe') -or
        !$seen.Contains('ForgeTools/bin/Win64_Shipping_wEditor/EditorChinese.Native.dll') -or
        !$seen.Contains('ForgeTools/EditorChinese.zh-CN.md') -or !$seen.Contains('ForgeTools/ModuleData/zh-CN.tsv') -or
        !$seen.Contains('ForgeTools/Server/ForgeTools.Room.exe')){throw 'Incomplete release'}

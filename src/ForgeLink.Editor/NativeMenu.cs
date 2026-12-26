@@ -120,7 +120,8 @@ namespace ForgeLink.Editor
                         IntPtr text = IntPtr.Zero, name = IntPtr.Zero;
                         try
                         {
-                            FromUtf16(out text, "ForgeTools 连接", "ForgeTools 连接".Length);
+                            var title = UiLanguage.T("ForgeTools 连接");
+                            FromUtf16(out text, title, title.Length);
                             action = AddAction(menu, ref text);
                             if (action == IntPtr.Zero) throw new InvalidOperationException("Qt 菜单项创建失败");
                             FromUtf16(out name, ActionName, ActionName.Length);
@@ -145,7 +146,8 @@ namespace ForgeLink.Editor
                             IntPtr text = IntPtr.Zero, name = IntPtr.Zero;
                             try
                             {
-                                FromUtf16(out text, "AI 助手", "AI 助手".Length);
+                                var title = UiLanguage.T("AI 助手");
+                                FromUtf16(out text, title, title.Length);
                                 ai = AddAction(menu, ref text);
                                 if (ai == IntPtr.Zero) throw new InvalidOperationException("AI 菜单项创建失败");
                                 FromUtf16(out name, AiActionName, AiActionName.Length);
@@ -184,6 +186,7 @@ namespace ForgeLink.Editor
         private static IntPtr CreateAction(IntPtr menu, string actionName, string label)
         {
             IntPtr text = IntPtr.Zero, name = IntPtr.Zero;
+            label = UiLanguage.T(label);
             try
             {
                 FromUtf16(out text, label, label.Length);
@@ -198,6 +201,7 @@ namespace ForgeLink.Editor
         private static void SetText(IntPtr action, string label)
         {
             IntPtr text = IntPtr.Zero;
+            label = UiLanguage.T(label);
             try { FromUtf16(out text, label, label.Length); SetActionText(action, ref text); }
             finally { if (text != IntPtr.Zero) DestroyString(ref text); }
         }
@@ -220,7 +224,7 @@ namespace ForgeLink.Editor
                 }
                 if (status == IntPtr.Zero) return;
                 IntPtr text = IntPtr.Zero;
-                try { FromUtf16(out text, message, message.Length); ShowStatusMessage(status, ref text, 10000); }
+                try { message = UiLanguage.T(message); FromUtf16(out text, message, message.Length); ShowStatusMessage(status, ref text, 10000); }
                 finally { if (text != IntPtr.Zero) DestroyString(ref text); }
             }
             catch (Exception ex) { Log.FileOnly("无法显示记录状态：" + ex.Message); }

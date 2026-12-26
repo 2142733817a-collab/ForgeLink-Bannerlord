@@ -1,10 +1,11 @@
-param([switch]$DialogPolicyTest,[switch]$ChatBubbleTest,[switch]$RecordTest)
+param([switch]$DialogPolicyTest,[switch]$ChatBubbleTest,[switch]$RecordTest,[string]$LanguageModule)
 $ErrorActionPreference='Stop'
-if ([int]$DialogPolicyTest.IsPresent + [int]$ChatBubbleTest.IsPresent + [int]$RecordTest.IsPresent -gt 1) {
+if ([int]$DialogPolicyTest.IsPresent + [int]$ChatBubbleTest.IsPresent + [int]$RecordTest.IsPresent + [int][bool]$LanguageModule -gt 1) {
     throw 'Choose a single UI test.'
 }
 $taskWorkspace=Split-Path -Parent $PSScriptRoot
-$taskExe=if ($ChatBubbleTest) { Join-Path $taskWorkspace 'tests\ForgeLink.NativeAiDockTests\bin\Release\net8.0\ForgeLink.NativeAiDockTests.exe' }
+$taskExe=if ($LanguageModule) { Join-Path $taskWorkspace 'tests\ForgeLink.SoloSaveTests\bin\Release\net472\ForgeLink.SoloSaveTests.exe' }
+    elseif ($ChatBubbleTest) { Join-Path $taskWorkspace 'tests\ForgeLink.NativeAiDockTests\bin\Release\net8.0\ForgeLink.NativeAiDockTests.exe' }
     elseif ($DialogPolicyTest) { Join-Path $taskWorkspace 'tests\ForgeLink.TrialDialogTests\bin\Release\net8.0\ForgeLink.TrialDialogTests.exe' }
     else { Join-Path $taskWorkspace 'tests\ForgeLink.NativeMenuTests\bin\Release\net8.0\ForgeLink.NativeMenuTests.exe' }
 $taskChild=Join-Path $PSScriptRoot 'native-qt-test-child.ps1'
@@ -13,6 +14,7 @@ $taskPowerShell=(Get-Command pwsh -CommandType Application | Select-Object -Firs
 if (-not (Test-Path -LiteralPath $taskExe -PathType Leaf)) { throw 'Build the native Qt test first.' }
 Add-Type -Path (Join-Path $PSScriptRoot 'TrialProcess.cs')
 $arguments = '-NoProfile -NonInteractive -File "' + $taskChild + '" -TestExe "' + $taskExe + '" -ResultPath "' + $taskLog + '"'
+if ($LanguageModule) { $arguments += ' -LanguageModule "' + (Resolve-Path -LiteralPath $LanguageModule).Path + '"' }
 if ($DialogPolicyTest) { $arguments += ' -DialogPolicyTest' }
 if ($RecordTest) { $arguments += ' -RecordTest' }
 $taskTrial=$null

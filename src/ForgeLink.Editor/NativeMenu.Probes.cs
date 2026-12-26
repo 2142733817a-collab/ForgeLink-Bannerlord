@@ -30,7 +30,7 @@ namespace ForgeLink.Editor
                 var group = ChildrenOf(groups).FirstOrDefault(g =>
                 {
                     string title = GroupTitle(g, false);
-                    return title == english || title == chinese;
+                    return UiLanguage.Matches(title, english, chinese);
                 });
                 return Find(group, "simple_property_widget");
             }
@@ -41,8 +41,8 @@ namespace ForgeLink.Editor
                 return ChildrenOf(rows).SelectMany(x => ChildrenOf(x, "QPushButton")).SingleOrDefault(button =>
                 {
                     string text = Caption(button);
-                    return load ? text == "Load From Local" || text == "从本地加载" :
-                        text == "Save To Local" || text == "保存到本地";
+                    return load ? UiLanguage.Matches(text, "Load From Local", "从本地加载") :
+                        UiLanguage.Matches(text, "Save To Local", "保存到本地");
                 });
             }
 
@@ -54,7 +54,7 @@ namespace ForgeLink.Editor
                     var label = ChildrenOf(row, "QLabel").FirstOrDefault();
                     if (label == IntPtr.Zero) continue;
                     string title = Read(label, true);
-                    if (title.StartsWith("Show Active", StringComparison.Ordinal) ||
+                    if (UiLanguage.Matches(title, "Show Active Probes", "显示已激活探针") || title.StartsWith("Show Active", StringComparison.Ordinal) ||
                         (title.StartsWith("显示", StringComparison.Ordinal) &&
                          (title.Contains("启用") || title.Contains("激活")) && !title.Contains("未") && !title.Contains("非")))
                         return ChildrenOf(row, "QCheckBox").SingleOrDefault();

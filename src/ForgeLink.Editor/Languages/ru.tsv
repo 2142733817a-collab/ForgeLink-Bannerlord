@@ -1,0 +1,526 @@
+# format=escaped-fields-v1
+# ForgeTools editor captions · ru
+*	Resource Browser	Ресурсы
+*	Texture Editor %1	Текстуры %1
+*	Material Editor %1	Материалы %1
+*	Body Editor - %1	Коллизии - %1
+*	Skeleton Editor %1	Скелет %1
+*	Inspector	Инспектор
+*	Meta Mesh Editor %1	Метасетка %1
+*	Gpu particle editor %1	Частицы GPU %1
+*	Particle Editor %1	Частицы %1
+*	Prefab Editor	Ред. префабов
+*	Cloth Editor	Ткань
+*	Flora Kind Editor	Виды растений
+*	Exit Game	Выйти из игры
+*	Console Window	Консоль
+*	Prefabs Window	Префабы
+*	Edit Mode	Режим правки
+*	Leave Edit Mode	Выйти из правки
+*	Fullscreen	Полный экран
+*	Wireframe	Каркас
+*	Move Camera To..	Камеру к…
+*	Take Screenshot	Снимок экрана
+*	Scene Window	Окно сцены
+*	Inspector Window	Инспектор
+*	Documentation	Справочник
+*	Finish Mission	Конец миссии
+*	Save Scene As...	Сохранить как…
+*	Quick Save Scene	Быстр. запись
+*	Save Scene	Сохр. сцену
+*	Close Scene	Закрыть сцену
+*	New Scene	Новая сцена
+*	Start Mission	Начать миссию
+*	Rotate	Вращать
+*	Translate	Переместить
+*	Use World Coords	Мировые оси
+*	Start Mission As...	Миссия от…
+*	Visibility Window	Видимость
+*	Save Layout As...	Макет как…
+*	Change Undo Stack Size	Глубина отмены
+*	Check Resource Modifications	Сверка ресурсов
+*	Add Light	Добавить свет
+*	Add Particle System	+ Частицы
+*	Add Meta Mesh	+ Метасетка
+*	Use Local Coords	Местные оси
+*	Use Screen Coords	Оси экрана
+*	Entities	Объекты
+*	Terrain Save Load	Файл рельефа
+*	Calculate Visibility Grid	Сетка обзора
+*	Change Style	Сменить стиль
+*	Save as Prefab	В префаб
+*	Revert to Prefab	К префабу
+*	Display Prefabs	Префабы
+*	Analyze Scene	Анализ сцены
+*	Open Other Scene	Другая сцена
+*	Add GPU Particle System	+ Частицы GPU
+*	Remove Component	− Компонент
+*	Add Empty Entity	Пустой объект
+*	Unlock All Entities For Selection	Разрешить выбор
+*	Data Window	Данные
+*	Include Only Fully Inside	Только внутри
+*	Include Intersecting	Пересечения
+*	Enable Terrain Tesselation	Тесселяция
+*	Add New Path	Новый путь
+*	Rule of Thirds	Сетка третей
+*	Show Replay Editor	Повторы
+*	Flora Editor	Растения
+*	Show Model Viewer	Модели
+*	Animation Editor	Анимации
+*	Show Resource Browser	Ресурсы
+*	Flora Select	Выбор флоры
+*	About	О программе
+*	Scene Options Window	Опции сцены
+*	Atmosphere Window	Атмосфера
+*	Physics Materials Editor	Физ. материалы
+*	Scripts Window	Скрипты
+*	Particle System Editor	Частицы
+*	Fix Duplicates	Убрать копии
+*	Export Selected Entities as .obj	Выбор в .obj
+*	Publish Module	Публикация
+*	Third Party Software	Стороннее ПО
+*	Create New Module	Новый модуль
+*	Use Camera Frame For Placement	По камере
+*	Finalize Scene	Готовая сцена
+*	Detect and Revert Broken Prefabs	Чинить префабы
+*	Save Navigation Mesh	Сохр. NavMesh
+*	View	Вид
+*	Graphic Options	Графика
+*	Edit	Правка
+*	Selection Options	Опции выбора
+*	Add Gpu Particle System	+ Частицы GPU
+*	File	Файл
+*	Help	Справка
+*	Module Data Windows	Данные модов
+*	Component	Компонент
+*	Show Hidden Prefabs	Скр. префабы
+*	No scene loaded	Нет сцены
+*	Clear All	Очистить всё
+*	Visibility	Видимость
+*	Cut	Вырезать
+*	Paste	Вставить
+*	Delete	Удалить
+*	Hide	Скрыть
+*	Density	Плотность
+*	Speed	Скорость
+*	Decal Material	Мат. декали
+*	Sphere	Сфера
+*	Back	Назад
+*	Forward	Вперёд
+*	Both	Оба
+*	Apply	Применить
+*	Selection Set	Набор выбора
+*	Lower	Опустить
+*	Create	Создать
+*	Everything	Всё
+*	Local	Локально
+*	World	Мир
+*	Screen	Экран
+*	Position	Позиция
+*	Rotation	Поворот
+*	Scale	Масштаб
+*	Effects	Эффекты
+*	Solid	Сплошной
+*	Left	Слева
+*	Right	Справа
+*	Front	Спереди
+*	Perspective	Перспектива
+*	Vertex Color B	Цвет вершин B
+*	Vertex Color G	Цвет вершин G
+*	Vertex Color A	Цвет вершин A
+*	Vertex Color R	Цвет вершин R
+*	Terrain Angle	Уклон
+*	Angle Limit	Предел угла
+*	Baking probes	Расчёт проб
+*	Terrain Elevation	Высота
+*	Select Terrain	Выбрать землю
+*	Scene Options	Опции сцены
+*	Editors	Редакторы
+*	Selection	Выделение
+*	Distance Tool (Alt + D)	Линейка (Alt + D)
+*	Vertex Snapping (Alt + V)	К вершинам (Alt + V)
+*	Override	Замещение
+*	All Modules	Все модули
+*	All Files	Все файлы
+*	Find References	Найти ссылки
+*	Select All	Выбрать всё
+*	Stationary	Неподвижный
+*	Dynamic	Динамический
+*	Visible	Видимый
+*	Save As	Записать как
+*	Transform	Трансформация
+*	Mobility	Подвижность
+*	No Shadow	Без тени
+*	Physics	Физика
+*	Show Physics	Физика
+*	Auto Place Center Of Mass	Автоцентр масс
+*	Use Convex Hull	Выпукл. обол.
+*	Components	Компоненты
+*	Add New Script	Новый скрипт
+*	Scripts	Скрипты
+*	Animation	Анимация
+*	Translation	Смещение
+*	Align Pivot Options	Настр. опоры
+*	Game Entities	Объекты игры
+*	Levels	Уровни
+*	Shadows	Тени
+*	Water	Вода
+*	Light	Свет
+*	Animations	Анимации
+*	Material Options	Опции мат.
+*	Layer	Слой
+*	Erase	Стереть
+*	Flatten	Выровнять
+*	Operations	Операции
+*	Points	Точки
+*	Linear	Линейно
+*	Road Connection	Стык дорог
+*	Decal	Декаль
+*	Road Generation	Создать дорогу
+*	Radius	Радиус
+*	Fadeout Amount	Затухание
+*	Hardness	Жёсткость
+*	Weight	Вес
+*	Corner	Угол
+*	All Levels	Все уровни
+*	Face	Грань
+*	Vertex	Вершина
+*	Opacity	Непрозр.
+*	No Direction	Без направления
+*	Terrain angle	Уклон
+*	Terrain height	Высота
+*	Cell Height	Высота ячейки
+*	Remove	Убрать
+*	Grid Size	Шаг сетки
+*	Save Scale	Сохр. масштаб
+*	Save Rotation	Сохр. поворот
+*	Publish	Публикация
+*	Editor	Редактор
+*	Checkerboard	Шахматка
+*	Alpha Channel	Альфа-канал
+*	Transparency	Прозрачность
+*	Render Order	Порядок
+*	Display	Отображение
+*	Close	Закрыть
+*	X-Ray	Рентген
+*	Collision	Коллизия
+*	Collision Body	Тело коллизии
+*	Mass	Масса
+*	Blend Weight	Вес смеси
+*	Blend Mode	Смешивание
+*	Blend	Смешивание
+*	Node Properties	Свойства узла
+*	Variation	Вариант
+*	No Filter	Без фильтра
+*	Add Layer	+ Слой
+*	Duplicate Layer	Копия слоя
+*	Delete Layer	Удалить слой
+*	Noise	Шум
+*	Pattern	Узор
+*	Author	Автор
+*	Rename Level...	Имя уровня…
+*	Rename Level	Имя уровня
+*	Revision	Ревизия
+*	Alpha	Альфа
+*	Wind Direction	Ветер
+*	Level	Уровень
+*	Strength	Сила
+*	Labels	Метки
+*	Label	Метка
+*	Camera	Камера
+*	Selected Atmosphere	Атмосфера
+*	Overcast	Пасмурно
+*	Sun Intensity	Яркость солнца
+*	Skybox Distance	Дальность неба
+*	Scene Scale	Масштаб сцены
+*	Time of Day	Время суток
+*	Temperature	Температура
+*	Humidity	Влажность
+*	Color Grade	Цветокорр.
+*	Open Atmosphere Curve Editor	Кривые неба
+*	Faction	Фракция
+*	Child Count	Число потомков
+*	Properties	Свойства
+*	Resolution	Разрешение
+*	Lighting	Освещение
+*	Pitch	Тангаж
+*	Roll	Крен
+*	Yaw	Рыскание
+*	Position Offset	Смещение
+*	Favorites	Избранное
+*	Add to Favorites	В избранное
+*	Go To	Перейти
+*	Duplicate	Дублировать
+*	Advanced	Расширенные
+*	Uncheck all	Снять всё
+*	Check all	Выбрать всё
+*	Package	Пакет
+*	Open	Открыть
+*	New	Создать
+*	&Edit	Правка(&E)
+*	&File	Файл(&F)
+*	Emission	Излучение
+*	Gravity	Гравитация
+*	Loop	Цикл
+*	Frame rate	Частота кадров
+*	Frequency	Частота
+*	Behavior	Поведение
+*	Time of day	Время суток
+*	Movement	Движение
+*	Collision body	Тело коллизии
+*	Anchor	Привязка
+*	Capsules	Капсулы
+*	Navigation Mesh	Навигация
+*	Atmosphere	Атмосфера
+*	Vertex Paint	Цвет вершин
+*	Add	Добавить
+*	Select	Выбрать
+*	Paint	Рисовать
+*	Vertex Color	Цвет вершин
+*	Specular	Блик
+*	Window	Окно
+*	Test	Тест
+*	Debug	Отладка
+*	Save	Сохранить
+*	Name	Имя
+*	Cancel	Отмена
+*	OK	ОК
+*	Ok	ОК
+*	Yes	Да
+*	No	Нет
+*	Reset	Сброс
+*	Default	По умолчанию
+*	Clear	Очистить
+*	Copy	Копировать
+*	Undo	Отменить
+*	Redo	Повторить
+*	Import	Импорт
+*	Export	Экспорт
+*	Show	Показать
+*	Enabled	Вкл.
+*	Disabled	Выкл.
+*	Type	Тип
+*	Value	Значение
+*	Warning	Внимание
+*	Error	Ошибка
+*	Confirm	Подтвердить
+*	Confirmation	Подтверждение
+*	Overwrite	Заменить
+*	Edit Objects	Объекты
+*	Open Scene	Открыть сцену
+*	Version	Версия
+*	General	Общие
+*	Data	Данные
+*	Assets	Ресурсы
+*	Mesh	Сетка
+*	Material	Материал
+*	Texture	Текстура
+*	Shader	Шейдер
+*	Skeleton	Скелет
+*	Body	Тело
+*	None	Нет
+*	Current	Текущий
+*	Base	База
+*	All	Все
+*	File Name	Имя файла
+*	Save all	Сохранить всё
+*	Save as	Записать как
+*	Module	Модуль
+*	Local Transform	Лок. трансф.
+*	Materials	Материалы
+*	Revert to prefab	К префабу
+*	Go to	Перейти
+*	Edit Instance	Изменить
+*	Point light	Точечный свет
+*	Spot light	Прожектор
+*	Movable	Подвижный
+*	Dynamic Shadow	Дин. тень
+*	Diffuse Color	Цвет диффузии
+*	Intensity	Яркость
+*	Static	Статичный
+*	Safe Mode	Безопасно
+*	Tools	Сервис
+*	Render Lights	Источники
+*	Render Decals	Декали
+*	Manual	Вручную
+*	Histogram	Гистограмма
+*	Show Invisible	Скрытые
+*	High	Высокий
+*	Medium	Средний
+*	Low	Низкий
+*	Very Low	Очень низко
+*	Very High	Очень высоко
+*	Filter	Фильтр
+*	Terrain	Рельеф
+*	Terrain Height	Высота
+*	WARNING	Внимание
+*	Scene Saving	Запись сцены
+*	Entity	Объект
+*	Terrain Paint	Окраска
+*	Terrain Elevate	Подъём
+*	PRT Probe Editing	Пробы PRT
+*	Functions	Функции
+*	Console	Консоль
+*	Ignore	Пропустить
+*	New layer	Новый слой
+*	Offset	Смещение
+*	File not found	Файл не найден
+*	Empty	Пусто
+*	Parameters	Параметры
+*	Length	Длина
+*	Direction	Направление
+*	Vertex Count	Число вершин
+*	Group	Группа
+*	Ungroup	Разгрупп.
+*	Branch	Ветка
+*	Copy Frame	Копировать кадр
+*	Collapse	Свернуть
+*	Prefab	Префаб
+ModuleCaption	All Modules	Все модули
+ResourceFilter	Material	Материал
+ResourceFilter	Shader	Шейдер
+ResourceFilter	Skeleton	Скелет
+ResourceFilter	Texture	Текстура
+*	General Info	Сведения
+*	No probe instance	Нет проб
+*	Scene Bake	Свет сцены
+*	Load From Local	Читать с ПК
+*	Save To Local	Запись на ПК
+*	Light Only Bake - Single Level	Свет · уровень
+*	Update Ray Cast Scene	Обновить лучи
+*	Probe Operations	Правка проб
+*	Grid Width	Ширина сетки
+*	Grid Height	Высота сетки
+*	Show Probe Placement Grid	Сетка проб
+*	Selected Probe Parameters	Параметры проб
+*	Requires Visibility	Нужен обзор
+*	Full Bake - Single Level	Всё · уровень
+*	Light Only Bake - All Level	Свет · все
+*	Full Bake - All Levels	Всё · все ур.
+*	Bake Selected Probes	Расчёт выбора
+*	Auto Height Boundary	Автовысота
+*	Copy Bake Level	Копия уровня
+*	Activate Probes Inside Particle Systems	Вкл. в частицах
+*	Activate Probes Inside Dynamic Meshes	Вкл. в дин. сетках
+*	Select Outer Border	Внеш. край
+*	Poly Lasso	Полилассо
+*	Move Selection Up	Поднять
+*	Move Selection Down	Опустить
+*	Visibility Tools	Видимость
+*	Show Active Probes	Активные
+*	Show Deactive Probes	Неактивные
+*	Show Visibility Probes	Пробы обзора
+*	Fallback Probe	Резерв
+*	Move To Grid Center	В центр
+*	Selection Tools	Выбор
+*	Select Border	Выбрать край
+*	Select Inner Border	Внутр. край
+*	Lasso Mode Off	Лассо выкл.
+*	Confirm Load	Подтвердить
+*	Level To Show	Уровень
+*	Show Probe Radius	Радиус проб
+*	Box Tool	Рамка
+*	Grid Helpers	Сетка
+*	Debug Tools	Отладка
+*	Add New Label	Новая метка
+*	Render All	Показать всё
+*	End Frame	Конечный кадр
+*	Export as Obj	Экспорт OBJ
+*	visibility Window	Видимость
+QtStandard	OK	ОК
+QtStandard	Save	Сохранить
+QtStandard	Save All	Сохранить всё
+QtStandard	Open	Открыть
+QtStandard	&Yes	Да(&Y)
+QtStandard	Yes to &All	Да для всех(&A)
+QtStandard	&No	Нет(&N)
+QtStandard	N&o to All	Нет для всех(&O)
+QtStandard	Abort	Прервать
+QtStandard	Retry	Повторить
+QtStandard	Ignore	Пропустить
+QtStandard	Close	Закрыть
+QtStandard	Cancel	Отмена
+QtStandard	Discard	Отбросить
+QtStandard	Help	Справка
+QtStandard	Apply	Применить
+QtStandard	Reset	Сброс
+QtStandard	Restore Defaults	По умолчанию
+QtStandard	&OK	ОК(&O)
+QtStandard	&Save	Сохранить(&S)
+QtStandard	&Open	Открыть(&O)
+QtStandard	&Close	Закрыть(&C)
+QtStandard	&Help	Справка(&H)
+QtStandard	&Next	Далее(&N)
+QtStandard	&Finish	Готово(&F)
+QtStandard	Select All	Выбрать всё
+QtStandard	Find Directory	Найти папку
+PropertyLabel	Active	Активно
+PropertyLabel	Alpha	Альфа
+PropertyLabel	Enabled	Вкл.
+PropertyLabel	Focus	Фокус
+PropertyLabel	Index	Индекс
+PropertyLabel	Mass	Масса
+PropertyLabel	Preview	Просмотр
+PropertyLabel	Radius	Радиус
+PropertyLabel	Reset	Сброс
+PropertyLabel	Rotation	Поворот
+PropertyLabel	Scale	Масштаб
+PropertyLabel	Side	Сторона
+PropertyLabel	Speed	Скорость
+PropertyLabel	Translate	Переместить
+PropertyLabel	Type	Тип
+PropertyLabel	factor	Коэффициент
+PropertyLabel	radius	Радиус
+PropertyLabel	temperature	Температура
+PropertyLabel	Distance	Расстояние
+EnumLabel	Body	Тело
+EnumLabel	Left	Слева
+EnumLabel	Linear	Линейно
+EnumLabel	Medium	Средний
+EnumLabel	None	Нет
+EnumLabel	Right	Справа
+*	Scene	Сцена
+NativeToggle	base	База
+NativeStatus	Entity	Объект
+NativeStatus	Terrain Paint	Окраска
+NativeStatus	Terrain Elevate	Подъём
+NativeStatus	PRT Probe Editing	Пробы PRT
+NativeStatus	Select	Выбрать
+NativeStatus	Add	Добавить
+NativeStatus	Paint	Рисовать
+NativePropertyLabel	Apply	Применить
+NativePropertyLabel	Button	Кнопка
+NativePropertyLabel	Create	Создать
+NativePropertyLabel	Decal Material	Мат. декали
+NativePropertyLabel	Density	Плотность
+NativePropertyLabel	Flip	Отразить
+NativePropertyLabel	Height	Высота
+NativePropertyLabel	Lower	Опустить
+NativePropertyLabel	Material	Материал
+NativePropertyLabel	Mesh	Сетка
+NativePropertyLabel	Render Skybox	Небо
+NativePropertyLabel	Seed	Зерно
+NativePropertyLabel	Selection Set	Набор выбора
+NativePropertyLabel	Show	Показать
+NativePropertyLabel	Speed	Скорость
+NativePropertyLabel	Text	Текст
+NativePropertyLabel	Value	Значение
+NativePropertyLabel	Width	Ширина
+NativePropertyButton	Apply	Применить
+NativePropertyButton	Button	Кнопка
+NativePropertyButton	Create	Создать
+NativeUiLabel	Season	Сезон
+NativeUiButton	Shrink	Сжать
+NativeUiLabel	Size	Размер
+NativeUiLabel	Duration	Длительность
+NativeUiLabel	Priority	Приоритет
+NativeUiLabel	rock	Камень
+NativeUiChoice	default	По умолчанию
+NativeUiChoice	terrain	Рельеф
+NativeUiChoice	face	Грань
+NativeUiChoice	none	Нет
+NativeUiChoice	Low	Низкий
+NativeUiChoice	Medium	Средний
+NativeUiChoice	High	Высокий
+*	PRT Inspector	Инспектор PRT
+*	Save-Load	Файлы проб

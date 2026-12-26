@@ -183,22 +183,28 @@ namespace ForgeLink.Editor
         }
         private static IntPtr Label(IntPtr parent, IntPtr layout, string name, string value)
         {
-            var widget = Allocate(p => LabelCtor(p, parent, 0)); Set(widget, Prefix + name, SetObjectName); Set(widget, value, LabelText);
+            var widget = Allocate(p => LabelCtor(p, parent, 0)); Set(widget, Prefix + name, SetObjectName); Set(widget, QtCaption.Wrap(widget, UiLanguage.T(value), 232), LabelText);
             WordWrap(widget, true); AddWidget(layout, widget, 0, 0); return widget;
         }
         private static IntPtr Line(IntPtr parent, IntPtr layout, string name, string value, string hint)
         {
             var widget = Allocate(p => LineCtor(p, parent)); Set(widget, Prefix + name, SetObjectName); Set(widget, value, LineText);
-            Set(widget, hint, Placeholder); AddWidget(layout, widget, 0, 0); return widget;
+            var full = UiLanguage.T(hint);
+            Set(widget, QtCaption.Fit(widget, full, name == "remark" ? 130 : 235), Placeholder);
+            Set(widget, full, ToolTip); AddWidget(layout, widget, 0, 0); return widget;
         }
         private static IntPtr MessageInput(IntPtr parent, IntPtr layout, string value)
         {
             var widget = Allocate(p => MessageCtor(p, parent)); Set(widget, Prefix + "message", SetObjectName); Set(widget, value, MessageText);
-            Set(widget, "输入消息，拖入或粘贴图片", MessagePlaceholder); AddWidget(layout, widget, 1, 0); return widget;
+            Set(widget, UiLanguage.T("输入消息，拖入或粘贴图片"), MessagePlaceholder); AddWidget(layout, widget, 1, 0); return widget;
         }
         private static IntPtr Button(IntPtr parent, IntPtr layout, string name, string value)
         {
-            var widget = Allocate(p => ButtonCtor(p, parent)); Set(widget, Prefix + name, SetObjectName); Set(widget, value, ButtonText);
+            var widget = Allocate(p => ButtonCtor(p, parent)); Set(widget, Prefix + name, SetObjectName); var full = UiLanguage.T(value);
+            var caption = QtCaption.Fit(widget, UiLanguage.Compact(value), name == "save_remark" ? 88 : 70);
+            Set(widget, caption, ButtonText);
+            if (name == "select_box") Set(widget, UiLanguage.T("选择区域，按 Y 缩放"), ToolTip);
+            else if (caption != full) Set(widget, full, ToolTip);
             SetCheckable(widget, true); AddWidget(layout, widget, 0, 0);
             return widget;
         }
@@ -217,7 +223,8 @@ namespace ForgeLink.Editor
             dock = Allocate(p => DockCtor(p, window, 0));
             try
             {
-                Set(dock, Prefix + "dock", SetObjectName); Set(dock, "AI 助手", SetTitle); MinimumWidth(dock, 300);
+                Set(dock, Prefix + "dock", SetObjectName); Set(dock, UiLanguage.T("AI 助手"), SetTitle); MinimumWidth(dock, 300);
+                QtCaption.UseUiFont(dock);
                 var titleBar = Allocate(p => WidgetCtor(p, dock, 0)); FixedHeight(titleBar, 0); DockTitleWidget(dock, titleBar);
                 var panel = Allocate(p => WidgetCtor(p, dock, 0)); Set(panel, Prefix + "panel", SetObjectName);
                 var layout = Allocate(p => VBoxCtor(p, panel));
@@ -255,7 +262,7 @@ namespace ForgeLink.Editor
                 FixedHeight(messageInput, 42); AcceptDrops(messageInput, true); AcceptDrops(Viewport(messageInput), true);
                 var send = Button(panel, messageRow, "send", ActionGlyph(model.ActionButtonText));
                 Set(send, "QPushButton { background-color: #e4e4e4; color: #202020; border: none; border-radius: 20px; min-width: 40px; max-width: 40px; min-height: 40px; max-height: 40px; font-size: 20px; font-weight: bold; } QPushButton:pressed, QPushButton:checked { background-color: #bdbdbd; }", StyleSheet);
-                Set(send, ActionHint(model.ActionButtonText), ToolTip);
+                Set(send, UiLanguage.T(ActionHint(model.ActionButtonText)), ToolTip);
                 DockSetWidget(dock, panel); AddDock(window, 2, dock);
                 // Join the existing Scene/Inspector tab group so the AI chat
                 // uses the full right-hand pane instead of splitting it.
@@ -365,14 +372,24 @@ namespace ForgeLink.Editor
             if (model.ActionButtonText != lastAction)
             {
                 var send = Required(panel, "send", "QPushButton");
-                Set(send, ActionGlyph(model.ActionButtonText), ButtonText); Set(send, ActionHint(model.ActionButtonText), ToolTip);
+                Set(send, ActionGlyph(model.ActionButtonText), ButtonText); Set(send, UiLanguage.T(ActionHint(model.ActionButtonText)), ToolTip);
                 lastAction = model.ActionButtonText;
             }
             if (model.Message != lastMessage) { Set(Required(panel, "message", "QPlainTextEdit"), model.Message, MessageText); lastMessage = model.Message ?? ""; }
             UpdateAttachment(panel, model.ImagePath);
             UpdateSpinner(panel, model.IsTaskRunning);
-            if (model.Scene != lastScene) { Set(Required(panel, "scene", "QLabel"), model.Scene, LabelText); lastScene = model.Scene; }
-            if (model.Status != lastStatus) { Set(Required(panel, "status", "QLabel"), model.Status, LabelText); lastStatus = model.Status; }
+            if (model.Scene != lastScene)
+            {
+                var scene = Required(panel, "scene", "QLabel");
+                Set(scene, QtCaption.Wrap(scene, UiLanguage.T(model.Scene), 232), LabelText);
+                lastScene = model.Scene;
+            }
+            if (model.Status != lastStatus)
+            {
+                var status = Required(panel, "status", "QLabel");
+                Set(status, QtCaption.Wrap(status, UiLanguage.T(model.Status), 232), LabelText);
+                lastStatus = model.Status;
+            }
             UpdateConversation(conversation, model.ConversationMessages);
             IsActive = true;
         }
@@ -453,7 +470,7 @@ namespace ForgeLink.Editor
             else
             {
                 string name; try { name = Path.GetFileName(path); } catch (Exception) { name = path; }
-                Set(label, "图片：" + name, LabelText); Set(remove, "移除图片", ToolTip); Show(label); Show(remove);
+                Set(label, QtCaption.Fit(label, UiLanguage.T("图片：") + name, 156), LabelText); Set(label, name, ToolTip); Set(remove, UiLanguage.T("移除图片"), ToolTip); Show(label); Show(remove);
             }
             lastImage = path;
         }
@@ -509,7 +526,7 @@ namespace ForgeLink.Editor
             Set(bubble, text, LabelText);
             if (user) AddStretch(rowLayout, 1);
             var speaker = Allocate(p => LabelCtor(p, row, 0)); Set(speaker, Prefix + "speaker_" + index, SetObjectName);
-            Set(speaker, user ? "你" : "AI", LabelText); Set(speaker, "QLabel { color: #d0d0d0; background: transparent; border: none; }", StyleSheet);
+            Set(speaker, user ? UiLanguage.T("你") : "AI", LabelText); Set(speaker, "QLabel { color: #d0d0d0; background: transparent; border: none; }", StyleSheet);
             if (!user) AddWidget(rowLayout, speaker, 0, 0);
             AddWidget(rowLayout, bubble, 0, 0);
             if (user) AddWidget(rowLayout, speaker, 0, 0);
@@ -526,14 +543,18 @@ namespace ForgeLink.Editor
 
         private static void FitBubble(IntPtr bubble, string value, int contentWidth)
         {
-            int line = 0, longest = 0;
-            foreach (char c in value ?? "")
-            {
-                if (c == '\n' || c == '\r') { longest = Math.Max(longest, line); line = 0; }
-                else line = Math.Min(10000, line + (c < 128 ? 7 : 13));
-            }
-            longest = Math.Max(longest, line);
             int available = Math.Max(80, Math.Min(400, contentWidth - 24));
+            int longest = QtCaption.Measure(bubble, width =>
+            {
+                int maximum = 0;
+                foreach (var line in (value ?? "").Split('\n'))
+                {
+                    if (line.Length > 512) return available;
+                    maximum = Math.Max(maximum, width(line));
+                    if (maximum >= available) break;
+                }
+                return maximum;
+            });
             int desired = Math.Min(available, Math.Max(90, longest + 24));
             MinimumWidth(bubble, desired); MaximumWidth(bubble, desired);
         }
@@ -571,7 +592,14 @@ namespace ForgeLink.Editor
                 IntPtr text = IntPtr.Zero, variant = malloc((UIntPtr)64);
                 if (variant == IntPtr.Zero) throw new OutOfMemoryException();
                 bool initialized = false;
-                try { VariantCtor(variant); initialized = true; FromUtf16(out text, name ?? "", (name ?? "").Length); AddItem(combo, ref text, variant); }
+                try
+                {
+                    VariantCtor(variant);
+                    initialized = true;
+                    var option = UiLanguage.T(name ?? "");
+                    FromUtf16(out text, option, option.Length);
+                    AddItem(combo, ref text, variant);
+                }
                 finally { if (text != IntPtr.Zero) DestroyString(ref text); if (initialized) DestroyVariant(variant); free(variant); }
             }
             if (selected >= 0 && selected < names.Length) SetCurrentIndex(combo, selected);

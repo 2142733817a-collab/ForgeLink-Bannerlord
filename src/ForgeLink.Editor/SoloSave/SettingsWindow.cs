@@ -28,8 +28,8 @@ namespace ForgeLink.Editor.SoloSave
         private static IntPtr CheckBox(IntPtr parent, string id, string label, string tip)
         {
             var item = Named(Create(mem => NewCheck(mem, parent)), id);
-            Set(item, label, ButtonText);
-            Set(item, tip, Tooltip);
+            Set(item, UiLanguage.T(label), ButtonText);
+            Set(item, UiLanguage.T(tip), Tooltip);
             return item;
         }
 
@@ -37,8 +37,8 @@ namespace ForgeLink.Editor.SoloSave
         {
             var field = Named(Create(mem => NewSpin(mem, parent)), id);
             Range(field, 1, maximum);
-            Set(field, " " + unit, Suffix);
-            Set(form, label, (IntPtr obj, ref IntPtr text) => AddRow(obj, ref text, field));
+            Set(field, " " + UiLanguage.T(unit), Suffix);
+            Set(form, UiLanguage.T(label), (IntPtr obj, ref IntPtr text) => AddRow(obj, ref text, field));
         }
 
         private static IntPtr Note(IntPtr parent, IntPtr box, string id, string text)
@@ -46,7 +46,7 @@ namespace ForgeLink.Editor.SoloSave
             var label = Named(Create(mem => NewLabel(mem, parent, 0)), id);
             TextFormat(label, 0); // Qt::PlainText, including scene names and status.
             WordWrap(label, true);
-            Set(label, text, LabelText);
+            Set(label, UiLanguage.T(text), LabelText);
             Add(box, label);
             return label;
         }
@@ -56,12 +56,15 @@ namespace ForgeLink.Editor.SoloSave
             var dialog = Named(Create(mem => NewDialog(mem, root, 0)), "Dialog");
             try
             {
-                Set(dialog, "保存设置", SetTitle);
+                Set(dialog, UiLanguage.T("保存设置"), SetTitle);
                 MinimumWidth(dialog, 384);
+                QtCaption.UseUiFont(dialog);
                 var box = Create(mem => NewVBox(mem, dialog));
                 Margins(box, 18, 16, 18, 14);
                 Spacing(box, 12);
 
+                Note(dialog, box, "LanguageHint", "界面语言（重启编辑器后生效）");
+                Add(box, Named(LanguageBox(dialog), "Language"));
                 var enabled = CheckBox(dialog, "Enabled", "启用自动保存", "自动保存已命名的场景。新场景请先手动保存一次。");
                 Add(box, enabled);
                 var options = Named(Create(mem => NewWidget(mem, dialog, 0)), "Options");
@@ -80,9 +83,9 @@ namespace ForgeLink.Editor.SoloSave
                 Note(dialog, box, "Status", "");
                 var buttons = Named(Create(mem => NewButtons(mem, Ok | Cancel, dialog)), "Buttons");
                 var ok = Button(buttons, Ok);
-                Set(ok, "确定", ButtonText);
+                Set(ok, UiLanguage.T("确定"), ButtonText);
                 SetDefault(ok, true);
-                Set(Button(buttons, Cancel), "取消", ButtonText);
+                Set(Button(buttons, Cancel), UiLanguage.T("取消"), ButtonText);
                 Connect(buttons, "accepted()", dialog, "accept()");
                 Connect(buttons, "rejected()", dialog, "reject()");
                 Add(box, buttons);
@@ -95,6 +98,7 @@ namespace ForgeLink.Editor.SoloSave
         private static void Fill(IntPtr dialog, Settings value)
         {
             var options = Part(dialog, "QWidget", "Options");
+            SetCurrentIndex(Part(dialog, "QComboBox", "Language"), UiLanguage.Selection);
             SetChecked(Part(dialog, "QCheckBox", "Enabled"), value.Enabled);
             SetEnabled(options, value.Enabled);
             SetValue(Part(options, "QSpinBox", "Minutes"), value.Minutes);
@@ -123,11 +127,11 @@ namespace ForgeLink.Editor.SoloSave
             IntPtr action = Zero;
             try
             {
-                Set(bar, "保存设置", (IntPtr obj, ref IntPtr text) => action = AddAction(obj, ref text));
+                Set(bar, UiLanguage.T("保存设置"), (IntPtr obj, ref IntPtr text) => action = AddAction(obj, ref text));
                 if (action == Zero) throw new InvalidOperationException("无法添加保存设置菜单");
                 Named(action, "Action");
                 if (help + 1 < actions.Count) InsertAction(bar, actions[help + 1], action);
-                Set(action, "设置自动保存间隔、空闲时间和备份", StatusTip);
+                Set(action, UiLanguage.T("设置自动保存间隔、空闲时间和备份"), StatusTip);
                 Connect(action, "triggered(bool)", dialog, "open()");
                 return dialog;
             }
@@ -141,15 +145,15 @@ namespace ForgeLink.Editor.SoloSave
             Fill(dialog, current);
             var on = Part(dialog, "QCheckBox", "Enabled");
             var options = Part(dialog, "QWidget", "Options");
-            Set(on, locked ? "联机自动保存（强制开启）" : "启用自动保存", ButtonText);
-            Set(on, locked ? "联机保存由 ForgeTools 管理，退出联机后可以修改单机设置。" :
-                "自动保存已命名的场景。新场景请先手动保存一次。", Tooltip);
+            Set(on, UiLanguage.T(locked ? "联机自动保存（强制开启）" : "启用自动保存"), ButtonText);
+            Set(on, UiLanguage.T(locked ? "联机保存由 ForgeTools 管理，退出联机后可以修改单机设置。" :
+                "自动保存已命名的场景。新场景请先手动保存一次。"), Tooltip);
             SetChecked(on, locked || current.Enabled);
             SetEnabled(on, !locked);
             SetEnabled(options, !locked && current.Enabled);
             SetVisible(options, !locked);
-            Set(Part(dialog, "QLabel", "Hint"), locked ? "联机保存已锁定，断开后恢复单机设置。" :
-                "停下操作后再保存。大场景可能短暂停顿。", LabelText);
+            Set(Part(dialog, "QLabel", "Hint"), UiLanguage.T(locked ? "联机保存已锁定，断开后恢复单机设置。" :
+                "停下操作后再保存。大场景可能短暂停顿。"), LabelText);
             SetVisible(Button(Part(dialog, "QDialogButtonBox", "Buttons"), Cancel), !locked);
         }
 
@@ -178,17 +182,30 @@ namespace ForgeLink.Editor.SoloSave
             if (locked) status = SaveModes.Describe(mode);
             if (lastStatus != status)
             {
-                Set(Part(dialog, "QLabel", "Status"), status, LabelText);
+                Set(Part(dialog, "QLabel", "Status"), UiLanguage.T(status), LabelText);
                 lastStatus = status;
             }
             if (Visible(dialog)) return true;
             int result = Result(dialog);
             if (result != Waiting)
             {
-                if (locked) { SetResult(dialog, Waiting); return true; }
+                if (locked)
+                {
+                    if (result == 1) UiLanguage.Save(CurrentIndex(Part(dialog, "QComboBox", "Language")));
+                    SetCurrentIndex(Part(dialog, "QComboBox", "Language"), UiLanguage.Selection);
+                    SetResult(dialog, Waiting);
+                    return true;
+                }
                 bool accepted = result == 1;
                 Settings next = accepted ? Read(dialog) : current;
-                try { if (accepted) commit(next); }
+                try
+                {
+                    if (accepted)
+                    {
+                        commit(next);
+                        UiLanguage.Save(CurrentIndex(Part(dialog, "QComboBox", "Language")));
+                    }
+                }
                 catch { Fill(dialog, current); throw; }
                 Fill(dialog, next);
                 return true;

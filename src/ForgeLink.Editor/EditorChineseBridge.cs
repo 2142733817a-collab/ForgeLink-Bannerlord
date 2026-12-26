@@ -36,10 +36,10 @@ namespace ForgeLink.Editor
         [DllImport("kernel32.dll", ExactSpelling = true, CharSet = CharSet.Ansi)]
         private static extern IntPtr GetProcAddress(IntPtr module, string name);
 
-        internal EditorChineseBridge(string root)
+        internal EditorChineseBridge(string root, string dictionaryPath)
         {
             native = Path.Combine(root, "bin", "Win64_Shipping_wEditor", FileName);
-            dictionary = Path.Combine(root, "ModuleData", "zh-CN.tsv");
+            dictionary = dictionaryPath;
         }
 
         private static T Entry<T>(IntPtr handle, string name) where T : Delegate
@@ -60,7 +60,7 @@ namespace ForgeLink.Editor
                 if (++attempts == 60)
                 {
                     finished = true;
-                    Log.FileOnly("编辑器汉化未启动，等待原生界面超时。");
+                    Log.FileOnly("编辑器翻译未启动，等待原生界面超时。");
                 }
                 return;
             }
@@ -69,16 +69,16 @@ namespace ForgeLink.Editor
             {
                 if (GetModuleHandle(FileName) != IntPtr.Zero)
                 {
-                    Log.FileOnly("已加载独立汉化组件，跳过内置汉化。");
+                    Log.FileOnly("已加载独立翻译组件，跳过内置翻译。");
                     return;
                 }
                 if (!File.Exists(dictionary) || new FileInfo(dictionary).Length == 0)
-                    throw new FileNotFoundException("未找到汉化词表", dictionary);
+                    throw new FileNotFoundException("未找到翻译词表", dictionary);
                 using (var file = File.OpenRead(native))
                 using (var sha = SHA256.Create())
                 {
                     if (BitConverter.ToString(sha.ComputeHash(file)).Replace("-", "") != KnownBridge)
-                        throw new InvalidDataException("汉化原生组件与发布包不一致");
+                        throw new InvalidDataException("翻译原生组件与发布包不一致");
                     // Search only the absolute DLL directory and default safe locations.
                     var handle = LoadLibraryEx(native, IntPtr.Zero, 0x00000100 | 0x00001000);
                     if (handle == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());
@@ -89,9 +89,9 @@ namespace ForgeLink.Editor
                     initialized = start(dictionary) == 1;
                 }
                 if (initialized && suspended == true) suspend(1);
-                Report(initialized ? "编辑器汉化已加载" : "编辑器汉化未启用");
+                Report(initialized ? "编辑器翻译已加载" : "编辑器翻译未启用");
             }
-            catch (Exception e) { Log.FileOnly("汉化组件初始化异常 " + e.Message); }
+            catch (Exception e) { Log.FileOnly("翻译组件初始化异常 " + e.Message); }
         }
 
         private void Report(string state)
@@ -109,9 +109,9 @@ namespace ForgeLink.Editor
             try
             {
                 int accepted = suspend(active ? 0 : 1);
-                Report((active ? "恢复编辑器汉化" : "任务期间暂停汉化") + " " + accepted);
+                Report((active ? "恢复编辑器翻译" : "任务期间暂停翻译") + " " + accepted);
             }
-            catch (Exception e) { Log.FileOnly("切换编辑器汉化异常 " + e.Message); }
+            catch (Exception e) { Log.FileOnly("切换编辑器翻译异常 " + e.Message); }
         }
 
         public void Dispose()
@@ -120,7 +120,7 @@ namespace ForgeLink.Editor
             disposed = true;
             if (!initialized) return;
             try { shutdown(); }
-            catch (Exception e) { Log.FileOnly("结束编辑器汉化异常 " + e.Message); }
+            catch (Exception e) { Log.FileOnly("结束编辑器翻译异常 " + e.Message); }
             // Leave the bridge mapped until process exit, as its Qt event
             // callbacks may still be on the native stack while unloading.
         }

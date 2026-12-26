@@ -10,6 +10,9 @@ namespace ForgeLink.Editor
 {
     internal sealed class EditorAddons : IDisposable
     {
+        [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+        private static extern ushort GetUserDefaultUILanguage();
+
         private EditorChineseBridge chinese;
         private SoloSaveController autosave;
 
@@ -22,6 +25,8 @@ namespace ForgeLink.Editor
                 if ((string)XDocument.Load(Path.Combine(bin, "Version.xml")).Root?.Element("Singleplayer")?.Attribute("Value")
                     != Protocol.VersionInfo.GameVersion) return;
                 string root = TemporaryMaps.ModuleDirectory;
+                UiLanguage.Load(root, System.Globalization.CultureInfo.GetCultureInfo(GetUserDefaultUILanguage()).Name, Log.FileOnly);
+                Log.FileOnly("Editor UI: " + UiLanguage.Active);
                 // Inspect the selected submodules, including ones scheduled to load
                 // after us. A disabled copy on disk is not a reason to opt out.
                 var modules = ModuleHelper.GetActiveModules();
@@ -35,9 +40,9 @@ namespace ForgeLink.Editor
                     translateElsewhere = saveElsewhere = ids.Contains("EditorChinese", StringComparer.OrdinalIgnoreCase);
                 }
                 if (translateElsewhere) Log.FileOnly("已启用独立 EditorChinese，跳过内置汉化以避免重复加载。");
-                else
+                else if (UiLanguage.DictionaryPath != null)
                 {
-                    chinese = new EditorChineseBridge(root);
+                    chinese = new EditorChineseBridge(root, UiLanguage.DictionaryPath);
                     ScreenLayer.OnLayerActiveStateChanged += LayerChanged;
                     chinese.Tick(0);
                 }

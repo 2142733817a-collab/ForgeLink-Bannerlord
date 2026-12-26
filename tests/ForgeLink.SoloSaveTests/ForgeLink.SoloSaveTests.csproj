@@ -13,4 +13,9 @@
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <Reference Include="System.IO.Compression" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Include="../../src/ForgeLink.Editor/NativeRoomWindow.cs" Link="NativeRoomWindow.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/UiLanguage.cs" Link="UiLanguage.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/QtCaption.cs" Link="QtCaption.cs" />
+  </ItemGroup>
 </Project>

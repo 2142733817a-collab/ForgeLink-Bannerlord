@@ -15,6 +15,7 @@ foreach ($taskDirectory in @($taskGood,$taskBad,$taskSkillTarget)) {
     [IO.File]::WriteAllText((Join-Path $taskDirectory 'SceneObj\personal_map\scene.xscene'),'keep personal map')
     [IO.File]::WriteAllText((Join-Path $taskDirectory 'ModuleData\personal.json'),'keep personal data')
     New-Item -ItemType Directory -Path (Join-Path $taskDirectory 'AutoSave\Backups') -Force | Out-Null
+    [IO.File]::WriteAllText((Join-Path $taskDirectory 'AutoSave\Language.txt'),'fr')
     [IO.File]::WriteAllText((Join-Path $taskDirectory 'AutoSave\Settings.xml'),'keep original settings')
     [IO.File]::WriteAllText((Join-Path $taskDirectory 'AutoSave\Backups\my_map.zip'),'keep map archive')
     [IO.File]::WriteAllText((Join-Path $taskDirectory 'ForgeTools联机操作说明.md'),'old instruction')
@@ -22,6 +23,12 @@ foreach ($taskDirectory in @($taskGood,$taskBad,$taskSkillTarget)) {
 $taskInstaller = Join-Path $PSScriptRoot 'install-editor.ps1'
 $taskPackage = [IO.Path]::GetFullPath($PackageDirectory)
 & $taskInstaller -ModuleDirectory $taskGood -PackageDirectory $taskPackage
+if ([IO.File]::ReadAllText((Join-Path $taskGood 'AutoSave\Language.txt')) -ne 'fr') { throw 'Personal language changed.' }
+foreach ($language in @('ForgeTools','ru','ja','ko','fr','de','es')) {
+    $relative = "ModuleData\$language.tsv"
+    if ((Get-FileHash -LiteralPath (Join-Path $taskGood $relative)).Hash -ne
+        (Get-FileHash -LiteralPath (Join-Path $taskPackage $relative)).Hash) { throw "Language install failed: $language" }
+}
 if (([xml](Get-Content -LiteralPath (Join-Path $taskGood 'SubModule.xml') -Raw)).Module.Version.value -ne 'v0.5.69' -or
     (Get-Content -LiteralPath (Join-Path $taskGood 'AutoSave\Settings.xml') -Raw) -ne 'keep original settings' -or
     (Get-Content -LiteralPath (Join-Path $taskGood 'AutoSave\Backups\my_map.zip') -Raw) -ne 'keep map archive' -or
