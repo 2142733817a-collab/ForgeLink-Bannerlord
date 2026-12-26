@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Resolve relative installer paths from the current PowerShell location after changing directories. Add an installation regression test for this case. The Preview 2 download is unchanged.
+
 ## 0.5.69-i18n.2 — Multilingual preview 2
 
 - Keep the localized room instructions visible on first launch. Route the menu startup diagnostic to the log file.

@@ -21,8 +21,16 @@ foreach ($taskDirectory in @($taskGood,$taskBad,$taskSkillTarget)) {
     [IO.File]::WriteAllText((Join-Path $taskDirectory 'ForgeTools联机操作说明.md'),'old instruction')
 }
 $taskInstaller = Join-Path $PSScriptRoot 'install-editor.ps1'
-$taskPackage = [IO.Path]::GetFullPath($PackageDirectory)
-& $taskInstaller -ModuleDirectory $taskGood -PackageDirectory $taskPackage
+$taskPackage = Convert-Path -LiteralPath $PackageDirectory
+# Exercise both relative paths after changing location, just as in a shell
+# opened outside the repository. Keep the failure cases below absolute.
+Push-Location -LiteralPath (Split-Path -Parent $taskFixture)
+try {
+    $relativeTarget = Resolve-Path -LiteralPath $taskGood -Relative
+    $relativePackage = Resolve-Path -LiteralPath $taskPackage -Relative
+    & $taskInstaller -ModuleDirectory $relativeTarget -PackageDirectory $relativePackage
+}
+finally { Pop-Location }
 if ([IO.File]::ReadAllText((Join-Path $taskGood 'AutoSave\Language.txt')) -ne 'fr') { throw 'Personal language changed.' }
 foreach ($language in @('ForgeTools','ru','ja','ko','fr','de','es')) {
     $relative = "ModuleData\$language.tsv"

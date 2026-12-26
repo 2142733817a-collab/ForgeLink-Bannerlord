@@ -20,4 +20,13 @@ Run the [build and test commands](../README.md) with the path to your local Modd
 
 For a visual check, open a **copy** of a saved scene. Inspect the top menu, autosave dialog, room panel and PRT inspector. Check the room instructions before joining, then try copying an empty room code. Verify that the hint changes language and that the room does not grow horizontally. Confirm the tooltip or status bar shows the full action when a compact caption is used.
 
-The preview was checked with Bannerlord v1.5.7 and Steam Modding Kit build 26566104. On the test display, the autosave dialog was 384 pixels wide and the room panel 420 pixels in all eight languages. Each of the ten visible ForgeTools PRT button captions fit its measured width. The editor may use a different font or layout at other display scales. These UI checks do not cover a live Steam session between separate PCs.
+Preview 2 was checked with Bannerlord v1.5.7 and Steam Modding Kit build 26566104. The same editor DLL as the published ZIP was used for each language.
+
+| Panel | What to check | Result across all eight languages |
+| --- | --- | --- |
+| Autosave | Open settings, then cancel | 384 pixels wide |
+| Room | Check the initial instructions and try to copy an empty room code | 420 pixels wide, both messages localized |
+| PRT inspector | Expand the ForgeTools controls and compare each caption to the available button width | All 80 captions fit |
+| 850-pixel menu | Check the folder action before recording and with sample times of 00:38 and 01:42:57 | All 24 menus fit without overflow |
+
+Display scaling and fonts can change these measurements. The editor sometimes logged a graphics device reference warning on shutdown, including in a control run without ForgeTools. The final eight runs all exited with code 0. These UI checks do not cover a live Steam session between separate PCs.

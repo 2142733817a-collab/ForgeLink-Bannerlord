@@ -4,8 +4,9 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $taskWorkspace = Split-Path -Parent $PSScriptRoot
-$taskTarget = [IO.Path]::GetFullPath($ModuleDirectory).TrimEnd('\')
-$taskPackage = [IO.Path]::GetFullPath($PackageDirectory).TrimEnd('\')
+# PowerShell can change location without changing the process working directory.
+$taskTarget = (Convert-Path -LiteralPath $ModuleDirectory).TrimEnd('\')
+$taskPackage = (Convert-Path -LiteralPath $PackageDirectory).TrimEnd('\')
 if ([IO.Path]::GetFileName($taskTarget) -ne 'ForgeTools' -or [IO.Path]::GetFileName($taskPackage) -ne 'ForgeTools') { throw 'Unexpected module directory.' }
 if (Get-Process | Where-Object { $_.ProcessName -match '^(Bannerlord.*|TaleWorlds\.MountAndBlade\.Launcher.*|ForgeTools\.Room|ForgeTools\.GpuBake)$' }) { throw 'Close Bannerlord, Modding Kit and ForgeTools before installing.' }
 foreach ($taskDirectory in @($taskTarget,$taskPackage)) {
