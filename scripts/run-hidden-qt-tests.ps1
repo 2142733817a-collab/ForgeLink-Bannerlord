@@ -1,4 +1,5 @@
-param([switch]$DialogPolicyTest,[switch]$ChatBubbleTest,[switch]$RecordTest,[string]$LanguageModule)
+param([switch]$DialogPolicyTest,[switch]$ChatBubbleTest,[switch]$RecordTest,[string]$LanguageModule,
+    [string]$BannerlordDir='F:\steam\steamapps\common\Mount & Blade II Bannerlord')
 $ErrorActionPreference='Stop'
 if ([int]$DialogPolicyTest.IsPresent + [int]$ChatBubbleTest.IsPresent + [int]$RecordTest.IsPresent + [int][bool]$LanguageModule -gt 1) {
     throw 'Choose a single UI test.'
@@ -14,6 +15,11 @@ $taskPowerShell=(Get-Command pwsh -CommandType Application | Select-Object -Firs
 if (-not (Test-Path -LiteralPath $taskExe -PathType Leaf)) { throw 'Build the native Qt test first.' }
 Add-Type -Path (Join-Path $PSScriptRoot 'TrialProcess.cs')
 $arguments = '-NoProfile -NonInteractive -File "' + $taskChild + '" -TestExe "' + $taskExe + '" -ResultPath "' + $taskLog + '"'
+if (!$DialogPolicyTest) {
+    $gameBin=(Resolve-Path -LiteralPath (Join-Path $BannerlordDir 'bin\Win64_Shipping_wEditor')).Path
+    if (!(Test-Path -LiteralPath (Join-Path $gameBin 'platforms\qwindows.dll') -PathType Leaf)) { throw 'Missing editor Qt Windows plugin.' }
+    $arguments += ' -GameBin "' + $gameBin + '"'
+}
 if ($LanguageModule) { $arguments += ' -LanguageModule "' + (Resolve-Path -LiteralPath $LanguageModule).Path + '"' }
 if ($DialogPolicyTest) { $arguments += ' -DialogPolicyTest' }
 if ($RecordTest) { $arguments += ' -RecordTest' }

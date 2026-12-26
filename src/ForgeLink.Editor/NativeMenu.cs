@@ -21,6 +21,7 @@ namespace ForgeLink.Editor
         private const string PauseAllActionName = "ForgeLink.NativeMenu.PauseAllAi.v1";
         private static bool verified, disabled, installed, transientFailureReported;
         private static string lastRecordLabel;
+        private static int lastRecordingWidth;
         private static long retryAt;
         private static long nextHandleWarning;
         // Keep only the native window handle, never a Qt object pointer. The
@@ -43,6 +44,14 @@ namespace ForgeLink.Editor
         private static extern UIntPtr EffectiveWindowId(IntPtr widget);
         [DllImport("Qt5Widgets.dll", EntryPoint = "?menuWidget@QMainWindow@@QEBAPEAVQWidget@@XZ", CallingConvention = CallingConvention.Cdecl)]
         private static extern IntPtr MenuWidget(IntPtr window);
+        [DllImport("Qt5Widgets.dll", EntryPoint = "?width@QWidget@@QEBAHXZ", CallingConvention = CallingConvention.Cdecl)]
+        private static extern int MenuWidth(IntPtr menu);
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MenuRect { internal int Left, Top, Right, Bottom; }
+        [DllImport("Qt5Widgets.dll", EntryPoint = "?actionGeometry@QMenuBar@@QEBA?AVQRect@@PEAVQAction@@@Z", CallingConvention = CallingConvention.Cdecl)]
+        private static extern IntPtr MenuGeometry(IntPtr menu, out MenuRect rectangle, IntPtr action);
+        [DllImport("Qt5Widgets.dll", EntryPoint = "?setStatusTip@QAction@@QEAAXAEBVQString@@@Z", CallingConvention = CallingConvention.Cdecl)]
+        private static extern void RecordTip(IntPtr action, ref IntPtr text);
         [DllImport("Qt5Widgets.dll", EntryPoint = "?addAction@QMenuBar@@QEAAPEAVQAction@@AEBVQString@@@Z", CallingConvention = CallingConvention.Cdecl)]
         private static extern IntPtr AddAction(IntPtr menu, ref IntPtr text);
         [DllImport("Qt5Widgets.dll", EntryPoint = "?removeAction@QWidget@@QEAAXPEAVQAction@@@Z", CallingConvention = CallingConvention.Cdecl)]
@@ -134,7 +143,8 @@ namespace ForgeLink.Editor
                             if (text != IntPtr.Zero) DestroyString(ref text);
                         }
                         installed = true;
-                        Log.Write("ForgeTools 原生菜单项已创建。");
+                        // Keep the room panel's localized getting-started hint.
+                        Log.FileOnly("ForgeTools 原生菜单项已创建。");
                     }
                     installed = true;
                     if (IsChecked(action)) { SetChecked(action, false); open(); }
@@ -162,13 +172,14 @@ namespace ForgeLink.Editor
                         }
                         if (IsChecked(ai)) { SetChecked(ai, false); openAi(); }
                     }
+                    IntPtr record = IntPtr.Zero;
+                    string label = null;
                     if (toggleRecord != null && recordLabel != null)
                     {
-                        string label = recordLabel() ?? "开始记录";
-                        var record = FindActionNamed(menu, RecordActionName);
-                        if (record == IntPtr.Zero) { record = CreateAction(menu, RecordActionName, label); lastRecordLabel = label; }
+                        label = recordLabel() ?? "开始记录";
+                        record = FindActionNamed(menu, RecordActionName);
+                        if (record == IntPtr.Zero) { record = CreateAction(menu, RecordActionName, label); lastRecordLabel = null; }
                         if (IsChecked(record)) { SetChecked(record, false); toggleRecord(); label = recordLabel() ?? "开始记录"; }
-                        if (lastRecordLabel != label) { SetText(record, label); lastRecordLabel = label; }
                     }
                     if (chooseRecordFolder != null)
                     {
@@ -180,7 +191,41 @@ namespace ForgeLink.Editor
                     // left it in an existing menu. Each chat now uses its own
                     // shared send/pause button.
                     RemoveMenuAction(menu, FindActionNamed(menu, PauseAllActionName));
+                    if (record != IntPtr.Zero) FitRecordingAction(menu, record, label);
                     return true;
+        }
+
+        private static void FitRecordingAction(IntPtr menu, IntPtr action, string label)
+        {
+            const string stop = "结束记录 ";
+            bool running = label.StartsWith(stop, StringComparison.Ordinal);
+            int width = running ? MenuWidth(menu) : 0;
+            if (lastRecordLabel == label && lastRecordingWidth == width) return;
+            SetText(action, label);
+            var full = UiLanguage.T(label);
+            FromUtf16(out var tip, full, full.Length);
+            try { RecordTip(action, ref tip); }
+            finally { DestroyString(ref tip); }
+            // The last action must fit as the timer grows. Query the action
+            // rectangle directly so Qt accounts for all native menu items.
+            if (running && width > 0)
+            {
+                var last = FindActionNamed(menu, RecordFolderActionName);
+                if (last == IntPtr.Zero) last = action;
+                if (MenuOverflows(menu, last, width))
+                {
+                    SetText(action, "■ " + label.Substring(stop.Length));
+                    if (MenuOverflows(menu, last, width)) SetText(action, "结束记录");
+                }
+            }
+            lastRecordLabel = label;
+            lastRecordingWidth = width;
+        }
+
+        private static bool MenuOverflows(IntPtr menu, IntPtr last, int width)
+        {
+            MenuGeometry(menu, out var rect, last);
+            return rect.Right <= rect.Left || rect.Right >= width;
         }
 
         private static IntPtr CreateAction(IntPtr menu, string actionName, string label)

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.69-i18n.2 — Multilingual preview 2
+
+- Keep the localized room instructions visible on first launch. Route the menu startup diagnostic to the log file.
+- Add 74 messages for room codes, Steam connections, map transfers, recovery, material sync and saving before disconnecting.
+- Preserve player names that match control captions. Display progress, retry counts and transfer speeds in the selected language.
+- Shorten recording folder labels in Russian and German. When the timer would push the last menu item off the bar, keep the full recording time in the status tip.
+- Include screenshots of the autosave dialog, room panel and PRT inspector across eight languages.
+- Keep module and network compatibility at 0.5.69. AI assistant in development.
+
 ## 0.5.69-i18n — Multilingual preview
 
 - Add English, Russian, Japanese, Korean, French, German and Spanish alongside Simplified Chinese. Pick a language in the autosave dialog and restart the editor. Auto follows Windows.

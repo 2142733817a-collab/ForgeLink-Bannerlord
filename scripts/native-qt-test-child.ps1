@@ -1,10 +1,11 @@
-param([Parameter(Mandatory=$true)][string]$TestExe,[Parameter(Mandatory=$true)][string]$ResultPath,[switch]$DialogPolicyTest,[switch]$RecordTest,[string]$LanguageModule)
+param([Parameter(Mandatory=$true)][string]$TestExe,[Parameter(Mandatory=$true)][string]$ResultPath,
+    [switch]$DialogPolicyTest,[switch]$RecordTest,[string]$LanguageModule,[string]$GameBin)
 $ErrorActionPreference='Stop'
 Add-Type -Path (Join-Path $PSScriptRoot 'TrialProcess.cs')
 if (-not [ForgeLinkHiddenDesktopTrial]::IsTrialDesktop) {
     throw 'Refusing to open test windows outside an isolated window station.'
 }
-$taskGameBin='F:\steam\steamapps\common\Mount & Blade II Bannerlord\bin\Win64_Shipping_wEditor'
+$taskGameBin=if ($GameBin) { $GameBin } else { 'F:\steam\steamapps\common\Mount & Blade II Bannerlord\bin\Win64_Shipping_wEditor' }
 $env:QT_QPA_PLATFORM='windows'
 $env:QT_QPA_PLATFORM_PLUGIN_PATH=Join-Path $taskGameBin 'platforms'
 $env:QT_PLUGIN_PATH=''
@@ -21,7 +22,7 @@ if ($LanguageModule) {
 }
 if ($RecordTest) {
     $env:FORGELINK_QT_TEST_RESULT=$ResultPath+'.record.txt'
-    & $TestExe --offscreen-record *> $ResultPath
+    & $TestExe --offscreen-record $taskGameBin *> $ResultPath
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $env:FORGELINK_QT_TEST_RESULT -PathType Leaf)) { exit 1 }
     exit 0
 }

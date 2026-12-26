@@ -10,9 +10,9 @@ if (!ForgeLinkHiddenDesktopTrial.IsExpectedTestDesktop)
     return;
 }
 
-if (args.Length == 1 && args[0] == "--offscreen-record") { RunOffscreenRecordTest(); return; }
+if (args.Length > 0 && args[0] == "--offscreen-record") { RunOffscreenRecordTest(args); return; }
 
-static void RunOffscreenRecordTest()
+static void RunOffscreenRecordTest(string[] options)
 {
     // Qt can show a modal startup error on the user's desktop when platform
     // plugins are missing. Only the isolated-desktop launcher supplies this.
@@ -22,7 +22,7 @@ static void RunOffscreenRecordTest()
         Environment.ExitCode = 1;
         return;
     }
-    string gameBin = @"F:\steam\steamapps\common\Mount & Blade II Bannerlord\bin\Win64_Shipping_wEditor";
+    string gameBin = options.Length > 1 ? options[1] : @"F:\steam\steamapps\common\Mount & Blade II Bannerlord\bin\Win64_Shipping_wEditor";
     if (!Native.SetDllDirectory(gameBin)) throw new Exception("Cannot set the Qt library path.");
     Environment.SetEnvironmentVariable("QT_QPA_PLATFORM_PLUGIN_PATH", Path.Combine(gameBin, "platforms"));
     if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("QT_QPA_PLATFORM")))
@@ -78,7 +78,10 @@ try
         NativeMenu.Update(handle, () => openings++);
         if (Native.MenuWidget(window) != IntPtr.Zero) throw new Exception("An absent menu was unexpectedly created.");
         var menu = Native.MenuBar(window);
+        Log.LastNotice = "Room setup instructions";
         NativeMenu.Update(handle, () => openings++);
+        if (Log.LastNotice != "Room setup instructions")
+            throw new Exception("Menu startup replaced the room instructions.");
         var find = typeof(NativeMenu).GetMethod("FindAction", BindingFlags.NonPublic | BindingFlags.Static);
         IntPtr action = (IntPtr)find.Invoke(null, new object[] { menu });
         if (action == IntPtr.Zero) throw new Exception("Native action was not found.");
@@ -174,6 +177,8 @@ try
         void ToggleRecord() { recording = !recording; recordClicks++; }
         string timer = "00:00";
         void UpdateRecordMenu() => NativeMenu.Update(handle, () => openings++, () => aiOpenings++, ToggleRecord, () => recording ? "结束记录 " + timer : "开始记录", () => folderClicks++);
+        Native.Resize(window, 850, 540);
+        Native.ProcessEvents(0);
         UpdateRecordMenu();
         IntPtr topRecord = (IntPtr)findNamed.Invoke(null, new object[] { menu, "ForgeLink.NativeMenu.RecordEditor.v1" });
         IntPtr topFolder = (IntPtr)findNamed.Invoke(null, new object[] { menu, "ForgeLink.NativeMenu.RecordFolder.v1" });
@@ -192,9 +197,29 @@ try
         }
         if (ActionLabel(topRecord) != "开始记录") throw new Exception("The recording menu starts with the wrong label.");
         Native.Trigger(topRecord); UpdateRecordMenu();
-        if (!recording || recordClicks != 1 || ActionLabel(topRecord) != "结束记录 00:00") throw new Exception("Top recording did not start exactly once.");
+        if (!recording || recordClicks != 1 || ActionLabel(topRecord) != "结束记录 00:00")
+            throw new Exception($"Top recording start: active={recording}, clicks={recordClicks}, caption={ActionLabel(topRecord)}, menu={Native.WidgetWidth(menu)}, window={Native.WidgetWidth(window)}");
         timer = "00:12"; UpdateRecordMenu();
         if (ActionLabel(topRecord) != "结束记录 00:12") throw new Exception("The top recording timer did not update.");
+        // A constrained menu keeps the timer in its status tip. Growing the
+        // window restores the full text without requiring a new clock tick.
+        Native.Resize(window, 180, 400);
+        Native.ProcessEvents(0);
+        timer = "01:02:03"; UpdateRecordMenu();
+        var compact = ActionLabel(topRecord);
+        if (compact != "结束记录" && compact != "■ 01:02:03") throw new Exception("Narrow timer was not compacted: " + compact);
+        Native.ActionStatusTip(topRecord, out var tip);
+        try
+        {
+            var text = (string)typeof(NativeMenu).GetMethod("QtText", BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { tip });
+            if (text != "结束记录 01:02:03") throw new Exception("Missing recording time in status tip.");
+        }
+        finally { if (tip != IntPtr.Zero) Native.DestroyString(ref tip); }
+        Native.Resize(window, 850, 540);
+        Native.ProcessEvents(0); UpdateRecordMenu();
+        if (ActionLabel(topRecord) != "结束记录 01:02:03" || recordClicks != 1)
+            throw new Exception("Resizing interrupted the timer.");
+        Console.WriteLine("PASS: compact timer, full status tip and resize recovery");
         Native.Trigger(topRecord); UpdateRecordMenu();
         if (recording || recordClicks != 2 || ActionLabel(topRecord) != "开始记录") throw new Exception("Top recording did not stop exactly once.");
         Native.Trigger(topFolder); UpdateRecordMenu();
@@ -477,6 +502,9 @@ static class Native
     [DllImport("Qt5Widgets.dll", EntryPoint = "?setParent@QWidget@@QEAAXPEAV1@@Z", CallingConvention = CallingConvention.Cdecl)] public static extern void SetParent(IntPtr self, IntPtr parent);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?trigger@QAction@@QEAAXXZ", CallingConvention = CallingConvention.Cdecl)] public static extern void Trigger(IntPtr action);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?text@QAction@@QEBA?AVQString@@XZ", CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr ActionText(IntPtr action, out IntPtr value);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?statusTip@QAction@@QEBA?AVQString@@XZ", CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr ActionStatusTip(IntPtr action, out IntPtr value);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?resize@QWidget@@QEAAXHH@Z", CallingConvention = CallingConvention.Cdecl)] public static extern void Resize(IntPtr widget, int width, int height);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?width@QWidget@@QEBAHXZ", CallingConvention = CallingConvention.Cdecl)] public static extern int WidgetWidth(IntPtr widget);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?click@QAbstractButton@@QEAAXXZ", CallingConvention = CallingConvention.Cdecl)] public static extern void Click(IntPtr button);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?show@QWidget@@QEAAXXZ", CallingConvention = CallingConvention.Cdecl)] public static extern void Show(IntPtr widget);
     [DllImport("Qt5Widgets.dll", EntryPoint = "??0QDockWidget@@QEAA@PEAVQWidget@@V?$QFlags@W4WindowType@Qt@@@@@Z", CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr NewDock(IntPtr dock, IntPtr parent, int flags);
@@ -508,7 +536,15 @@ static class Native
     [DllImport("Qt5Core.dll", EntryPoint = "?processEvents@QCoreApplication@@SAXV?$QFlags@W4ProcessEventsFlag@QEventLoop@@@@@Z", CallingConvention = CallingConvention.Cdecl)] public static extern void ProcessEvents(int flags);
 }
 
-namespace ForgeLink.Editor { internal static class Log { public static void Write(string message) => Console.WriteLine(message); public static void FileOnly(string message) => Console.WriteLine(message); } }
+namespace ForgeLink.Editor
+{
+    internal static class Log
+    {
+        public static string LastNotice;
+        public static void Write(string message) { LastNotice = message; FileOnly(message); }
+        public static void FileOnly(string message) => Console.WriteLine(message);
+    }
+}
 
 sealed class FakeAi : INativeAiModel
 {

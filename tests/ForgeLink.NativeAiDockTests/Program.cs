@@ -9,7 +9,7 @@ if (Environment.GetEnvironmentVariable("FORGELINK_QT_ISOLATED") != "1" || !Forge
     Environment.ExitCode = 1;
     return;
 }
-string gameBin = @"F:\steam\steamapps\common\Mount & Blade II Bannerlord\bin\Win64_Shipping_wEditor";
+string gameBin = args.Length == 1 ? args[0] : @"F:\steam\steamapps\common\Mount & Blade II Bannerlord\bin\Win64_Shipping_wEditor";
 if (!Qt.SetDllDirectory(gameBin)) throw new InvalidOperationException("Could not locate the editor's Qt libraries.");
 Console.WriteLine("Starting offscreen Qt probe.");
 IntPtr text = Marshal.StringToHGlobalAnsi("ForgeLink Qt test");

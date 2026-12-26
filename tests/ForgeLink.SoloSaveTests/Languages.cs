@@ -45,6 +45,13 @@ namespace ForgeLink.Editor.SoloSave
             var entries = File.ReadAllLines(Path.Combine(data, "ForgeTools.tsv")).Where(l => !l.StartsWith("#")).Select(l => l.Split('\t')).ToArray();
             Assert(entries.Length >= 200 && entries.All(f => f.Length == 8 && f.All(t => !string.IsNullOrWhiteSpace(t))) &&
                 entries.Select(f => f[0]).Distinct().Count() == entries.Length, "complete and unique UI catalog");
+            var counts = entries.Where(e => e[0].Contains("{0}")).ToArray();
+            Assert(counts.Length >= 7, "room counters and download templates present");
+            foreach (var row in counts)
+                foreach (var item in row)
+                    for (int i = 0; i < 4; i++)
+                        if (row[0].Contains("{" + i + "}") != item.Contains("{" + i + "}"))
+                            throw new Exception("Missing counter in " + item);
             var settings = new Settings();
             var bar = GetMenu(window);
             var langFile = Path.Combine(root, "AutoSave", "Language.txt");
@@ -61,6 +68,22 @@ namespace ForgeLink.Editor.SoloSave
                 UiLanguage.Save(0);
                 UiLanguage.Load(root, code, Console.WriteLine);
                 Assert(UiLanguage.Active == code && (UiLanguage.DictionaryPath == null) == (code == "en"), code + " auto selection");
+                foreach (var row in counts)
+                {
+                    string Expand(string message) => message.Replace("{0}", "5").Replace("{1}", "102")
+                        .Replace("{2}", "2040").Replace("{3}", "93");
+                    string source = Expand(row[0]);
+                    if (UiLanguage.T(source) != Expand(row[UiLanguage.Index(code) - 1]))
+                        throw new Exception(code + " counter mismatch " + source);
+                }
+                var retry = UiLanguage.T("网络中断，8 秒后重连 2/5，点击断开连接可取消。");
+                Assert(retry.Contains("8") && retry.Contains("2/5") && (code == "zh-CN" || !retry.Contains("网络中断")),
+                    code + " reordered status values");
+                var names = NativeRoomWindow.Members("已连接协作者：1 / 5（不含房主）\n创建房间（房主）（我）\n保存设置\nSteam 延迟 87 ms");
+                Assert(names.Contains("\n创建房间") && names.Contains("\n保存设置\n") && names.Contains("87 ms")
+                    && names.Contains(UiLanguage.T("（房主）")), code + " player names and role markers");
+                Assert(UiLanguage.T("场景：保存设置").EndsWith("保存设置") &&
+                    UiLanguage.T("加入房间失败：房间码无效").EndsWith(UiLanguage.T("房间码无效")), code + " scene and join details");
                 var help = UiLanguage.Native("Help");
                 if (UiLanguage.DictionaryPath != null && code != "zh-CN")
                 {
