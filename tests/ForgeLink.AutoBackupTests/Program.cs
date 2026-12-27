@@ -27,6 +27,7 @@ typeof(AutoBackup).GetField("nextDue",BindingFlags.Static|BindingFlags.NonPublic
 Session.PaintBusy=true;
 AutoBackup.Tick(true,true);
 Assert(!Directory.Exists(folder) && MBTestRun.Calls==0,"history and automatic save wait for terrain synchronization");
+Assert(AutoBackup.WaitingForTerrain, "prevent overlapping automatic height and paint rounds from starving a due backup");
 Session.PaintBusy=false;
 var downloadGate=SceneWriteGate.TryEnter(moduleDir, scene);
 Assert(downloadGate!=null,"test download holds the map gate");
@@ -41,13 +42,18 @@ Assert(File.Exists(Path.Combine(first,"manifest.json")),"numbered history manife
 Assert(File.Exists(Path.Combine(first,"SceneObj","scene.xscene")),"saved map inside numbered history");
 Assert(File.ReadAllText(Path.Combine(first,"SceneObj","scene.xscene"))=="saved version","history is preserved before save");
 Assert(MBTestRun.Calls==0,"automatic save waits while a download holds the map gate");
+Assert(!AutoBackup.WaitingForTerrain && !AutoBackup.IsSaving,"terrain sync may continue while the download holds the gate");
 downloadGate.Dispose();
 Session.PaintBusy=true; AutoBackup.Tick(true,true);
 Assert(MBTestRun.Calls==0,"completed history does not save while terrain synchronization is busy");
+typeof(AutoBackup).GetField("nextGateTry",BindingFlags.Static|BindingFlags.NonPublic).SetValue(null,0L);
+AutoBackup.Tick(true,true);
+Assert(AutoBackup.WaitingForTerrain, "both terrain streams drain before a pending save");
 Session.PaintBusy=false;
 end=DateTime.UtcNow.AddSeconds(5);
 while(MBTestRun.Calls==0 && DateTime.UtcNow<end) { Thread.Sleep(20); AutoBackup.Tick(true,true); }
 Assert(MBTestRun.Calls==1 && File.ReadAllText(Path.Combine(sceneDir,"scene.xscene"))=="latest saved version","host requests one editor save after history completes");
+Assert(AutoBackup.IsSaving && !AutoBackup.WaitingForTerrain, "new terrain rounds pause only through the native save");
 end=DateTime.UtcNow.AddSeconds(8);
 while((int)typeof(AutoBackup).GetField("saveVerifying",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null)!=0 && DateTime.UtcNow<end) { Thread.Sleep(20); AutoBackup.Tick(true,true); }
 AutoBackup.Tick(true,true);

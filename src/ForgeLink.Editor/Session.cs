@@ -62,7 +62,8 @@ namespace ForgeLink.Editor
             public ulong HostId;
             public bool RecoveryPinned;
             public UIntPtr ScenePointer;
-            public PaintResumeState Paint;
+            public PaintResumeState Paint, Heights;
+            public string NavigationHash;
             public MaterialResumeState Materials;
             public SkippedSceneEntity[] Filtered;
             public Dictionary<UIntPtr, string> Identities;
@@ -97,7 +98,10 @@ namespace ForgeLink.Editor
         private static readonly Dictionary<UIntPtr, string> objectIds = new Dictionary<UIntPtr, string>();
         private static readonly Dictionary<string, UIntPtr> objectPointers = new Dictionary<string, UIntPtr>(StringComparer.Ordinal);
         private static RoomConnection connection;
-        private static PaintSessionRuntime paint;
+        private static PaintSessionRuntime paint, heights;
+        private static NavigationSynchronizer navigation;
+        private static bool navigationFailed, navigationAtRisk;
+        private static string failedNavigationBasis;
         private static MaterialSynchronizer materialSync;
         private static bool materialFailed;
         private static bool materialLimitReported;
@@ -112,7 +116,7 @@ namespace ForgeLink.Editor
         private static PlacementHistory placements;
         private static readonly HashSet<UIntPtr> unsupportedNew = new HashSet<UIntPtr>();
         internal static int UnsyncedPlacements => unsupportedNew.Count;
-        private static bool ready;
+        private static bool ready, terrainExpected;
         private static bool membersConfirmed, guestJoined;
         private static float elapsed;
         private static string selectedId;
@@ -149,11 +153,33 @@ namespace ForgeLink.Editor
                     member.Name + (member.IsOwner ? "（房主）" : "") + (member.Id == localPeerId ? "（我）" : "")));
             }
         }
-        public static bool PaintBusy => paint != null && paint.Busy;
-        internal static bool MaterialBusy => materialSync != null && !materialSync.IncomingIdle;
+        public static bool PaintBusy => paint?.Busy == true || heights?.Busy == true;
+        internal static bool MaterialBusy => (materialSync != null && !materialSync.IncomingIdle) || navigation?.Busy == true;
+        internal static bool NavigationReady => navigation?.Ready == true;
+        internal static bool NavigationAvailable => navigation?.CanRequest == true;
+        internal static bool NavigationEditing => navigation?.Editing == true;
+        internal static string NavigationProgress => navigationFailed ? "导航网格：暂停同步，请保留本地地图" :
+            navigation?.Progress ?? "导航网格：准备中";
+        internal static void RequestNavigation()
+        {
+            try { navigation?.Acquire(); }
+            catch (Exception ex) { DisableNavigation(ex); }
+        }
+        internal static void EndNavigation() => navigation?.Release();
+        private static void DisableNavigation(Exception ex)
+        {
+            if (navigationFailed) return;
+            navigationAtRisk = navigation?.LocalAtRisk == true;
+            failedNavigationBasis = navigation?.ResumeHash;
+            navigationFailed = true;
+            navigation = null;
+            connection?.Send(new { type = "nav_leave" });
+            Log.FileOnly("Navigation synchronization suspended: " + ex.GetBaseException().Message);
+            Log.Write("导航网格：暂停同步，请保留本地地图");
+        }
         internal static string MaterialProgress => !IsActive ? "物件材质：未连接" : materialFailed ? "物件材质：暂不可用" :
             materialSync == null ? "物件材质：准备中" : materialSync.Progress;
-        internal static bool DepartureSyncPending => paint != null && paint.DepartureSyncPending;
+        internal static bool DepartureSyncPending => paint?.DepartureSyncPending == true || heights?.DepartureSyncPending == true;
         internal static bool HasPendingIncoming => connection != null && (connection.HasPendingMessages || MaterialBusy);
         internal static void RequestDepartureSync()
         {
@@ -161,10 +187,18 @@ namespace ForgeLink.Editor
             elapsed = Math.Max(elapsed, 0.2f);
             // There is nobody to exchange a new terrain round with after the
             // last collaborator leaves. Finish any round already in flight.
-            if (HasJoinedGuests) paint?.RequestDepartureSync();
+            if (HasJoinedGuests) { paint?.RequestDepartureSync(); heights?.RequestDepartureSync(); }
         }
         internal static bool PaintReady => paint != null && paint.IsReady;
         internal static int PaintCompletedRounds => paint?.CompletedRounds ?? 0;
+        internal static bool HeightReady => heights?.IsReady == true;
+        internal static int HeightCompletedRounds => heights?.CompletedRounds ?? 0;
+        internal static string TerrainProgress => !ready ? "地表材质和地形高度同步准备中。" :
+            !terrainExpected ? "当前场景没有地形。" :
+            (paint == null ? "地表材质：暂不可用" : !paint.IsReady ? "地表材质：准备中" :
+                paint.HasPending ? "地表材质：有未同步的修改" : "地表材质：约每秒同步一次") + "\n" +
+            (heights == null ? "地形高度：暂不可用" : !heights.IsReady ? "地形高度：准备中" :
+                heights.HasPending ? "地形高度：有未同步的修改" : "地形高度：约每秒同步一次");
         public static Action<bool> OnStopped { get; set; }
 
         public static void Toggle()
@@ -247,17 +281,19 @@ namespace ForgeLink.Editor
 
         public static void Stop(string reason) => StopCore(reason, false);
         internal static void TransportLost(string reason) => StopCore(reason, true);
-        private static void StopCore(string reason, bool transportLost)
+        private static void StopCore(string reason, bool transportLost, bool confirmedGuestExit = false)
         {
             if (connection == null) return;
             DepartureCheckpoint.Reset();
-            bool fullySynced = false;
-            if (!sessionOwner && ready && finalSyncRequested && finalBarrierDone && !connection.Closed)
+            bool fullySynced = confirmedGuestExit && !transportLost && !sessionOwner && ready &&
+                finalSyncRequested && finalBarrierDone && !connection.Closed && finalBarrierGeneration == objectGeneration;
+            if (!fullySynced && !sessionOwner && ready && finalSyncRequested && finalBarrierDone && !connection.Closed)
                 try { fullySynced = TryCompleteFinalSync(); } catch { }
-            CancelFinalSync();
+            ResetFinalSync(false);
             var activeScene = MBEditor._editorScene;
             bool sceneStillOpen = activeScene != null && activeScene.Pointer != UIntPtr.Zero && activeScene.Pointer == scenePointer;
             var paintResume = sceneStillOpen && !sessionOwner ? paint?.GuestResume() : null;
+            var heightResume = sceneStillOpen && !sessionOwner ? heights?.GuestResume() : null;
             var materialResume = sceneStillOpen && !sessionOwner ? materialSync?.ExportResume() : null;
             Dictionary<string, ResumeChange> changes = null;
             bool recoveryPinned = false;
@@ -280,13 +316,17 @@ namespace ForgeLink.Editor
                 resume = new ResumeRecord { ScenePointer = scenePointer, KeyHash = connectionKeyHash, RoomScene = roomScene,
                     LocalScene = localSceneName, Module = localMapModule, HostId = sessionHostId,
                     RecoveryPinned = recoveryPinned,
-                    Paint = paintResume ?? activeResume?.Paint, Materials = materialResume ?? activeResume?.Materials, Filtered = filteredEntities.ToArray(),
+                    Paint = paintResume ?? activeResume?.Paint, Heights = heightResume ?? activeResume?.Heights,
+                    NavigationHash = navigation?.ResumeHash ?? failedNavigationBasis ?? activeResume?.NavigationHash,
+                    Materials = materialResume ?? activeResume?.Materials, Filtered = filteredEntities.ToArray(),
                     Identities = new Dictionary<UIntPtr, string>(objectIds), Changes = changes ?? activeResume?.Changes };
             }
             else if (!sceneStillOpen && resume != null && resume.ScenePointer == scenePointer) resume = null;
             bool canRetry = transportLost && !sessionOwner && sceneStillOpen &&
                 (ready ? recoveryPinned && changes != null : activeResume != null && activeResume.RecoveryPinned);
             paint?.Dispose(); paint = null;
+            heights?.Dispose(); heights = null;
+            navigation = null; navigationFailed = navigationAtRisk = false; failedNavigationBasis = null;
             materialSync = null; materialFailed = false; materialLimitReported = false; delayedMaterialBarriers.Clear();
             connection.Dispose(); connection = null;
             placements?.Dispose(); placements = null;
@@ -300,7 +340,7 @@ namespace ForgeLink.Editor
             filteredEntities.Clear(); localManagedScripts = null; localMeshes.Clear();
             baseline.Clear(); connectionObjects.Clear(); objectIds.Clear(); objectPointers.Clear(); freshlyOpenedDownload = false;
             scene = null; scenePointer = UIntPtr.Zero; roomScene = null; localSceneName = null; localMapModule = null;
-            ready = false; selectedId = null; lastPresence = null; elapsed = 0;
+            ready = false; terrainExpected = false; selectedId = null; lastPresence = null; elapsed = 0;
             activeResume = null; connectionKeyHash = null; sessionOwner = false; sessionHostId = 0; recoveryReplayEnabled = false;
             GuestRecoveryReplay.Reset();
             objectGeneration = 0;
@@ -330,15 +370,20 @@ namespace ForgeLink.Editor
             CancelFinalSync();
             finalSyncRequested = true;
             paint?.RequestFinalSync();
+            heights?.RequestFinalSync();
+            navigation?.RequestFinalSync();
             materialSync?.BeginFinal();
         }
         public static bool TryCompleteFinalSync()
         {
             if (!finalSyncRequested || connection == null || !ready || scene == null || connection.HasPendingMessages) return false;
+            if (navigationAtRisk || navigation?.Settled == false) return false;
             // Local edits remain in the host scene. With no remote peer, do
             // not require a terrain round or a full material scan to close.
             if (HostAlone) return !PaintBusy && !MaterialBusy;
             if (paint != null) { if (!paint.TryCompleteFinalSync()) return false; }
+            else if (scene.ContainsTerrain) return false;
+            if (heights != null) { if (!heights.TryCompleteFinalSync()) return false; }
             else if (scene.ContainsTerrain) return false;
             var all = new List<GameEntity>(); scene.GetEntities(ref all); var live = Scan(all);
             if (materialFailed || (materialSync != null && !materialSync.IsSettled(all))) return false;
@@ -365,13 +410,29 @@ namespace ForgeLink.Editor
             { finalBarrierId = null; finalBarrierDone = false; return false; }
             return true;
         }
-        public static void CancelFinalSync()
+        // The last scene scan may take long enough for more packets to arrive.
+        // Drain those on the next editor tick. Once a guest is confirmed, stop
+        // in this same call without a second scan that could race a new packet.
+        // The host remains active until the native save has been requested.
+        internal static bool TryCompleteRoomDisconnect()
+        {
+            if (!TryCompleteFinalSync()) return false;
+            if (sessionOwner) return true;
+            if (connection == null || connection.Closed || connection.HasPendingMessages) return false;
+            StopCore("已断开连接", false, true);
+            return true;
+        }
+        public static void CancelFinalSync() => ResetFinalSync(true);
+        private static void ResetFinalSync(bool resumeNavigation)
         {
             if (finalBarrierId != null && !finalBarrierDone && connection != null)
                 try { connection.Send(new { type = "sync_barrier_cancel", requestId = finalBarrierId }); } catch { }
             finalBarrierId = null; finalBarrierDone = false;
             finalSyncRequested = false;
             paint?.CancelFinalSync();
+            heights?.CancelFinalSync();
+            if (resumeNavigation)
+                try { navigation?.CancelFinalSync(); } catch (Exception ex) { DisableNavigation(ex); }
             materialSync?.CancelFinal();
         }
         private static string HashKey(string key)
@@ -549,13 +610,11 @@ namespace ForgeLink.Editor
             if (connection != null && connection.Closed) return; // Drain the remaining batch next tick.
             if (connection == null || !ready) return;
             bool hostAlone = HostAlone;
-            if (paint != null)
-            {
-                // Still pump an existing exchange and apply queued data; do
-                // not start new rounds while nobody is connected or joining.
-                try { paint.Tick(DepartureCheckpoint.IsPending || hostAlone, DisconnectSave.IsWriteInProgress || hostAlone); }
-                catch (Exception ex) { DisablePaint("地表同步暂不可用：" + ex.Message); }
-            }
+            // Finish queued writes even when the last collaborator has left.
+            TickTerrain(paint, false, hostAlone);
+            TickTerrain(heights, true, hostAlone);
+            try { navigation?.Tick(); }
+            catch (Exception ex) { DisableNavigation(ex); }
             if (!hostAlone)
             {
                 cameraElapsed += Math.Max(0, dt);
@@ -645,6 +704,12 @@ namespace ForgeLink.Editor
             if (type == "snapshot") { ApplySnapshot(m); return; }
             if (!ready) { Stop("Unexpected room message before snapshot"); return; }
             if (type == "roster") { ApplyRoster(m); return; }
+            if (type != null && type.StartsWith("nav_", StringComparison.Ordinal))
+            {
+                try { navigation?.Handle(m); }
+                catch (Exception ex) { DisableNavigation(ex); }
+                return;
+            }
             if (type == "material_rejected")
             {
                 materialSync?.Reject((string)m["requestId"]);
@@ -663,12 +728,14 @@ namespace ForgeLink.Editor
             }
             if (type != null && type.StartsWith("terrain_", StringComparison.Ordinal))
             {
+                bool height = (bool?)m["height"] == true;
+                var channel = height ? heights : paint;
                 try
                 {
-                    if (paint != null) paint.Handle(m);
+                    if (channel != null) channel.Handle(m);
                     else CancelPaintRequest(m);
                 }
-                catch (Exception ex) { DisablePaint("地表同步暂不可用：" + ex.Message); CancelPaintRequest(m); }
+                catch (Exception ex) { DisableTerrain(height, ex); CancelPaintRequest(m); }
                 return;
             }
             if (type == "camera") { SetCamera(m); return; }
@@ -981,12 +1048,26 @@ namespace ForgeLink.Editor
             }
             catch (Exception ex) { DisableMaterials("物件材质同步暂不可用：" + ex.Message); }
             Send(new { type = "peer_ready" });
+            navigation = EditorNavigation.Create(scene, sessionOwner, localPeerId, connection, activeResume?.NavigationHash);
+            if (finalSyncRequested) navigation?.RequestFinalSync();
             if (sessionOwner) activeResume = null;
             recoveryReplayEnabled = !sessionOwner && activeResume == null &&
                 TemporaryMaps.IsOwnedTemporaryScene(localMapModule, localSceneName, roomScene);
             if (recoveryReplayEnabled)
                 try { GuestRecoveryReplay.Start(localMapModule, localSceneName, roomScene, sessionHostId, TryReplayRecovery); }
                 catch (Exception ex) { Log.FileOnly("无法启动恢复任务，临时地图继续保留：" + ex.Message); }
+            // The native scene is only queried on the editor tick. The room
+            // window can read the cached state even while a scene unloads.
+            terrainExpected = scene.ContainsTerrain;
+            if (terrainExpected)
+            {
+                paint = StartTerrain(false);
+                heights = StartTerrain(true);
+            }
+        }
+
+        private static PaintSessionRuntime StartTerrain(bool height)
+        {
             try
             {
                 if (!AutoBackup.TryResolve(scene.GetName(), scene.GetModulePath(), out var moduleDirectory, out _))
@@ -994,22 +1075,37 @@ namespace ForgeLink.Editor
                 string name = scene.GetName();
                 string sceneFile = System.IO.Path.Combine(moduleDirectory, "SceneObj", name, "scene.xscene");
                 string terrainFile = System.IO.Path.Combine(moduleDirectory, "SceneEditData", name, "terrain_ed.bin");
-                var adapter = new EditorPaintScene(() => MBEditor._editorScene, sceneFile);
+                var adapter = new EditorPaintScene(() => MBEditor._editorScene, sceneFile, height);
                 var cache = new SavedPaintBaselines(sceneFile, terrainFile);
-                paint = new PaintSessionRuntime(owner.Value, localPeerId, adapter, cache,
-                    value => connection != null && connection.Send(value), PaintStatus, true, activeResume?.Paint);
-                if (finalSyncRequested) paint.RequestFinalSync();
+                var channel = new PaintSessionRuntime(sessionOwner, localPeerId, adapter, cache,
+                    value => connection != null && connection.Send(value), PaintStatus, true,
+                    height ? activeResume?.Heights : activeResume?.Paint, height);
+                if (finalSyncRequested) channel.RequestFinalSync();
+                return channel;
             }
-            catch (Exception ex) { DisablePaint("地表同步暂不可用：" + ex.Message); }
+            catch (Exception ex) { DisableTerrain(height, ex); return null; }
+        }
+        private static void TickTerrain(PaintSessionRuntime channel, bool height, bool hostAlone)
+        {
+            if (channel == null) return;
+            bool saving = sessionOwner && AutoBackup.IsSaving;
+            bool yieldToSave = sessionOwner && AutoBackup.WaitingForTerrain;
+            try { channel.Tick(DepartureCheckpoint.IsPending || hostAlone || yieldToSave || saving,
+                DisconnectSave.IsWriteInProgress || hostAlone || saving); }
+            catch (Exception ex) { DisableTerrain(height, ex); }
         }
 
         private static void PaintStatus(string message)
         {
-            if (message == "地表同步完成。") Log.FileOnly(message);
+            if (message == "地表同步完成。" || message == "地形高度同步完成。") Log.FileOnly(message);
             else Log.Write(message);
         }
-        private static void DisablePaint(string message)
-        { paint?.Dispose(); paint = null; Log.Write(message); }
+        private static void DisableTerrain(bool height, Exception ex)
+        {
+            if (height) { heights?.Dispose(); heights = null; }
+            else { paint?.Dispose(); paint = null; }
+            Log.Write((height ? "地形高度同步暂不可用：" : "地表同步暂不可用：") + ex.Message);
+        }
         private static void DisableMaterials(string message)
         { materialSync = null; materialFailed = true; Log.Write(message); }
         private static string MaterialIdentity(UIntPtr pointer)
@@ -1030,7 +1126,8 @@ namespace ForgeLink.Editor
             if ((string)message["type"] != "terrain_request") return;
             string request = (string)message["requestId"], peer = (string)message["fromPeerId"];
             if (Guid.TryParseExact(request, "D", out _) && Guid.TryParseExact(peer, "D", out _))
-                connection?.Send(new { type = "terrain_cancel", requestId = request, targetPeerId = peer });
+                connection?.Send(new { type = "terrain_cancel", requestId = request, targetPeerId = peer,
+                    height = (bool?)message["height"] == true });
         }
 
         private static string[] ReadRequiredScripts(JObject entity)

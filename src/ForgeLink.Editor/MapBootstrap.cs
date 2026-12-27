@@ -231,6 +231,8 @@ namespace ForgeLink.Editor
         {
             if (GuestRecovery.IsPending) throw new InvalidOperationException("正在保存掉线前的临时地图，请等待完成。");
             if (!CanOpenDownloaded) throw new InvalidOperationException("尚未下载地图");
+            // Also cover downloads retained across a restart or an update.
+            MapTransfer.CheckFloraFile(Path.GetDirectoryName(published.SceneFile));
             if (!RegisteredPathMatches(published))
             {
                 RoomUI.Status("地图已下载，但编辑器尚未索引。请保存当前工作并重启编辑器，再打开 ForgeTools 面板继续。");

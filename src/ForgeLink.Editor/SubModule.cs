@@ -132,6 +132,11 @@ namespace ForgeLink.Editor
                 catch (Exception ex) { Log.Write("History tick failed: " + ex.Message); }
                 bool required = Session.IsActive || HostedRoom.IsRunning || SteamRelay.Active || MapBootstrap.RequiresGuard || GuestReconnect.Pending ||
                                 DisconnectSave.IsWriteInProgress || AutoBackup.IsWorking;
+                var access = !Session.IsActive ? NavigationMode.Default :
+                    Session.NavigationEditing ? NavigationMode.Editing :
+                    Session.NavigationAvailable ? NavigationMode.Available : NavigationMode.Locked;
+                NativeToolbarGuard.ConfigureNavigation(access, Session.RequestNavigation, Session.EndNavigation,
+                    NativePaintSurface.IsNavigationToolActive);
                 if (!NativeToolbarGuard.Tick(required, required && !HostedRoom.IsRunning, out var error))
                 {
                     GuestReconnect.Cancel();

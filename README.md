@@ -2,15 +2,18 @@
 
 **ForgeLink-Bannerlord** is the source repository for **ForgeTools**, a Windows extension for the Mount & Blade II: Bannerlord Modding Kit. Build scenes together in Steam rooms, keep rolling backups, and bake PRT lighting on the GPU. AI assistant in development.
 
-**多语言预览版 0.5.69-i18n.2** · 适配 Bannerlord **v1.5.7** 和 Steam Modding Kit **26566104**。用于场景制作，不给战役或联机对战添加玩法。请先在地图副本上试用。
+**地形与导航网格协作测试版 0.5.72** · 适配 Bannerlord **v1.5.7** 和 Steam Modding Kit **26566104**。请先用地图副本试用，所有协作者都要安装同一版本。
 
-[下载 ForgeTools.zip / Download](https://github.com/2142733817a-collab/ForgeLink-Bannerlord/releases/download/v0.5.69-i18n.2/ForgeTools.zip) · [所有版本 / Releases](https://github.com/2142733817a-collab/ForgeLink-Bannerlord/releases) · [English changelog](CHANGELOG.md)
+[上一版 0.5.69-i18n.2 / Previous preview](https://github.com/2142733817a-collab/ForgeLink-Bannerlord/releases/download/v0.5.69-i18n.2/ForgeTools.zip) · [所有版本 / Releases](https://github.com/2142733817a-collab/ForgeLink-Bannerlord/releases) · [English changelog](CHANGELOG.md)
+
+[导航网格同步验证](docs/导航网格同步验证.md) · [地形高度同步验证](docs/地形高度同步验证.md) · [联机操作说明](docs/ForgeLink联机操作说明.md) · [双机测试清单](docs/双机最终测试清单.md)
 
 ## 能做什么
 
 | 编辑任务 | 入口和用途 |
 | --- | --- |
-| [多人制作地图](docs/ForgeLink联机操作说明.md) | 顶部「ForgeTools 连接」通过 Steam 房间码邀请协作者，含房主最多 6 人。可下载房主已保存的地图副本，共享物件的创建、变换、删除和地表材质修改。房主统一存盘。地形高度暂不同步。 |
+| [多人制作地图](docs/ForgeLink联机操作说明.md) | 顶部「ForgeTools 连接」通过 Steam 房间码邀请协作者，含房主最多 6 人。可下载房主已保存的地图副本，共享物件的创建、变换、删除、地表涂刷与地形抬高、压低、平滑。房主统一存盘。 |
+| 静态导航网格 | 房主和加入者都能申请编辑。每次只允许一人操作，其他人的导航按钮置灰。切换工具或点击「结束编辑并同步导航网格」即可交接。 |
 | [自动保存与备份](docs/EditorChinese.zh-CN.md) | 「保存设置」可调整单机保存间隔、空闲等待和备份。联机时由房主管理，正式成员加入后每 5 分钟保存，保留轮换历史。 |
 | [烘焙光照](docs/GPU-baking.zh-CN.md) | 在 PRT Inspector 中选择快速、高质量或增量烘焙。支持边界范围、单层或全部层级、探针提取和上一次烘焙撤销。重开地图应用光照会清空编辑器撤销历史。 |
 | AI 助手 | 开发中。 |
@@ -24,13 +27,17 @@
 
 ## Quick start
 
-Use Bannerlord v1.5.7 and Steam Modding Kit build 26566104 on Windows. Extract the **built** ForgeTools.zip into the game’s Modules directory. Enable ForgeTools and your asset modules, disable legacy ForgeLink and standalone EditorChinese, then open a copy of a saved scene. For co-editing, match versions and assets on every PC. The host saves the map. Test Steam connectivity and synchronization before working on production scenes. Height edits are local. AI assistant in development.
+Use Bannerlord v1.5.7 and Steam Modding Kit build 26566104 on Windows. Extract the **built** ForgeTools.zip into the game’s Modules directory. Enable ForgeTools and your asset modules, disable legacy ForgeLink and standalone EditorChinese, then open a copy of a saved scene. For co-editing, match versions and assets on every PC. The host saves the map. Test Steam connectivity and synchronization before working on production scenes. Terrain raising, lowering, smoothing and surface painting sync automatically after you release the brush. AI assistant in development.
 
 ## 界面语言 / Language
 
 打开顶部「保存设置」，在第一个下拉框选择语言，点「确定」，完全退出并重启编辑器。取消或按 Esc 会放弃选择。默认 Auto 跟随 Windows 显示语言，未支持的语言使用英语。协作者可选择不同语言。
 
 Choose a language from the first list in the autosave dialog, confirm with OK and restart the editor. Auto follows your Windows display language and falls back to English. A language change does not alter scene assets or require other players to switch.
+
+下方联机截图来自旧版，供识别界面位置。0.5.72 的连接面板会分别显示地形高度、地表材质和导航网格状态。
+
+Room screenshots show an earlier release. In 0.5.72 any member can request the static navmesh tool. Other members see disabled controls until the editor switches tools and the host confirms the last change.
 
 | Language | Menu | Code | Screenshots |
 | --- | --- | --- | --- |
@@ -84,6 +91,8 @@ dotnet build tests/ForgeLink.SoloSaveTests -c Release
 ./scripts/run-hidden-qt-tests.ps1 -BannerlordDir $game -LanguageModule 'work/gpu-release/ID/extracted/ForgeTools'
 dotnet build tests/ForgeLink.NativeMenuTests -c Release
 ./scripts/run-hidden-qt-tests.ps1 -BannerlordDir $game
+dotnet build src/ForgeLink.Room -c Release
+dotnet run --project tests/ForgeLink.NavigationTests -c Release -- src/ForgeLink.Room/bin/Release/net8.0/ForgeLink.Room.dll
 ./scripts/test-install-editor.ps1 -PackageDirectory 'work/gpu-release/ID/extracted/ForgeTools'
 dotnet run --project tests/ForgeLink.HistoryTests -c Release
 dotnet run --project tests/ForgeLink.AutoBackupTests -c Release

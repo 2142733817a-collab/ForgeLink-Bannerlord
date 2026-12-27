@@ -8,6 +8,8 @@
     <Reference Include="System.Drawing" />
     <Compile Include="../ForgeLink.Protocol/TerrainDelta.cs" Link="TerrainDelta.cs" />
     <Compile Include="../ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../ForgeLink.Protocol/NavigationMeshData.cs" Link="NavigationMeshData.cs" />
+    <Compile Include="../ForgeLink.Editor/NativeNavigationMesh.cs" Link="NativeNavigationMesh.cs" />
     <Compile Include="../ForgeLink.Protocol/TerrainTransfer.cs" Link="TerrainTransfer.cs" />
     <Compile Include="../ForgeLink.Protocol/TerrainPaintMerge.cs" Link="TerrainPaintMerge.cs" />
     <Compile Include="../ForgeLink.Protocol/TerrainPaintTransfer.cs" Link="TerrainPaintTransfer.cs" />
@@ -16,6 +18,7 @@
     <Compile Include="../ForgeLink.Protocol/TerrainPaintSchema.cs" Link="TerrainPaintSchema.cs" />
     <Compile Include="../ForgeLink.Protocol/TerrainPaintSaved.cs" Link="TerrainPaintSaved.cs" />
     <Compile Include="../ForgeLink.Editor/NativePaintSurface.cs" Link="NativePaintSurface.cs" />
+    <Compile Include="../ForgeLink.Editor/NativePaintSurface.Heights.cs" Link="NativePaintSurface.Heights.cs" />
     <Compile Include="../ForgeLink.Editor/EditorPaintScene.cs" Link="EditorPaintScene.cs" />
     <Compile Include="../ForgeLink.Editor/SavedPaintBaselines.cs" Link="SavedPaintBaselines.cs" />
     <Compile Include="../ForgeLink.Editor/PaintSessionRuntime.cs" Link="PaintSessionRuntime.cs" />

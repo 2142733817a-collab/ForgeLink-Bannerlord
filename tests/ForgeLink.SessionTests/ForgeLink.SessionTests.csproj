@@ -3,6 +3,9 @@
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <Compile Include="../../src/ForgeLink.Editor/Network.cs" Link="Network.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/NavigationSynchronizer.cs" Link="NavigationSynchronizer.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/NavigationMeshData.cs" Link="NavigationMeshData.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/NavigationTransfer.cs" Link="NavigationTransfer.cs" />
     <Compile Include="../../src/ForgeLink.Editor/SteamRoomCode.cs" Link="SteamRoomCode.cs" />
     <Compile Include="../../src/ForgeLink.Editor/GuestReconnect.cs" Link="GuestReconnect.cs" />
     <Compile Include="../../src/ForgeLink.Editor/Session.cs" Link="Session.cs" />

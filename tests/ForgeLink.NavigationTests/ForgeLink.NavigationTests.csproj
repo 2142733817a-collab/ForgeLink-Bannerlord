@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Compile Include="../../src/ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/NavigationMeshData.cs" Link="NavigationMeshData.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/NavigationTransfer.cs" Link="NavigationTransfer.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/NavigationSynchronizer.cs" Link="NavigationSynchronizer.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/Network.cs" Link="Network.cs" />
+  </ItemGroup>
+</Project>

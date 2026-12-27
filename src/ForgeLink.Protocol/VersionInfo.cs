@@ -4,7 +4,7 @@ namespace ForgeLink.Protocol
     internal static class VersionInfo
     {
         public const int Protocol = 2;
-        public const string ModVersion = "0.5.69";
+        public const string ModVersion = "0.5.72";
         public const string GameVersion = "v1.5.7";
         public const string SteamKitBuild = "26566104";
     }

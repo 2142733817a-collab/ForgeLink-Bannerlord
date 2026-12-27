@@ -10,7 +10,7 @@ namespace ForgeLink.Editor
 {
     // Toolbar widgets share an objectName, so identify them by the editor's own
     // ordered layout file, and verify the live toolbar matches before changing it.
-    internal static class NativeToolbarGuard
+    internal static partial class NativeToolbarGuard
     {
         private const string SaveButton = "save_scene_button";
         private const string NavigationButton = "navigation_mesh_mode_button";
@@ -56,7 +56,14 @@ namespace ForgeLink.Editor
 
         public static bool TryLock(bool restrictSave, out string error)
         {
-            try { Update(NativeMenu.EditorWindow(), LayoutPath, true, restrictSave); lastRestrictSave = restrictSave; nextCheck = Stopwatch.GetTimestamp() + Stopwatch.Frequency; error = null; return true; }
+            try
+            {
+                Update(NativeMenu.EditorWindow(), LayoutPath, true, restrictSave);
+                lastRestrictSave = restrictSave;
+                nextCheck = Stopwatch.GetTimestamp() + Stopwatch.Frequency / (navigationMode == NavigationMode.Default ? 1 : 10);
+                error = null;
+                return true;
+            }
             catch (Exception ex) { error = ex.Message; return false; }
         }
 
@@ -69,7 +76,8 @@ namespace ForgeLink.Editor
 
         public static void Release()
         {
-            if (DisabledByUs.Count == 0 && disabledNavigationAction == IntPtr.Zero) { guestNavigationWidget = IntPtr.Zero; return; }
+            ConfigureNavigation(NavigationMode.Default, null, null);
+            if (DisabledByUs.Count == 0 && disabledNavigationAction == IntPtr.Zero && !requestVisible) { guestNavigationWidget = IntPtr.Zero; return; }
             if (Stopwatch.GetTimestamp() < nextReleaseAttempt) return;
             IntPtr root = IntPtr.Zero;
             try
@@ -95,6 +103,7 @@ namespace ForgeLink.Editor
                         RestorePresent(root);
                         DisabledByUs.Clear();
                         disabledNavigationAction = guestNavigationWidget = IntPtr.Zero;
+                        requestVisible = false;
                         nextReleaseAttempt = 0;
                         releaseFailureReported = false;
                         return;
@@ -114,12 +123,14 @@ namespace ForgeLink.Editor
             var targets = new HashSet<IntPtr>(DisabledByUs.Values);
             pending.Enqueue(root);
             bool actionRemaining = disabledNavigationAction != IntPtr.Zero;
-            while (pending.Count != 0 && (targets.Count != 0 || actionRemaining))
+            while (pending.Count != 0 && (targets.Count != 0 || actionRemaining || requestVisible))
             {
                 IntPtr obj = pending.Dequeue();
                 if (obj == IntPtr.Zero || !seen.Add(obj)) continue;
                 if (seen.Count > 20000) throw new InvalidOperationException("Qt 控件树超出支持范围");
                 if (targets.Remove(obj) && Inherits(obj, "QToolButton") && !IsEnabled(obj)) SetEnabled(obj, true);
+                if (requestVisible && Inherits(obj, "QToolButton") && Name(obj) == RequestName)
+                { HideRequest(obj); requestVisible = false; }
                 if (obj == disabledNavigationAction && Inherits(obj, "QAction"))
                 {
                     if (!IsActionEnabled(obj)) SetActionEnabled(obj, true);
@@ -139,10 +150,14 @@ namespace ForgeLink.Editor
                 if (!locked) { DisabledByUs.Clear(); disabledNavigationAction = guestNavigationWidget = IntPtr.Zero; return; }
                 throw new InvalidOperationException("无法定位编辑器窗口");
             }
-            bool includeNavigation = (locked && restrictSave) || DisabledByUs.ContainsKey(NavigationButton) || disabledNavigationAction != IntPtr.Zero;
+            bool blockNavigation = navigationMode == NavigationMode.Default ? restrictSave : navigationMode != NavigationMode.Editing;
+            bool includeNavigation = (locked && (restrictSave || navigationMode != NavigationMode.Default)) || requestVisible ||
+                DisabledByUs.ContainsKey(NavigationButton) || disabledNavigationAction != IntPtr.Zero;
             var targets = Resolve(root, layoutPath, includeNavigation);
             if (!locked)
             {
+                if (includeNavigation) HideRequest(FindRequest(targets[NavigationButton]));
+                requestVisible = false;
                 RestoreNavigationAction(targets);
                 foreach (var entry in DisabledByUs)
                     if (targets.TryGetValue(entry.Key, out var widget) && widget == entry.Value && !IsEnabled(widget)) SetEnabled(widget, true);
@@ -158,7 +173,7 @@ namespace ForgeLink.Editor
                     if (targets[SaveButton] == previousSave && !IsEnabled(previousSave)) SetEnabled(previousSave, true);
                     DisabledByUs.Remove(SaveButton);
                 }
-                if (!restrictSave)
+                if (!blockNavigation)
                 {
                     RestoreNavigationAction(targets);
                     if (DisabledByUs.TryGetValue(NavigationButton, out var previousNavigation))
@@ -168,7 +183,8 @@ namespace ForgeLink.Editor
                     }
                     guestNavigationWidget = IntPtr.Zero;
                 }
-                else if (guestNavigationWidget != targets[NavigationButton] || IsChecked(targets[NavigationButton]))
+                else if (NavigationActive(targets[NavigationButton]) ||
+                         (navigationMode == NavigationMode.Default && guestNavigationWidget != targets[NavigationButton]))
                 {
                     // Joining while already editing a navmesh must leave that mode.
                     // Click only on transition, then re-resolve the native widgets.
@@ -186,7 +202,7 @@ namespace ForgeLink.Editor
                     DisabledByUs[name] = widget;
                     newlyDisabled.Add(new KeyValuePair<string, IntPtr>(name, widget));
                 }
-                if (restrictSave)
+                if (blockNavigation)
                 {
                     IntPtr navigation = targets[NavigationButton];
                     IntPtr action = DefaultAction(navigation);
@@ -205,6 +221,7 @@ namespace ForgeLink.Editor
                         newlyDisabled.Add(new KeyValuePair<string, IntPtr>(NavigationButton, navigation));
                     }
                 }
+                if (includeNavigation) PollNavigation(targets[NavigationButton]);
             }
             catch
             {

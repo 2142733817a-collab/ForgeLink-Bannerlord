@@ -14,6 +14,10 @@ namespace ForgeLink.Editor
         TerrainPaintSnapshot Capture();
         void Apply(TerrainPaintSnapshot before, TerrainPaintSnapshot proposed);
     }
+    internal interface IIncrementalPaintScene : IPaintSyncScene
+    {
+        TerrainPaintSnapshot CaptureAgainst(TerrainPaintSnapshot baseline);
+    }
     internal sealed class PaintResumeState
     {
         public TerrainPaintSnapshot Current { get; }
@@ -39,12 +43,15 @@ namespace ForgeLink.Editor
         private readonly Dictionary<string, TerrainPaintSnapshot> peerPrevious = new Dictionary<string, TerrainPaintSnapshot>(StringComparer.Ordinal);
         private readonly List<TerrainPaintSnapshot> recentDeparted = new List<TerrainPaintSnapshot>();
         private readonly Queue<string> remaining = new Queue<string>();
+        // Only identifiers, never the terrain data of cancelled pulls. A
+        // cancellation and a frame already in the room queue can cross.
+        private readonly Queue<KeyValuePair<string, string>> retired = new Queue<KeyValuePair<string, string>>();
         private HostState host;
         private GuestState guest;
         private bool waitingPeers;
         private Action pendingWork;
-        private long nextKeepalive;
-        private bool roundHasPending;
+        private long nextKeepalive, waitingSince;
+        private bool roundHasPending, roundSkipped, multipleGuests;
         private bool guestHasPending;
 
         private sealed class Item { public TerrainPaintPatch Patch; public string Kind; }
@@ -74,7 +81,7 @@ namespace ForgeLink.Editor
             public Outgoing Sending;
             public TerrainPaintHostOffer Offer;
             public long ReceivedBytes;
-            public bool GuestDone, FinishSent, BaselineSelected;
+            public bool GuestDone, FinishSent, BaselineSelected, Departed;
         }
         private sealed class GuestState
         {
@@ -110,10 +117,12 @@ namespace ForgeLink.Editor
         public int CompletedRounds { get; private set; }
         public bool LastRoundHasPending { get; private set; }
         public PaintResumeState GuestResume() => owner ? null : new PaintResumeState(guestBaseline, guestPrevious);
+        private TerrainPaintSnapshot CaptureAgainst(TerrainPaintSnapshot known) =>
+            scene is IIncrementalPaintScene incremental ? incremental.CaptureAgainst(known) : scene.Capture();
         public bool HasUnsharedChanges()
         {
             if (!scene.CanAccess()) return true;
-            var actual = scene.Capture(); initial.RequireSameLayout(actual);
+            var actual = CaptureAgainst(owner ? initial : guestBaseline); initial.RequireSameLayout(actual);
             string hash = actual.Fingerprint();
             if (!owner) return LastRoundHasPending || hash != guestBaseline.Fingerprint();
             return LastRoundHasPending || peerBaselines.Values.Any(value => value.Fingerprint() != hash);
@@ -122,7 +131,7 @@ namespace ForgeLink.Editor
         {
             if (!owner) throw new InvalidOperationException("只有房主可以发起地表同步。");
             if (Busy) throw new InvalidOperationException("地表同步正在进行。");
-            remaining.Clear(); waitingPeers = true; roundHasPending = false;
+            remaining.Clear(); waitingPeers = true; roundHasPending = roundSkipped = multipleGuests = false;
             try { Send(new { type = "terrain_peers" }); }
             catch { waitingPeers = false; throw; }
         }
@@ -130,9 +139,22 @@ namespace ForgeLink.Editor
         {
             try
             {
-                if (owner && host != null && Stopwatch.GetTimestamp() >= nextKeepalive)
+                long now = Stopwatch.GetTimestamp();
+                // A guest can hold a brush or modal dialog for minutes. Give
+                // other editors a turn while waiting for the first delta or
+                // the first receipt. Never interrupt an active batch or
+                // pending host-side work. A retry uses the last shared base.
+                if (owner && multipleGuests && host != null && !host.Departed &&
+                    host.Receiving == null && host.Sending == null && pendingWork == null &&
+                    ((!host.GuestDone && host.GuestChanges.Count == 0) || (host.FinishSent && host.GuestReceipt.Count == 0)) &&
+                    now - waitingSince >= 8L * Stopwatch.Frequency)
                 {
-                    nextKeepalive = Stopwatch.GetTimestamp() + 30L * Stopwatch.Frequency;
+                    SkipPeer(null, true);
+                    return;
+                }
+                if (owner && host != null && !host.Departed && now >= nextKeepalive)
+                {
+                    nextKeepalive = now + 30L * Stopwatch.Frequency;
                     Send(new { type = "terrain_keepalive", requestId = host.Request, targetPeerId = host.Peer });
                 }
                 if (pendingWork == null || !scene.CanAccess()) return;
@@ -154,13 +176,30 @@ namespace ForgeLink.Editor
                     if (owner && host != null && request == host.Request &&
                         ((type == "terrain_error" && code == "peer_unavailable") || (type == "terrain_cancelled" && code == "peer_disconnected")))
                     {
-                        RememberDeparted(host.Base); if (host.Previous != null) RememberDeparted(host.Previous);
-                        peerBaselines.Remove(host.Peer); peerPrevious.Remove(host.Peer); host = null; BeginNextPeer(); return true;
+                        // The complete guest batch can be waiting for mouse-up.
+                        // Keep its own request and baseline until it is merged.
+                        // A queued action must never run against the next peer.
+                        if (host.GuestDone && pendingWork != null && host.GuestChanges.Count != 0)
+                            host.Departed = true;
+                        else FinishDepartedPeer();
+                        return true;
+                    }
+                    if (owner && host != null && request == host.Request && type == "terrain_cancelled")
+                    {
+                        SkipPeer("地表同步中断：" + (code ?? "unknown"), false);
+                        return true;
                     }
                     if (Busy) Abort("地表同步中断：" + ((string)message["code"] ?? "unknown"), type == "terrain_cancelled" ? request : null);
                     return true;
                 }
                 if (type == "terrain_peers") { ReceivePeers(message); return true; }
+                if (owner && retired.Count != 0)
+                {
+                    string request = (string)message["requestId"];
+                    string peer = (string)message[type == "terrain_request_started" ? "peerId" : "fromPeerId"];
+                    foreach (var pull in retired)
+                        if (pull.Key == request && pull.Value == peer) return true;
+                }
                 if (type == "terrain_request_started") { ReceiveStarted(message); return true; }
                 if (type == "terrain_request") { ReceiveRequest(message); return true; }
                 if (type == "terrain_baseline_offer") { ReceiveBaselineOffer(message); return true; }
@@ -177,7 +216,7 @@ namespace ForgeLink.Editor
             }
             catch (Exception ex) { Abort("地表同步失败：" + ex.Message); return true; }
         }
-        public void Close() { Abort(null); peerBaselines.Clear(); peerPrevious.Clear(); recentDeparted.Clear(); guestPrevious = null; }
+        public void Close() { Abort(null); peerBaselines.Clear(); peerPrevious.Clear(); recentDeparted.Clear(); retired.Clear(); guestPrevious = null; }
         private void ReceivePeers(JObject message)
         {
             if (!owner || !waitingPeers || !(message["peers"] is JArray peers) || peers.Count > 5)
@@ -195,6 +234,7 @@ namespace ForgeLink.Editor
                 RememberDeparted(peerBaselines[departed]);
                 peerBaselines.Remove(departed); peerPrevious.Remove(departed);
             }
+            multipleGuests = unique.Count > 1;
             waitingPeers = false; BeginNextPeer();
         }
         private void RememberDeparted(TerrainPaintSnapshot baseline)
@@ -204,20 +244,44 @@ namespace ForgeLink.Editor
             recentDeparted.Add(baseline);
             while (recentDeparted.Count > 12) recentDeparted.RemoveAt(0);
         }
+        private void RetireHostRequest()
+        {
+            retired.Enqueue(new KeyValuePair<string, string>(host.Request, host.Peer));
+            while (retired.Count > 12) retired.Dequeue();
+        }
+        private void FinishDepartedPeer()
+        {
+            RetireHostRequest();
+            if (host.Previous != null) RememberDeparted(host.Previous);
+            RememberDeparted(host.Base);
+            peerBaselines.Remove(host.Peer); peerPrevious.Remove(host.Peer);
+            pendingWork = null; host = null; BeginNextPeer();
+        }
+        private void SkipPeer(string message, bool cancel)
+        {
+            if (cancel) Send(new { type = "terrain_cancel", requestId = host.Request, targetPeerId = host.Peer });
+            RetireHostRequest();
+            roundHasPending = roundSkipped = true;
+            pendingWork = null; host = null;
+            if (!string.IsNullOrEmpty(message)) status(message);
+            BeginNextPeer();
+        }
         private void BeginNextPeer()
         {
             if (remaining.Count == 0)
             {
                 CompletedRounds++;
                 LastRoundHasPending = roundHasPending;
-                status(!roundHasPending ? "地表同步完成。" : "地表同步完成；部分采样存在冲突或后续修改，双方内容已保留。");
+                status(roundSkipped ? "部分协作者的地表尚未同步，下一轮会重试。" :
+                    !roundHasPending ? "地表同步完成。" : "地表同步完成；部分采样存在冲突或后续修改，双方内容已保留。");
                 return;
             }
             string peer = remaining.Dequeue();
             if (!peerBaselines.TryGetValue(peer, out var baseline)) peerBaselines.Add(peer, baseline = initial);
             peerPrevious.TryGetValue(peer, out var previous);
             host = new HostState { Peer = peer, Request = Guid.NewGuid().ToString("D"), Base = baseline, Previous = previous };
-            nextKeepalive = Stopwatch.GetTimestamp() + 30L * Stopwatch.Frequency;
+            waitingSince = Stopwatch.GetTimestamp();
+            nextKeepalive = waitingSince + 30L * Stopwatch.Frequency;
             Send(new { type = "terrain_request", requestId = host.Request, targetPeerId = peer, sha256 = baseline.Fingerprint(),
                 previousSha256 = previous?.Fingerprint() });
         }
@@ -225,6 +289,7 @@ namespace ForgeLink.Editor
         {
             if (!owner || host == null || Id(message, "requestId") != host.Request || Id(message, "peerId") != host.Peer)
                 throw new InvalidDataException("地表请求确认不匹配。");
+            waitingSince = Stopwatch.GetTimestamp();
         }
         private void ReceiveRequest(JObject message)
         {
@@ -262,11 +327,12 @@ namespace ForgeLink.Editor
             if (match == null && previous != null) { match = FindKnownBaseline(previous); if (match != null) hash = previous; }
             if (match == null || match.Fingerprint() != hash)
             {
-                Abort("找不到与协作者地图一致的地表基线；双方修改已保留。");
+                SkipPeer("找不到与协作者地图一致的地表基线；双方修改已保留。", true);
                 return;
             }
             initial.RequireSameLayout(match);
             current.Base = match; peerBaselines[current.Peer] = match;
+            waitingSince = Stopwatch.GetTimestamp();
             Send(new { type = "terrain_baseline_use", requestId = current.Request, targetPeerId = current.Peer, sha256 = hash });
         }
         private TerrainPaintSnapshot FindKnownBaseline(string hash)
@@ -304,11 +370,12 @@ namespace ForgeLink.Editor
                 peerBaselines[current.Peer] = current.Base = current.Previous;
             else throw new InvalidDataException("协作者选择了未提供的地表基线。");
             current.BaselineSelected = true;
+            waitingSince = Stopwatch.GetTimestamp();
         }
         private void CaptureGuest()
         {
             if (guest == null) throw new InvalidOperationException("地表客方状态已失效。");
-            TerrainPaintSnapshot current = scene.Capture(); guest.Base.RequireSameLayout(current);
+            TerrainPaintSnapshot current = CaptureAgainst(guest.Base); guest.Base.RequireSameLayout(current);
             guest.Sent = TerrainPaintPatchSet.Difference(guest.Base, current);
             guest.Sending = CreateOutgoing(guest.Request, guest.Peer, guest.Sent, "paint_delta", 1);
             BeginNextTransfer(guest.Sending);
@@ -427,13 +494,20 @@ namespace ForgeLink.Editor
         {
             var current = host ?? throw new InvalidOperationException("地表房主状态已失效。");
             var incoming = new TerrainPaintPatchSet(current.GuestChanges);
-            var before = scene.Capture(); current.Base.RequireSameLayout(before);
+            var before = CaptureAgainst(current.Base); current.Base.RequireSameLayout(before);
             var preparation = TerrainPaintTransaction.PrepareHost(current.Base, before, incoming);
             if (preparation.Applied != 0) scene.Apply(before, preparation.ProposedHost);
-            var actual = preparation.Applied != 0 ? scene.Capture() : before;
+            var actual = preparation.Applied != 0 ? CaptureAgainst(preparation.ProposedHost) : before;
             current.Offer = preparation.ConfirmHostActual(actual);
             if (preparation.Conflicts != 0 || incoming.Items.Sum(p => p.Count) != current.Offer.ConfirmedGuest.Items.Sum(p => p.Count))
                 roundHasPending = true;
+            if (current.Departed)
+            {
+                // Do not invent an acknowledgement for an offline editor.
+                // Its last shared baseline is still needed if it reconnects.
+                FinishDepartedPeer();
+                return;
+            }
             var items = new Queue<Item>();
             foreach (var patch in current.Offer.ConfirmedGuest.Items) items.Enqueue(new Item { Patch = patch, Kind = "paint_ack" });
             foreach (var patch in current.Offer.HostChanges.Items) items.Enqueue(new Item { Patch = patch, Kind = "paint_delta" });
@@ -451,11 +525,11 @@ namespace ForgeLink.Editor
         private void ApplyHostChanges()
         {
             var current = guest ?? throw new InvalidOperationException("地表客方状态已失效。");
-            var before = scene.Capture(); current.Base.RequireSameLayout(before);
+            var before = CaptureAgainst(current.Base); current.Base.RequireSameLayout(before);
             var preparation = TerrainPaintTransaction.PrepareGuest(current.Base, before, current.Sent,
                 new TerrainPaintPatchSet(current.Confirmed), new TerrainPaintPatchSet(current.HostChanges));
             if (preparation.Applied != 0) scene.Apply(before, preparation.ProposedGuest);
-            var actual = preparation.Applied != 0 ? scene.Capture() : before;
+            var actual = preparation.Applied != 0 ? CaptureAgainst(preparation.ProposedGuest) : before;
             current.Receipt = preparation.ConfirmGuestActual(actual);
             guestHasPending = preparation.Conflicts != 0 ||
                 current.Sent.Items.Sum(p => p.Count) != current.Confirmed.Sum(p => p.Count) ||
@@ -495,6 +569,7 @@ namespace ForgeLink.Editor
                 else if (outgoing.Completion == 2)
                 {
                     var current = RequireHost(outgoing.Request, outgoing.Peer); current.FinishSent = true; current.Sending = null;
+                    waitingSince = Stopwatch.GetTimestamp();
                     Send(new { type = "terrain_finish", requestId = outgoing.Request, targetPeerId = outgoing.Peer });
                 }
                 else if (outgoing.Completion == 3)
@@ -526,6 +601,7 @@ namespace ForgeLink.Editor
         private void Send(object value) { if (!send(value)) throw new IOException("房间发送队列不可用。"); }
         private void Abort(string message, string cancelled = null)
         {
+            if (host != null) RetireHostRequest();
             if (host != null && host.Request != cancelled) { try { send(new { type = "terrain_cancel", requestId = host.Request, targetPeerId = host.Peer }); } catch { } }
             if (guest != null && guest.Request != cancelled) { try { send(new { type = "terrain_cancel", requestId = guest.Request, targetPeerId = guest.Peer }); } catch { } }
             remaining.Clear(); host = null; guest = null; waitingPeers = false; pendingWork = null;

@@ -45,6 +45,7 @@ namespace ForgeLink.TerrainEditorTrial
         private AiFlattenTrialDriver aiFlattenProbe;
         private AiPlacedFloraTrialDriver aiPlacedFloraProbe;
         private AiFreshTerrainTrialDriver aiFreshTerrainProbe;
+        private LanSurfaceTrial lanSurface;
         private bool freshBlankScene;
         private float[] coordinatorExpected;
         private MultiNodeTrialDriver multiNodeDriver;
@@ -791,18 +792,43 @@ namespace ForgeLink.TerrainEditorTrial
             if (stage == 215)
             {
                 if (TrialScene() == null) { Pause(500); return; }
-                aiFreshTerrainProbe = new AiFreshTerrainTrialDriver(root, Write);
+                if (File.Exists(Path.Combine(root, "lan-surface-trial"))) lanSurface = new LanSurfaceTrial(root, Write);
+                else aiFreshTerrainProbe = new AiFreshTerrainTrialDriver(root, Write);
+                StartFreshTick();
+                Write("newly generated empty test map is active"); stage = 210; Pause(250); return;
+            }
+            if (stage == 216)
+            {
+                if (editorTickFailure != null) throw new InvalidOperationException("LAN initial save failed: " + editorTickFailure);
+                if (!editorTickVerified) { Pause(250); return; }
+                StartFreshTick(); stage = 210; Pause(250); return;
+            }
+            void StartFreshTick()
+            {
+                editorTickVerified = false;
                 TrialEditorTick.Probe = () =>
                 {
-                    try { if (aiFreshTerrainProbe.Tick(TrialScene())) { TrialEditorTick.Probe = null; editorTickVerified = true; } }
+                    try { if (lanSurface != null ? lanSurface.Tick(TrialScene()) : aiFreshTerrainProbe.Tick(TrialScene())) { TrialEditorTick.Probe = null; editorTickVerified = true; } }
                     catch (Exception ex) { TrialEditorTick.Probe = null; editorTickFailure = ex.ToString(); }
                 };
-                Write("newly generated empty test map is active"); stage = 210; Pause(250); return;
             }
             if (stage == 210)
             {
                 if (editorTickFailure != null) throw new InvalidOperationException("Fresh terrain probe failed: " + editorTickFailure);
                 if (!editorTickVerified) { Pause(250); return; }
+                if (lanSurface != null && lanSurface.SteamRoom && lanSurface.SteamDone)
+                {
+                    if (lanSurface.SteamCheck || lanSurface.SteamGuest)
+                    {
+                        Write(lanSurface.SteamCheck ? "PASS: Steam host ready and closed" : "PASS: Steam guest verified live terrain and disconnected");
+                        enabled = false;
+                        return;
+                    }
+                    // Validate the actual host departure checkpoint. An extra manual save
+                    // could mask an unsuccessful checkpoint and invalidate the test.
+                    if (!lanSurface.Finishing || TrialScene() == null) throw new InvalidOperationException("No Steam checkpoint to verify.");
+                    stage = 211; Pause(500); return;
+                }
                 if (File.Exists(Path.Combine(root, "new-blank-save-probe")))
                 {
                     var current = MBEditor._editorScene;
@@ -825,7 +851,33 @@ namespace ForgeLink.TerrainEditorTrial
                 string module = customExists ? Module : "Native";
                 Utilities.PairSceneNameToModuleName(SceneName, module);
                 Write("new test scene saved inside the isolated " + module + " module");
-                if (!MBTestRun.OpenScene(SceneName)) throw new InvalidOperationException("Could not reopen the same newly created test scene.");
+                if (lanSurface != null)
+                {
+                    // Adopt the saved baseline without re-opening, as an editor
+                    // user can host immediately after creating and saving a map.
+                    if (!lanSurface.Finishing) { stage = 213; Pause(250); return; }
+                    editorTickVerified = false;
+                    TrialEditorTick.Probe = () =>
+                    {
+                        TrialEditorTick.Probe = null;
+                        try
+                        {
+                            lanSurface.VerifySaved(MBEditor._editorScene, false);
+                            Write("LAN reopening the saved trial from the editor tick");
+                            if (!MBTestRun.OpenScene(SceneName)) throw new InvalidOperationException("Editor refused the saved surface trial.");
+                            editorTickVerified = true;
+                        }
+                        catch (Exception ex) { editorTickFailure = ex.ToString(); }
+                    };
+                    stage = 217; Pause(250); return;
+                }
+                stage = 217;
+            }
+            if (stage == 217)
+            {
+                if (editorTickFailure != null) throw new InvalidOperationException("LAN file verification failed: " + editorTickFailure);
+                if (!editorTickVerified) { Pause(250); return; }
+                if (lanSurface == null && !MBTestRun.OpenScene(SceneName)) throw new InvalidOperationException("Could not reopen the same newly created test scene.");
                 Write("requested reopening only the newly created test scene"); stage = 213; Pause(2500); return;
             }
             if (stage == 213)
@@ -839,15 +891,24 @@ namespace ForgeLink.TerrainEditorTrial
                 TrialEditorTick.Probe = () =>
                 {
                     TrialEditorTick.Probe = null;
-                    try { aiFreshTerrainProbe.VerifySaved(MBEditor._editorScene); editorTickVerified = true; }
+                    try {
+                        if (lanSurface != null) lanSurface.VerifySaved(MBEditor._editorScene);
+                        else aiFreshTerrainProbe.VerifySaved(MBEditor._editorScene);
+                        editorTickVerified = true;
+                    }
                     catch (Exception ex) { editorTickFailure = ex.ToString(); }
                 };
-                stage = 214; Pause(250); return;
+                stage = lanSurface != null && !lanSurface.Finishing ? 216 : 214; Pause(250); return;
             }
             if (stage == 214)
             {
                 if (editorTickFailure != null) throw new InvalidOperationException("Fresh-scene reopen probe failed: " + editorTickFailure);
                 if (!editorTickVerified) { Pause(250); return; }
+                if (lanSurface != null)
+                {
+                    Write(lanSurface.SteamRoom ? "PASS: Steam host departure save and reopen" : "PASS: LAN surface save and reopen");
+                    enabled = false; return;
+                }
                 if (File.Exists(Path.Combine(root, "new-blank-flora-ui-save")))
                 {
                     Write("PASS: custom flora kinds, density, repeated brush and unrelated layer survived save and reopen");

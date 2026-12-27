@@ -168,6 +168,105 @@ try
         Assert(peer.Scene.Value(1, 0, 900) == 0.2f && peer.Scene.Value(1, 1, 901) == 0.4f && peer.Scene.Value(1, 2, 902) == 0.6f,
             "edits from all five guests reach all six participants");
     Console.WriteLine("PASS: two-way paint coordinator over real TCP with six participants, later map baseline, conflicts, failures, lost acknowledgement recovery and idle deferral; mock scenes only");
+
+    // Finish sending a stroke, then unplug that guest while the host's brush
+    // is down. Room enumeration order is intentionally unspecified.
+    for (int i = 1; i < peers.Length; i++) peers[i].Scene.Edit(0, 1, 930 + i, 0.37f);
+    host.Scene.Idle = false; host.DoneFrom = null; host.Disconnected = false;
+    host.Messages.Clear(); host.Client.Start();
+    Pump(peers, () => host.DoneFrom != null);
+    int departed = Array.FindIndex(peers, p => p.Id == host.DoneFrom);
+    Assert(departed > 0, "the finished delta belongs to a guest");
+    peers[departed].Connection.Dispose();
+    peers = peers.Where(p => p.Id != host.DoneFrom).ToArray();
+    Pump(peers, () => host.Disconnected);
+    Assert(host.Scene.Value(0, 1, 930 + departed) == 0, "no mutation while the host is editing");
+    host.Scene.Idle = true;
+    Pump(peers, () => !host.Client.Busy);
+    for (int i = 1; i <= 5; i++)
+        Assert(host.Scene.Value(0, 1, 930 + i) == 0.37f,
+            "a disconnect must preserve the fully delivered brush and continue the round: missing " + i + ", departed " + departed);
+    Console.WriteLine("PASS: a fully delivered guest stroke survives a disconnect while the host editor is busy");
+
+    // A client without a usable layer layout declines the host request.
+    // This must not starve clients later in the room's enumeration order.
+    bool declined = false;
+    TestPeer declinedPeer = null;
+    foreach (var p in peers.Skip(1))
+    {
+        p.Decline = () => { if (declined) return false; declined = true; declinedPeer = p; return true; };
+        p.Scene.Edit(0, 1, 950 + Array.IndexOf(peers, p), 0.27f);
+    }
+    host.Client.Start();
+    Pump(peers, () => !host.Client.Busy);
+    Assert(declined && host.Client.LastRoundHasPending &&
+        Enumerable.Range(1, peers.Length - 1).Count(i => host.Scene.Value(0, 1, 950 + i) == 0.27f) == peers.Length - 2,
+        "cancelled guest must not block later guests or cause a false clean round");
+    host.Client.Start(); Pump(peers, () => !host.Client.Busy);
+    Assert(Enumerable.Range(1, peers.Length - 1).All(i => host.Scene.Value(0, 1, 950 + i) == 0.27f),
+        "the skipped guest can participate in the next round");
+    Console.WriteLine("PASS: one unavailable guest cannot starve the rest of the room");
+    // A late frame was already in the host receive queue when it moved
+    // on. Only the cancelled request may be ignored, even across rounds.
+    host.Messages.Clear(); host.LastStarted = null; host.Client.Start();
+    Pump(peers, () => host.LastStarted != null && host.Client.Busy);
+    host.Client.Handle(JObject.FromObject(new { type = "terrain_done", requestId = declinedPeer.DeclinedRequest, fromPeerId = declinedPeer.Id }));
+    Assert(host.Client.Busy && !host.Messages.Any(m => m.Contains("失败")), "a late frame from a skipped pull stopped an unrelated request");
+    Pump(peers, () => peers.All(p => !p.Client.Busy));
+    Console.WriteLine("PASS: stale frames from a skipped request do not interrupt another guest");
+    var incomplete = peers[1];
+    incomplete.Scene.Edit(0, 0, 971, .61f);
+    incomplete.Scene.Edit(1, 0, 972, .62f);
+    incomplete.CancelBeforeDoneOnce = true;
+    host.Client.Start();
+    Pump(peers, () => peers.All(p => !p.Client.Busy));
+    Assert(!incomplete.CancelBeforeDoneOnce && host.Client.LastRoundHasPending &&
+        host.Scene.Value(0, 0, 971) == 0f && host.Scene.Value(1, 0, 972) == 0f,
+        "received nodes cannot be committed before the guest finishes its batch");
+    host.Client.Start();
+    Pump(peers, () => peers.All(p => !p.Client.Busy));
+    Assert(host.Scene.Value(0, 0, 971) == .61f && host.Scene.Value(1, 0, 972) == .62f, "a complete retry should commit both nodes");
+    Console.WriteLine("PASS: an incomplete two-node upload stays atomic and can be retried");
+    TestPeer holding = null;
+    foreach (var p in peers.Skip(1))
+    {
+        p.Decline = () =>
+        {
+            if (holding == null) { holding = p; p.Scene.Idle = false; }
+            return false;
+        };
+        p.Scene.Edit(1, 2, 960 + Array.IndexOf(peers, p), .45f);
+    }
+    host.Messages.Clear(); host.Client.Start();
+    Pump(peers, () => peers.All(p => !p.Client.Busy));
+    Assert(holding != null && host.Client.LastRoundHasPending && host.Messages.Any(m => m.Contains("下一轮会重试")) &&
+        peers.Skip(1).All(p => host.Scene.Value(1, 2, 960 + Array.IndexOf(peers, p)) == (p == holding ? 0f : .45f)),
+        "one editor holding a brush must not stall other uploads");
+    holding.Scene.Idle = true;
+    host.Client.Start(); Pump(peers, () => peers.All(p => !p.Client.Busy));
+    Assert(peers.Skip(1).All(p => host.Scene.Value(1, 2, 960 + Array.IndexOf(peers, p)) == .45f),
+        "the deferred stroke must be merged when the editor becomes available");
+    Console.WriteLine("PASS: a continuously busy guest yields a turn and resumes on the next round");
+    // Starting a new brush after uploading must not stall the return phase.
+    // Host-side changes have already been committed at this point.
+    holding = null;
+    host.Scene.Edit(1, 2, 982, .48f);
+    foreach (var p in peers.Skip(1))
+    {
+        p.Decline = null;
+        p.OnFinish = () => { if (holding == null) { holding = p; p.Scene.Idle = false; } };
+        p.Scene.Edit(0, 1, 982 + Array.IndexOf(peers, p), .46f);
+    }
+    host.Client.Start();
+    Pump(peers, () => peers.All(p => !p.Client.Busy));
+    Assert(holding != null && host.Client.LastRoundHasPending &&
+        peers.Skip(1).All(p => host.Scene.Value(0, 1, 982 + Array.IndexOf(peers, p)) == .46f &&
+            p.Scene.Value(1, 2, 982) == (p == holding ? 0f : .48f)), "waiting for a guest receipt must not starve later guests");
+    holding.Scene.Idle = true;
+    host.Client.Start();
+    Pump(peers, () => peers.All(p => !p.Client.Busy));
+    Assert(peers.All(p => p.Scene.Value(1, 2, 982) == .48f), "the guest must retry its unacknowledged host changes");
+    Console.WriteLine("PASS: a busy guest after upload cannot block the return phase or lose either side's paint");
 }
 finally { if (!server.HasExited) { server.Kill(); server.WaitForExit(); } }
 
@@ -230,11 +329,18 @@ static void RunReconnectRegression(string roomDll)
 
 sealed class TestPeer : IDisposable
 {
+    public readonly string Id;
+    public string DoneFrom;
+    public bool Disconnected;
+    public Func<bool> Decline;
+    public Action OnFinish;
     public readonly RoomConnection Connection = new();
     public readonly FakeScene Scene;
     public readonly PaintSyncClient Client;
     public readonly List<string> Messages = new();
     public bool DropFinishAckOnce;
+    public bool CancelBeforeDoneOnce;
+    public string DeclinedRequest, LastStarted;
     public Func<string, TerrainPaintSnapshot> ResolveBaseline;
     public TestPeer(int port, bool owner, FakeScene scene = null, PaintResumeState resume = null)
     {
@@ -248,20 +354,52 @@ sealed class TestPeer : IDisposable
             Thread.Sleep(2);
         }
         if (snapshot == null || (bool)snapshot["isOwner"] != owner) throw new Exception("Incorrect authenticated room role.");
+        Id = (string)snapshot["peerId"];
         Client = new PaintSyncClient(owner, (string)snapshot["peerId"], Scene.Capture(), Scene, Send, Messages.Add,
             hash => ResolveBaseline?.Invoke(hash), resume);
+        if (!Connection.Send(new { type = "peer_ready" })) throw new IOException("Paint peer readiness failed.");
+        // A new TCP connection has a new peer id. Don't start the owner's
+        // next pull until the room has actually admitted this editor.
+        deadline.Restart();
+        while (deadline.Elapsed < TimeSpan.FromSeconds(8))
+        {
+            if (Connection.TryRead(out var message) && (string)message["type"] == "roster" &&
+                message["members"].Any(m => (string)m["peerId"] == (string)snapshot["peerId"])) return;
+            if (Connection.Closed) break;
+            Thread.Sleep(2);
+        }
+        throw new IOException("Missing ready roster.");
     }
     private bool Send(object value)
     {
         var message = JObject.FromObject(value);
-        if (DropFinishAckOnce && (string)message["type"] == "terrain_finish_ack")
+        if ((DropFinishAckOnce && (string)message["type"] == "terrain_finish_ack") ||
+            (CancelBeforeDoneOnce && (string)message["type"] == "terrain_done"))
         {
-            DropFinishAckOnce = false;
+            DropFinishAckOnce = CancelBeforeDoneOnce = false;
             return Connection.Send(new { type = "terrain_cancel", requestId = (string)message["requestId"], targetPeerId = (string)message["targetPeerId"] });
         }
         return Connection.Send(value);
     }
-    public void Poll() { while (Connection.TryRead(out var message)) Client.Handle(message); Client.Tick(); }
+    public void Poll()
+    {
+        while (Connection.TryRead(out var message))
+        {
+            string type = (string)message["type"];
+            if (type == "terrain_request_started") LastStarted = (string)message["requestId"];
+            if (type == "terrain_finish") OnFinish?.Invoke();
+            if (type == "terrain_done") DoneFrom = (string)message["fromPeerId"];
+            if (type == "terrain_cancelled" && (string)message["code"] == "peer_disconnected") Disconnected = true;
+            if (type == "terrain_request" && Decline?.Invoke() == true)
+            {
+                DeclinedRequest = (string)message["requestId"];
+                Connection.Send(new { type = "terrain_cancel", requestId = (string)message["requestId"], targetPeerId = (string)message["fromPeerId"] });
+                continue;
+            }
+            Client.Handle(message);
+        }
+        Client.Tick();
+    }
     public void Dispose() { Client.Close(); Connection.Dispose(); }
 }
 sealed class FakeScene : IPaintSyncScene

@@ -28,6 +28,13 @@ try
     var flushRequest=owner.Read("terrain_flush_request");
     Assert(flushRequest.GetProperty("requestId").GetString()==flush && flushRequest.GetProperty("fromPeerId").GetString()==guestId,
         "guest can request an immediate final round");
+    string heightFlush = Guid.NewGuid().ToString("D");
+    guest.Send(new { type="terrain_flush_request", requestId=heightFlush, height=true });
+    Assert(owner.Read("terrain_flush_request").GetProperty("height").GetBoolean(), "independent height flush");
+    guest.Send(new { type="terrain_flush_cancel", requestId=heightFlush });
+    Assert(guest.Read("terrain_error").GetProperty("code").GetString()=="invalid_flush_request", "wrong channel cannot cancel height flush");
+    owner.Send(new { type="terrain_flush_started", requestId=heightFlush, targetPeerId=guestId, height=true });
+    Assert(guest.Read("terrain_flush_started").GetProperty("height").GetBoolean(), "matching height flush survives mismatched cancellation");
     other.Send(new { type="terrain_flush_started", requestId=flush, targetPeerId=guestId });
     Assert(other.Read("terrain_error").GetProperty("code").GetString()=="invalid_flush_request", "another guest cannot acknowledge the flush");
     owner.Send(new { type="terrain_flush_started", requestId=flush, targetPeerId=guestId });
@@ -55,6 +62,21 @@ try
     var incomingRequest = guest.Read("terrain_request");
     Assert(incomingRequest.GetProperty("fromPeerId").GetString() == ownerId && incomingRequest.GetProperty("baselineSha256").GetString() == baselineHash &&
         incomingRequest.GetProperty("previousSha256").GetString() == previousHash, "guest gets both proposed baseline identities");
+    string heightRequest = Guid.NewGuid().ToString("D");
+    owner.Send(new { type="terrain_request", height=true, requestId=heightRequest, targetPeerId=guestId, sha256=baselineHash });
+    Assert(owner.Read("terrain_request_started").GetProperty("height").GetBoolean() &&
+        guest.Read("terrain_request").GetProperty("height").GetBoolean(), "concurrent height and material requests use distinct channels");
+    guest.Send(new { type="terrain_done", requestId=heightRequest, targetPeerId=ownerId });
+    Assert(guest.Read("terrain_error").GetProperty("code").GetString()=="unknown_request", "paint messages cannot finish a height request");
+    guest.Send(new { type="terrain_begin", height=true, requestId=heightRequest, targetPeerId=ownerId,
+        transferId=Guid.NewGuid().ToString("D"), transferVersion=1, nodeX=0, nodeY=0, size=256, sha256=baselineHash });
+    var legacy = guest.Read("terrain_error");
+    Assert(legacy.GetProperty("height").GetBoolean() && legacy.GetProperty("code").GetString()=="invalid_transfer",
+        "height channel rejects legacy chunks before allocation");
+    guest.Send(new { type="terrain_cancel", height=true, requestId=heightRequest, targetPeerId=ownerId });
+    Assert(guest.Read("terrain_cancelled").GetProperty("height").GetBoolean() &&
+        owner.Read("terrain_cancelled").GetProperty("height").GetBoolean(), "height cancellation leaves the original paint request usable");
+    Console.WriteLine("PASS: overlapping height and paint requests, tagged flushes, independent cancellation and cross-channel rejection");
     guest.Send(new { type = "terrain_baseline", requestId = request, targetPeerId = ownerId, sha256 = new string('c', 64) });
     Assert(guest.Read("terrain_error").GetProperty("code").GetString() == "invalid_baseline", "unoffered baseline rejected");
     guest.Send(new { type = "terrain_baseline", requestId = request, targetPeerId = ownerId, sha256 = previousHash });
@@ -198,6 +220,8 @@ sealed class Client : IDisposable
         Send(new { type="hello", protocol=VersionInfo.Protocol, modVersion=VersionInfo.ModVersion,
             gameVersion=VersionInfo.GameVersion, key="test-secret-long-enough", scene="terrain_scene", ownerToken });
         Snapshot=Read("snapshot");
+        Send(new { type="peer_ready" });
+        Read("roster");
     }
     public void Send(object message) => writer.WriteLine(JsonSerializer.Serialize(message));
     public JsonElement Read(string expected)
@@ -211,7 +235,7 @@ sealed class Client : IDisposable
             if (type == expected) return value;
             // A departing peer broadcasts these independently of terrain relay
             // messages; they may be interleaved after terrain_cancelled.
-            if (type is "presence" or "camera_remove") continue;
+            if (type is "presence" or "camera_remove" or "roster") continue;
             throw new Exception("Expected " + expected + ", got " + value);
         }
     }

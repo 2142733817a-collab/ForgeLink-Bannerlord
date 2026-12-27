@@ -7,6 +7,7 @@
     <Compile Include="../../src/ForgeLink.Editor/NativeAiDock.cs" Link="NativeAiDock.cs" />
     <Compile Include="../../src/ForgeLink.Editor/AiDroppedImage.cs" Link="AiDroppedImage.cs" />
     <Compile Include="../../src/ForgeLink.Editor/NativeToolbarGuard.cs" Link="NativeToolbarGuard.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/NativeNavigationButton.cs" Link="NativeNavigationButton.cs" />
     <Compile Include="../../src/ForgeLink.Editor/NativeCloseGuard.cs" Link="NativeCloseGuard.cs" />
   </ItemGroup>
   <ItemGroup>

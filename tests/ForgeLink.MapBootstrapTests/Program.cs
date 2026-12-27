@@ -114,6 +114,13 @@ internal static class Program
             MapBootstrap.RestorePending();
             Assert(MapBootstrap.CanOpenDownloaded, "pending download survives restart");
             Utilities.Registered = true;
+            string floraFile = Path.Combine(Directory.GetDirectories(Path.Combine(guest, "SceneObj"), "forgelink_*").Single(), "flora.bin");
+            File.WriteAllBytes(floraFile, new byte[] { 70, 76, 82, 50, 0, 0, 0, 0 });
+            try { MapBootstrap.OpenDownloaded(); throw new Exception("Resumed broken map reached the native loader"); }
+            catch (ForgeLink.Protocol.IncompleteFloraException) { }
+            Assert(!Session.IsActive && MapBootstrap.CanOpenDownloaded && new FileInfo(floraFile).Length == 8,
+                "a bad FLR2 retained across a restart must be left untouched and not opened");
+            File.WriteAllBytes(floraFile, new byte[] { 70, 76, 82, 50, 4, 0, 0, 0, 0, 0, 0, 0 });
             MapBootstrap.OpenDownloaded();
             MapBootstrap.Tick();
             Assert(Session.IsActive && Session.ExpectedScene == "host_scene" && Session.FreshDownload, "freshly opened download connects using its host scene identity");

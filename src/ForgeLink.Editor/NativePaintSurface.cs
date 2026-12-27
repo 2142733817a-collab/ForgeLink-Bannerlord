@@ -15,7 +15,7 @@ namespace ForgeLink.Editor
     // Version-pinned experimental engine adapter used by the AI preview and
     // isolated trials. Parts of the ownership and layer-reading approach derive
     // from BannerlordSage; see its MIT license beside this source file.
-    internal static class NativePaintSurface
+    internal static partial class NativePaintSurface
     {
         private const string SupportedHash = "E9A298ECCCEB32B795E0DD17A752F99E29FA45E8F85511CBA7E07080E0B88A9E";
         private const string CoreHash = "35F7E20E8E0A58A9C6C7D4D9821E1511D82BEB5C3D5D0B4931E3B4A009F7A5EF";
@@ -93,9 +93,45 @@ namespace ForgeLink.Editor
         }
         public static TerrainPaintSnapshot Capture(Scene scene, string schema)
         {
+            float[] unused = null;
+            return CaptureAgainst(scene, schema, null, ref unused);
+        }
+
+        // Compare every live value, including the edges of adjacent nodes.
+        // A scene dirty counter cannot tell us which peer has seen an edit.
+        // Matching immutable frames can be shared with that peer's baseline.
+        internal static TerrainPaintSnapshot CaptureAgainst(Scene scene, string schema, TerrainPaintSnapshot baseline, ref float[] buffer)
+        {
             var c = Open(scene); var frames = new List<TerrainPaintFrame>(); long total = 0;
+            if (baseline != null && (baseline.NodesX != c.NodesX || baseline.NodesY != c.NodesY ||
+                baseline.NodeSize != c.NodeSize || baseline.Schema != schema))
+                throw new InvalidOperationException("Terrain geometry or schema changed during synchronization.");
+            bool unchanged = baseline != null;
             for (int x = 0; x < c.NodesX; x++) for (int y = 0; y < c.NodesY; y++)
             {
+                var known = baseline?.BorrowNode(x, y);
+                if (known != null)
+                {
+                    if (known.LayerCount != c.Layers) throw new InvalidOperationException("Terrain layer count changed during synchronization.");
+                    bool equal = true;
+                    for (int slot = 1; slot <= c.Layers; slot++)
+                    {
+                        var layer = Locate(c, x, y, slot);
+                        if (known.Width != layer.Width || known.Height != layer.Height)
+                            throw new InvalidOperationException("Terrain resolution changed during synchronization.");
+                        if (buffer == null || buffer.Length < known.Samples) buffer = new float[known.Samples];
+                        Marshal.Copy(layer.Values, buffer, 0, known.Samples);
+                        if (!known.MatchesLayer(slot - 1, slot, buffer)) { equal = false; break; }
+                    }
+                    if (equal)
+                    {
+                        total += (long)known.Samples * known.LayerCount;
+                        if (total > MaxValues) throw new InvalidOperationException("Terrain capture exceeds the supported memory bound.");
+                        frames.Add(known);
+                        continue;
+                    }
+                    unchanged = false;
+                }
                 int width = -1, height = -1; var ids = new int[c.Layers]; var weights = new float[c.Layers][];
                 for (int slot = 1; slot <= c.Layers; slot++)
                 {
@@ -109,7 +145,7 @@ namespace ForgeLink.Editor
                 }
                 frames.Add(TerrainPaintFrame.TakeOwnership(x, y, width, height, schema, ids, weights));
             }
-            return TerrainPaintSnapshot.ShareOwned(c.NodesX, c.NodesY, c.NodeSize, frames);
+            return unchanged ? baseline : TerrainPaintSnapshot.ShareOwned(c.NodesX, c.NodesY, c.NodeSize, frames);
         }
 
         // A single AI paint stroke changes one layer only. Capturing every
@@ -310,7 +346,12 @@ namespace ForgeLink.Editor
         }
         private static Layer Locate(Context c, int x, int y, int slot)
         {
-            if (x < 0 || y < 0 || x >= c.NodesX || y >= c.NodesY || slot < 1 || slot > c.Layers)
+            if (slot < 1) throw new InvalidOperationException("A material layer is required.");
+            return LocateGrid(c, x, y, slot);
+        }
+        private static Layer LocateGrid(Context c, int x, int y, int slot)
+        {
+            if (x < 0 || y < 0 || x >= c.NodesX || y >= c.NodesY || slot < 0 || slot > c.Layers)
                 throw new InvalidOperationException("Terrain node or layer is out of bounds.");
             IntPtr node = c.Get(c.Terrain, x, y);
             if (!Readable(node, Math.Max(0xb44, checked(0x948 + (slot + 1) * 8))) || Pointer(node, 0x10) != c.Terrain)

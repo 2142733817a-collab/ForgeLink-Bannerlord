@@ -4,6 +4,14 @@ using System.Runtime.InteropServices;
 
 namespace ForgeLink.Editor
 {
+    internal interface INavigationRoomModel
+    {
+        bool ShowNavigation { get; }
+        bool CanToggleNavigation { get; }
+        string NavigationLabel { get; }
+        void ToggleNavigation();
+    }
+
     internal interface INativeRoomModel
     {
         string RoomCode { get; set; }
@@ -35,6 +43,7 @@ namespace ForgeLink.Editor
     internal static class NativeRoomWindow
     {
         private const string Prefix = "ForgeLink.NativeRoom.";
+        private static string lastNavigation;
         private const int ObjectBytes = 4096;
         private static string lastScene, lastStatus, lastMembers, lastCapability, lastRoomCode, lastCloseProgress, lastCloseWaitLabel, lastCloseSaveLabel, lastCloseCancelLabel;
         public static bool IsActive { get; private set; }
@@ -204,6 +213,13 @@ namespace ForgeLink.Editor
                 AddButton(dialog, layout, "join", "加入房间");
                 IntPtr openDownloaded = AddButton(dialog, layout, "open_downloaded", "打开已下载地图并加入");
                 SetEnabled(openDownloaded, model.CanOpenDownloaded);
+                if (model is INavigationRoomModel nav)
+                {
+                    var button = AddButton(dialog, layout, "navigation", nav.NavigationLabel);
+                    lastNavigation = nav.NavigationLabel;
+                    SetShown(button, nav.ShowNavigation && !model.ClosePending);
+                    SetEnabled(button, nav.CanToggleNavigation);
+                }
                 AddButton(dialog, layout, "disconnect", "断开连接");
                 IntPtr status = AddLabel(dialog, layout, "status", model.Status);
                 SetWordWrap(status, true);
@@ -251,6 +267,21 @@ namespace ForgeLink.Editor
             IntPtr open = Required(dialog, "open_downloaded", "QPushButton");
             SetEnabled(open, model.CanOpenDownloaded);
             Run(dialog, "open_downloaded", model.ExecuteOpenDownloaded);
+            if (model is INavigationRoomModel nav)
+            {
+                var button = Required(dialog, "navigation", "QPushButton");
+                bool shown = nav.ShowNavigation && !model.ClosePending;
+                bool allowed = shown && nav.CanToggleNavigation;
+                bool clicked = Take(dialog, "navigation");
+                if (clicked && allowed && nav.NavigationLabel == lastNavigation) nav.ToggleNavigation();
+                SetShown(button, shown);
+                SetEnabled(button, shown && nav.CanToggleNavigation);
+                if (lastNavigation != nav.NavigationLabel)
+                {
+                    lastNavigation = nav.NavigationLabel;
+                    Set(button, lastNavigation, ButtonText);
+                }
+            }
             Run(dialog, "disconnect", model.ExecuteDisconnect);
             if (model.RoomCode != entered) Set(input, model.RoomCode, LineText);
             lastRoomCode = model.RoomCode ?? "";

@@ -88,7 +88,8 @@ namespace ForgeLink.TerrainEditorTrial
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         private delegate void FinishBrush(IntPtr controller, int layer);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        private delegate void CopyEditableTerrain(IntPtr terrain, IntPtr sceneTerrain, [MarshalAs(UnmanagedType.I1)] bool includeLayers);
+        private delegate void CopyEditableTerrain(IntPtr terrain, IntPtr sceneTerrain, [MarshalAs(UnmanagedType.I1)] bool heights,
+            [MarshalAs(UnmanagedType.I1)] bool includeLayers);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
         private delegate IntPtr GetEditableNode(IntPtr terrain, int x, int y);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -539,7 +540,7 @@ namespace ForgeLink.TerrainEditorTrial
                 if (!File.Exists(Path.Combine(root, "new-blank-height-undo-no-scene-sync")))
                 {
                     var copy = (CopyEditableTerrain)Marshal.GetDelegateForFunctionPointer(IntPtr.Add(c.Image, 0x597510), typeof(CopyEditableTerrain));
-                    copy(c.Terrain, target, false);
+                    copy(c.Terrain, target, true, false);
                 }
                 else log("trial-only skipped scene terrain sync to check whether a narrower update is possible");
                 DiagnoseFlora("after scene terrain sync");
@@ -1413,7 +1414,7 @@ namespace ForgeLink.TerrainEditorTrial
             if (nativeScene != new IntPtr(unchecked((long)scene.Pointer.ToUInt64())) || Pointer(terrain, 0x68) != nativeScene || !Readable(target, 0x18))
                 throw new InvalidOperationException("Trial layer render sync failed ownership checks.");
             var copy = (CopyEditableTerrain)Marshal.GetDelegateForFunctionPointer(IntPtr.Add(image, 0x597510), typeof(CopyEditableTerrain));
-            copy(terrain, target, false);
+            copy(terrain, target, true, false);
             log("trial-only editor-to-scene terrain sync returned");
         }
         public static void InspectNewLayerBlend(Scene scene, Action<string> log)
@@ -1743,7 +1744,7 @@ namespace ForgeLink.TerrainEditorTrial
                     IntPtr sceneTerrain = Pointer(nativeScene, 0x2c60);
                     if (!Readable(sceneTerrain, 0x18)) throw new InvalidOperationException("Trial scene terrain data is unreadable.");
                     var copy = (CopyEditableTerrain)Marshal.GetDelegateForFunctionPointer(IntPtr.Add(image, 0x597510), typeof(CopyEditableTerrain));
-                    copy(terrain, sceneTerrain, false);
+                    copy(terrain, sceneTerrain, true, false);
                     log("height data copied to the copied scene's terrain representation");
                 }
                 log("native brush finish returned");

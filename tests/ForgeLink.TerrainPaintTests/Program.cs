@@ -5,6 +5,17 @@ const int pixels = 16;
 string schema = new('a', 64);
 var empty = new[] { new float[pixels], new float[pixels], new float[pixels] };
 var baseline = new TerrainPaintFrame(0, 0, 4, 4, schema, new[] { 1, 2, 3 }, empty);
+var scratch = new float[pixels + 1];
+scratch[pixels] = 1f;
+Assert(baseline.MatchesLayer(0, 1, scratch), "capture compares only the active part of its scratch buffer");
+Assert(!baseline.MatchesLayer(0, 2, scratch) && !baseline.MatchesLayer(0, 1, new float[pixels - 1]),
+    "capture rejects mismatched slots and truncated buffers");
+scratch[pixels - 1] = .00001f;
+Assert(!baseline.MatchesLayer(0, 1, scratch), "a tiny edit at the far edge is not skipped");
+scratch[pixels - 1] = -0.0f;
+Assert(!baseline.MatchesLayer(0, 1, scratch), "binary differences are retained for native file verification");
+scratch[pixels - 1] = float.NaN;
+Assert(!baseline.MatchesLayer(0, 1, scratch), "non-finite input cannot reuse a valid frame");
 var host = baseline.Clone();
 var guest = baseline.Clone();
 host.Set(0, 1, 0.4f); // Host paints one pixel.
@@ -62,6 +73,48 @@ for (int trial = 0; trial < 100; trial++)
         "each overlapping conflict is reported on both sides");
 }
 var encoded = patch.Encode();
+// The height channel is a separate, one-component signed grid. Neither
+// a forged layer ID nor paint's [0, 1] constraints may cross this boundary.
+TerrainPaintFrame H(int x, int y) => TerrainPaintFrame.TakeHeights(x, y, 4, 4, schema, Enumerable.Repeat(-23.5f, pixels).ToArray());
+var ground = H(0, 0);
+var slopes = ground.Clone();
+slopes.Set(0, 5, 183.3731f); slopes.Set(0, 6, -30.118f);
+var heightWire = TerrainPaintPatch.FromDifference(ground, slopes).Encode();
+var roundtripHeight = TerrainPaintPatch.Decode(heightWire, ground).Analyze(ground);
+Assert(roundtripHeight.Applied == 2 && roundtripHeight.Proposed().LayerEquals(slopes, 0),
+    "signed heights survive encode, decode and merge exactly");
+var onePaintLayer = new TerrainPaintFrame(0, 0, 4, 4, schema, new[] { 1 }, new[] { new float[pixels] });
+Reject(() => TerrainPaintPatch.Decode(heightWire, onePaintLayer), "height patch rejected by material receiver");
+Reject(() => new TerrainPaintFrame(0, 0, 4, 4, schema, new[] { -1 }, new[] { new float[pixels] }), "untrusted height sentinel");
+var wrongChannel = (byte[])heightWire.Clone(); Array.Copy(BitConverter.GetBytes(1), 0, wrongChannel, 60, 4);
+Reject(() => TerrainPaintPatch.Decode(wrongChannel, ground), "material patch rejected by height receiver");
+Reject(() => TerrainPaintPatch.Decode(wrongChannel, onePaintLayer), "paint cannot carry out-of-range heights");
+foreach (float invalidHeight in new[] { float.NaN, float.PositiveInfinity, float.NegativeInfinity, 10001f, -10001f })
+{
+    Reject(() => slopes.Set(0, 2, invalidHeight), "non-finite or out-of-range height");
+    var badHeight = (byte[])heightWire.Clone();
+    Array.Copy(BitConverter.GetBytes(invalidHeight), 0, badHeight, badHeight.Length - 4, 4);
+    Reject(() => TerrainPaintPatch.Decode(badHeight, ground), "unsafe wire height");
+}
+var quad = new TerrainPaintSnapshot(2, 2, 100, new[] { ground, H(0,1), H(1,0), H(1,1) });
+TerrainPaintSnapshot SetHeight(TerrainPaintSnapshot map, int x, int y, int index, float value)
+{
+    var n = map.Get(x, y); n.Set(0, index, value); return map.WithNode(n);
+}
+var corner = SetHeight(quad, 0, 0, 15, -23f);
+Reject(() => quad.ValidateHeightUpdate(corner), "one-sided corner edit");
+corner = SetHeight(SetHeight(corner, 0, 1, 12, -23f), 1, 0, 3, -23f);
+Reject(() => quad.ValidateHeightUpdate(corner), "three-sided corner edit");
+corner = SetHeight(corner, 1, 1, 0, -23f);
+quad.ValidateHeightUpdate(corner);
+var seam = SetHeight(quad, 0, 0, 13, 11f);
+Reject(() => quad.ValidateHeightUpdate(seam), "one-sided X-edge edit");
+seam.ValidateHeightUpdate(SetHeight(seam, 0, 1, 5, 12f));
+quad.ValidateHeightUpdate(SetHeight(seam, 1, 0, 1, 11f));
+var yEdge = SetHeight(quad, 0, 0, 7, -40f);
+Reject(() => quad.ValidateHeightUpdate(yEdge), "one-sided Y-edge edit");
+quad.ValidateHeightUpdate(SetHeight(yEdge, 0, 1, 4, -40f));
+Console.WriteLine("PASS: exact signed heights, channel isolation, input bounds and edge/corner consistency");
 var decoded = TerrainPaintPatch.Decode(encoded, baseline);
 var replayed = decoded.Analyze(host);
 Assert(replayed.Applied == plan.Applied && replayed.AlreadyPresent == plan.AlreadyPresent && replayed.Conflicts.Count == plan.Conflicts.Count &&

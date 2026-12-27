@@ -33,8 +33,11 @@ namespace ForgeLink.Editor
         private static Completion pendingSave;
         private static string saveReport;
         internal static bool IsWorking => Volatile.Read(ref running) != 0 || Volatile.Read(ref saveVerifying) != 0;
+        internal static bool IsSaving => Volatile.Read(ref saveVerifying) != 0;
+        internal static bool WaitingForTerrain { get; private set; }
         public static void Tick(bool connected, bool isHost)
         {
+            WaitingForTerrain = false;
             var checkedSave = Interlocked.Exchange(ref saveReport, null);
             if (checkedSave != null)
             {
@@ -61,6 +64,14 @@ namespace ForgeLink.Editor
             // history copy is allowed to finish, but no second save may start.
             if (RoomUI.DisconnectPending || EditorTick.ClosePending || DepartureCheckpoint.IsPending || DisconnectSave.IsWriteInProgress) { pendingSave = null; return; }
             if (result != null && result.Success) pendingSave = result;
+            // Paint and height rounds may overlap indefinitely on a slow
+            // connection. Let both drain before a due snapshot/save, without
+            // holding them during disk copies or while waiting on a download.
+            if (Session.PaintBusy && !Session.MaterialBusy && !IsWorking && !MBEditor.IsEditorMissionOn())
+            {
+                long now = Stopwatch.GetTimestamp();
+                WaitingForTerrain = pendingSave != null ? now >= nextGateTry : now >= nextDue;
+            }
             if (pendingSave != null)
             {
                 if (Session.PaintBusy || Session.MaterialBusy) return;

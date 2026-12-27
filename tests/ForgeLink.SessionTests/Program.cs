@@ -8,6 +8,23 @@ using TaleWorlds.Engine;
 using TaleWorlds.Library;
 using TaleWorlds.MountAndBlade;
 
+// An unattended failure should produce a log and a failing exit code, never
+// an application-error dialog on the editor user's desktop.
+[System.Runtime.InteropServices.DllImport("kernel32.dll")]
+static extern uint GetErrorMode();
+[System.Runtime.InteropServices.DllImport("kernel32.dll")]
+static extern uint SetErrorMode(uint mode);
+if (OperatingSystem.IsWindows()) SetErrorMode(GetErrorMode() | 0x0001u | 0x0002u);
+
+try { RunSessionTests(args); }
+catch (Exception ex)
+{
+    Console.Error.WriteLine("Session tests failed: " + ex);
+    Environment.ExitCode = 1;
+}
+
+static void RunSessionTests(string[] args)
+{
 bool benchmark = args.Length == 2 && args[1] == "--benchmark";
 if (args.Length != 1 && !benchmark) throw new ArgumentException("Pass the path to ForgeLink.Room.dll [--benchmark]");
 var reservation = new TcpListener(IPAddress.Loopback, 0); reservation.Start();
@@ -284,7 +301,36 @@ try
     Read(peer,"change"); Pump(30);
     Assert(Session.IsReady && downloadedScene.Entities.All(e => e.GetPrefabName()!="missing_remote_item"),
         "a later deletion of a skipped object does not disrupt the room");
-    Session.Stop("late snapshot test finished");
+    Session.RequestFinalSync();
+    Assert(!Session.TryCompleteRoomDisconnect() && Session.IsActive, "guest waits for the last application barrier");
+    JObject lastBarrier = null;
+    var barrierDeadline = DateTime.UtcNow.AddSeconds(5);
+    while (lastBarrier == null && DateTime.UtcNow < barrierDeadline)
+    {
+        Pump(1);
+        Assert(!Session.TryCompleteRoomDisconnect(), "guest cannot leave until the barrier is acknowledged");
+        while (peer.TryRead(out var item))
+            if ((string)item["type"] == "sync_barrier") lastBarrier = item;
+    }
+    Assert(lastBarrier != null, "late join reached exit barrier");
+    peer.Send(new { type = "sync_barrier_ack", requestId = (string)lastBarrier["requestId"] });
+    Wait(() => Session.TryCompleteFinalSync(), "guest barrier acknowledged");
+    int previousRecoveries = GuestRecovery.Requests;
+    var guestConnection = (RoomConnection)typeof(Session).GetField("connection",
+        System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);
+    bool injected = false;
+    downloadedScene.DuringScan = () =>
+    {
+        downloadedScene.DuringScan = null;
+        peer.Send(new { type = "camera", pose = cameraPose });
+        injected = SpinWait.SpinUntil(() => guestConnection.HasPendingMessages, 2000);
+    };
+    Assert(!Session.TryCompleteRoomDisconnect() && injected && Session.IsActive,
+        "a packet arriving during the last scan defers guest exit");
+    Wait(() => !Session.IsActive || Session.TryCompleteRoomDisconnect(), "clean guest disconnect");
+    Assert(!Session.IsActive && GuestRecovery.Requests == previousRecoveries,
+        "a clean confirmed guest disconnect does not start recovery");
+    Console.WriteLine("PASS: camera packet during final scan, normal guest exit without recovery");
     // Snapshot conflicts isolate the affected original while allowing an
     // independent, unambiguous original to receive its remote transform.
     using (var snapshotListener=new TcpListener(IPAddress.Loopback,0))
@@ -361,6 +407,7 @@ try
     Console.WriteLine("PASS: fake editor: existing and new objects, late-join deletions, conflict safety, bulk queuing and avatar behavior");
 }
 finally { Session.Stop("test end"); peer.Dispose(); if (!server.HasExited) { server.Kill(); server.WaitForExit(); } }
+}
 
 static void Assert(bool condition,string message) { if(!condition) throw new Exception(message + "; logs: " + string.Join(" | ",Log.Messages)); }
 static void VerifyFrames()

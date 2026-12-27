@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 
 namespace ForgeLink.Protocol
 {
@@ -17,12 +18,17 @@ namespace ForgeLink.Protocol
         public int Width { get; }
         public int Height { get; }
         public int LayerCount => ids.Length;
+        // Heights are a separate single-channel grid, in metres. Its tag can
+        // only be constructed by a height adapter, never by remote input or
+        // the ordinary material constructor. Never normalize or quantize Z.
+        internal const int HeightId = -1;
+        internal bool IsHeight => ids[0] == HeightId;
         public string Schema { get; }
         public int Samples => Width * Height;
 
         public TerrainPaintFrame(int nodeX, int nodeY, int width, int height, string schema, int[] layerIds, float[][] layerWeights)
             : this(nodeX, nodeY, width, height, schema, layerIds, layerWeights, false) { }
-        private TerrainPaintFrame(int nodeX, int nodeY, int width, int height, string schema, int[] layerIds, float[][] layerWeights, bool takeOwnership)
+        private TerrainPaintFrame(int nodeX, int nodeY, int width, int height, string schema, int[] layerIds, float[][] layerWeights, bool takeOwnership, bool heightGrid = false)
         {
             if (nodeX < 0 || nodeX > 255 || nodeY < 0 || nodeY > 255 || width < 2 || width > 2049 || height < 2 || height > 2049 ||
                 !IsHash(schema) || layerIds == null || layerWeights == null || layerIds.Length < 1 || layerIds.Length > 32 || layerWeights.Length != layerIds.Length ||
@@ -32,15 +38,22 @@ namespace ForgeLink.Protocol
             ids = (int[])layerIds.Clone(); weights = new float[ids.Length][];
             for (int layer = 0; layer < ids.Length; layer++)
             {
-                if (ids[layer] < 0 || ids[layer] > 255 || (layer > 0 && ids[layer] <= ids[layer - 1]) ||
+                if ((heightGrid ? ids.Length != 1 || ids[layer] != HeightId : ids[layer] < 0 || ids[layer] > 255) ||
+                    (layer > 0 && ids[layer] <= ids[layer - 1]) ||
                     layerWeights[layer] == null || layerWeights[layer].Length != samples)
                     throw new InvalidDataException("Invalid terrain paint layer layout.");
                 weights[layer] = takeOwnership ? layerWeights[layer] : (float[])layerWeights[layer].Clone();
-                foreach (float value in weights[layer])
-                    if (float.IsNaN(value) || float.IsInfinity(value) || value < 0 || value > 1)
-                        throw new InvalidDataException("Invalid terrain paint weight.");
+                foreach (float value in weights[layer]) ValidateSample(value);
             }
             NodeX = nodeX; NodeY = nodeY; Width = width; Height = height; Schema = schema;
+        }
+        internal static TerrainPaintFrame TakeHeights(int x, int y, int width, int height, string schema, float[] data) =>
+            new TerrainPaintFrame(x, y, width, height, schema, new[] { HeightId }, new[] { data }, true, true);
+        internal void ValidateSample(float value)
+        {
+            if (float.IsNaN(value) || float.IsInfinity(value) ||
+                (IsHeight ? Math.Abs(value) > 10000f : value < 0 || value > 1))
+                throw new InvalidDataException(IsHeight ? "Invalid terrain height." : "Invalid terrain paint weight.");
         }
         // Only callers that have just allocated the arrays may transfer them.
         internal static TerrainPaintFrame TakeOwnership(int nodeX, int nodeY, int width, int height, string schema, int[] ids, float[][] values)
@@ -51,17 +64,39 @@ namespace ForgeLink.Protocol
             if (layer < 0 || index < 0 || index >= Samples) throw new ArgumentOutOfRangeException();
             return weights[layer][index];
         }
-        public TerrainPaintFrame Clone() => new TerrainPaintFrame(NodeX, NodeY, Width, Height, Schema, ids, weights);
+        public TerrainPaintFrame Clone() => new TerrainPaintFrame(NodeX, NodeY, Width, Height, Schema, ids, weights, false, IsHeight);
         internal float At(int layer, int sample) => weights[layer][sample];
         internal void Set(int layer, int sample, float value)
         {
-            if (layer < 0 || layer >= LayerCount || sample < 0 || sample >= Samples ||
-                float.IsNaN(value) || float.IsInfinity(value) || value < 0 || value > 1)
+            if (layer < 0 || layer >= LayerCount || sample < 0 || sample >= Samples)
                 throw new InvalidDataException("Invalid terrain paint edit.");
+            ValidateSample(value);
             weights[layer][sample] = value;
         }
         internal int[] LayerIds() => (int[])ids.Clone();
         internal float[] CopyLayer(int layer) => (float[])weights[layer].Clone();
+        // Reuse is stricter than numeric equality. In particular, changing a
+        // sign bit on zero must not make us reuse a different binary hash.
+        [StructLayout(LayoutKind.Explicit)]
+        private struct WeightBits
+        {
+            [FieldOffset(0)] public float Weight;
+            [FieldOffset(0)] public int Bits;
+        }
+        internal bool MatchesLayer(int index, int id, float[] sampled)
+        {
+            if (sampled == null || sampled.Length < Samples || index < 0 || index >= ids.Length || ids[index] != id) return false;
+            // No System.Memory dependency here: the game's AppDomain can have
+            // a different binding for its Unsafe runtime than the test runner.
+            var source = weights[index];
+            var a = new WeightBits(); var b = new WeightBits();
+            for (int i = 0; i < source.Length; i++)
+            {
+                a.Weight = source[i]; b.Weight = sampled[i];
+                if (a.Bits != b.Bits) return false;
+            }
+            return true;
+        }
         internal bool LayerEquals(TerrainPaintFrame other, int layer)
         {
             RequireSameLayout(other);
@@ -260,8 +295,8 @@ namespace ForgeLink.Protocol
                     int index = reader.ReadInt32();
                     if (index <= previous || index >= expected.Samples) throw new InvalidDataException("Paint patch pixel index is invalid or duplicated.");
                     var old = new float[layers]; var next = new float[layers]; bool changed = false;
-                    for (int layer = 0; layer < layers; layer++) { old[layer] = reader.ReadSingle(); ValidateWeight(old[layer]); }
-                    for (int layer = 0; layer < layers; layer++) { next[layer] = reader.ReadSingle(); ValidateWeight(next[layer]); if (old[layer] != next[layer]) changed = true; }
+                    for (int layer = 0; layer < layers; layer++) { old[layer] = reader.ReadSingle(); expected.ValidateSample(old[layer]); }
+                    for (int layer = 0; layer < layers; layer++) { next[layer] = reader.ReadSingle(); expected.ValidateSample(next[layer]); if (old[layer] != next[layer]) changed = true; }
                     if (!changed) throw new InvalidDataException("Paint patch includes an unchanged pixel.");
                     result[i] = new Edit { Index = index, Before = old, After = next }; previous = index;
                 }
@@ -291,11 +326,6 @@ namespace ForgeLink.Protocol
             var present = new List<Edit>();
             foreach (var edit in edits) if (Matches(current, edit.Index, edit.After)) present.Add(edit);
             return new TerrainPaintPatch(layout, present.ToArray());
-        }
-        private static void ValidateWeight(float value)
-        {
-            if (float.IsNaN(value) || float.IsInfinity(value) || value < 0 || value > 1)
-                throw new InvalidDataException("Paint patch contains an invalid layer weight.");
         }
         private static bool Matches(TerrainPaintFrame frame, int sample, float[] vector)
         {

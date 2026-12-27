@@ -115,6 +115,16 @@ sealed class TestPeer : IDisposable
         Committer = owner ? new MockCommitter(Scene) : null;
         Client = new TerrainSyncClient(owner, (string)snapshot["peerId"], TerrainSnapshot.Capture(Scene),
             () => TerrainSnapshot.Capture(Scene), Connection.Send, Messages.Add, Committer);
+        if (!Connection.Send(new { type = "peer_ready" })) throw new IOException("Cannot complete terrain room admission.");
+        deadline.Restart();
+        while (deadline.Elapsed < TimeSpan.FromSeconds(8))
+        {
+            if (Connection.TryRead(out var message) && (string)message["type"] == "roster" &&
+                message["members"].Any(m => (string)m["peerId"] == (string)snapshot["peerId"])) return;
+            if (Connection.Closed) break;
+            Thread.Sleep(2);
+        }
+        throw new IOException("No terrain room admission confirmation.");
     }
     public void Poll()
     {

@@ -32,6 +32,20 @@ try
     Assert(ManagedScriptCatalogWire.Decode(ManagedScriptCatalogWire.Encode(scriptNames)).SequenceEqual(scriptNames), "script catalogue round trip");
     Reject(() => ManagedScriptCatalogWire.Validate(new[] { "Duplicate", "Duplicate" }), "duplicate scripts");
     Reject(() => ManagedScriptCatalogWire.Decode("not base64"), "invalid script catalogue");
+    string sceneDirectory = Path.Combine(source, "SceneObj", "test_scene");
+    string flora = Path.Combine(sceneDirectory, "flora.bin");
+    byte[] incomplete = { 70, 76, 82, 50, 0, 0, 0, 0 };
+    byte[] empty = { 70, 76, 82, 50, 4, 0, 0, 0, 0, 0, 0, 0 };
+    foreach (var invalid in new[] { incomplete, empty.Take(11).ToArray(), incomplete.Concat(new byte[4]).ToArray() })
+    {
+        File.WriteAllBytes(flora, invalid);
+        try { MapTransfer.BuildManifest(source, "test_scene"); throw new Exception("Accepted incomplete FLR2"); }
+        catch (IncompleteFloraException) { }
+        Assert(File.ReadAllBytes(flora).SequenceEqual(invalid), "host's original malformed file must not be modified");
+    }
+    File.WriteAllBytes(flora, new byte[] { 70, 76, 82, 49, 0, 0, 0, 0 });
+    MapTransfer.CheckFloraFile(sceneDirectory);
+    File.Delete(flora);
     var manifest = MapTransfer.BuildManifest(source, "test_scene");
     Assert(manifest.Files.Count == 3, "scene, terrain and editor data included");
     using (var incoming = new MapStaging(staging, manifest))
@@ -86,6 +100,13 @@ try
                 try { using var probe = new TcpClient(); probe.Connect(IPAddress.Loopback, port); break; }
                 catch (SocketException) { if (server.HasExited || DateTime.UtcNow >= deadline) throw; Thread.Sleep(25); }
             }
+            File.WriteAllBytes(flora, incomplete);
+            bool rejectedFlora = false;
+            try { MapDownloader.Download(port, "map-test-secret-long-enough", staging, CancellationToken.None,
+                reconnect: _ => throw new Exception("broken map must not trigger network retries")); }
+            catch (InvalidOperationException ex) when (ex.Message.Contains("flora.bin")) { rejectedFlora = true; }
+            Assert(rejectedFlora && File.ReadAllBytes(flora).SequenceEqual(incomplete), "room reported a truncated FLR2 without overwriting it");
+            File.WriteAllBytes(flora, empty);
             using (var saving = SceneWriteGate.TryEnter(source, "test_scene"))
             {
                 Assert(saving != null, "host acquired the scene-write gate");

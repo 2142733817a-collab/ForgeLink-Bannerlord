@@ -26,6 +26,12 @@ namespace ForgeLink.Protocol
         public List<PrefabResourceInfo> PrefabResources { get; set; }
     }
 
+    internal sealed class IncompleteFloraException : IOException
+    {
+        public const string Text = "地图植被数据不完整。请房主检查 flora.bin，确认地图可重新打开后再试。";
+        public IncompleteFloraException() : base(Text) { }
+    }
+
     internal static class MapTransfer
     {
         public const int MaxFiles = 4096;
@@ -50,12 +56,32 @@ namespace ForgeLink.Protocol
                 string sceneDir = Path.Combine(parent, scene);
                 if (!Directory.Exists(sceneDir)) continue;
                 EnsureDirectory(parent);
+                if (part == "SceneObj") CheckFloraFile(sceneDir);
                 Walk(sceneDir, sceneDir, part + "/" + scene, files);
             }
             var manifest = new MapManifest { Version = 1, Scene = scene, Files = files.OrderBy(x => x.Path, StringComparer.Ordinal).ToList() };
             manifest.TotalBytes = manifest.Files.Sum(x => x.Size);
             ValidateManifest(manifest);
             return manifest;
+        }
+
+        // A newly scripted terrain can have a bare FLR2 header, with no
+        // record count. Native scene loading faults even when the transport
+        // checksum is correct. Never rewrite it or reject other file formats.
+        internal static void CheckFloraFile(string sceneDirectory)
+        {
+            EnsureDirectory(sceneDirectory);
+            string file = Path.Combine(sceneDirectory, "flora.bin");
+            if (!File.Exists(file)) return;
+            if ((File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0)
+                throw new IOException("地图文件不能是链接");
+            using (var input = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (var reader = new BinaryReader(input))
+            {
+                if (input.Length < 4 || reader.ReadUInt32() != 0x32524C46) return;
+                if (input.Length < 12 || reader.ReadUInt32() != input.Length - 8)
+                    throw new IncompleteFloraException();
+            }
         }
 
         private static void Walk(string root, string current, string prefix, List<MapFileInfo> files)

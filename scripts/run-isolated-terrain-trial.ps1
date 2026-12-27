@@ -1,11 +1,13 @@
-param([switch]$PrepareOnly,[switch]$IsolatedBinCopy=$true,[switch]$NewBlankScene)
+param([switch]$PrepareOnly,[switch]$IsolatedBinCopy=$true,[switch]$NewBlankScene,
+      [string]$GameRoot='F:\steam\steamapps\common\Mount & Blade II Bannerlord',[switch]$LanSurface)
 $ErrorActionPreference = 'Stop'
 if (-not $PrepareOnly) { throw 'Prepare-only mode is required; use the separate invisible-desktop launcher to run.' }
 if (-not $NewBlankScene) { throw 'Only newly created blank scenes may be used for editor tests.' }
-$taskGame = 'F:\steam\steamapps\common\Mount & Blade II Bannerlord'
+$taskGame = [IO.Path]::GetFullPath($GameRoot).TrimEnd('\')
 $taskWorkspace = Split-Path -Parent $PSScriptRoot
-$taskBase = Join-Path $taskWorkspace 'work\isolated-terrain-trial'
+$taskBase = if ($LanSurface) { Join-Path $taskWorkspace 'work\s' } else { Join-Path $taskWorkspace 'work\isolated-terrain-trial' }
 $taskRoot = Join-Path $taskBase ('trial-' + [Guid]::NewGuid().ToString('N'))
+if ($LanSurface -and $taskRoot.Length -gt 88) { throw 'Use a shorter staging directory. Native editor asset paths would exceed MAX_PATH.' }
 $taskModule = 'ForgeLinkTerrainTrial'
 $taskScene = 'forgelink_trial_scene'
 if (Get-Process | Where-Object { $_.ProcessName -match '^(Bannerlord|Bannerlord\.Native|TaleWorlds\.MountAndBlade\.Launcher)$' }) {
@@ -41,6 +43,15 @@ foreach ($taskFile in Get-ChildItem -LiteralPath $taskNativeSource -File) {
 foreach ($taskDir in Get-ChildItem -LiteralPath $taskNativeSource -Directory) {
     $taskDest = Join-Path $taskNative $taskDir.Name
     if ($taskDir.Name -in @('SceneObj','SceneEditData')) { New-Item -ItemType Directory -Path $taskDest | Out-Null }
+    elseif ($taskDir.Name -eq 'NavMeshPrefabs') {
+        # The engine may export a prefab to the same directory it was indexed
+        # from. Keep that entire namespace inside the test runtime.
+        New-Item -ItemType Directory -Path $taskDest | Out-Null
+        foreach ($prefab in Get-ChildItem -LiteralPath $taskDir.FullName -Filter '*.bin' -File) {
+            if ($prefab.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Linked navigation prefab.' }
+            Copy-Item -LiteralPath $prefab.FullName -Destination $taskDest
+        }
+    }
     else { New-Item -ItemType Junction -Path $taskDest -Target $taskDir.FullName | Out-Null }
 }
 # Native startup insists on four non-terrain thumbnail/asset-preview resources.
@@ -52,7 +63,8 @@ foreach ($taskPreview in @('scn_soldier','scn_item_tableau','inventory_character
     $taskXml=[Xml.XmlDocument]::new(); $taskXml.XmlResolver=$null
     $taskXml.Load((Join-Path $taskPreviewSource 'scene.xscene'))
     if ($taskXml.DocumentElement.GetAttribute('name') -cne $taskPreview -or
-        $taskXml.DocumentElement.SelectSingleNode('terrain')?.GetAttribute('enabled') -cne 'false' -or
+        $null -eq $taskXml.DocumentElement.SelectSingleNode('terrain') -or
+        $taskXml.DocumentElement.SelectSingleNode('terrain').GetAttribute('enabled') -cne 'false' -or
         (Test-Path -LiteralPath (Join-Path $taskPreviewSource 'terrain.bin'))) { throw 'The startup preview unexpectedly contains terrain.' }
     foreach ($taskFileName in @('scene.xscene','atmosphere.xml')) {
         Copy-Item -LiteralPath (Join-Path $taskPreviewSource $taskFileName) -Destination (Join-Path $taskPreviewDir $taskFileName)

@@ -88,9 +88,10 @@ internal sealed record Message(string? Type, int Protocol = 0, string? Key = nul
     string? TargetPeerId = null, string? TransferId = null, string? Sha256 = null,
     string? Data = null, int Offset = 0, int Size = 0, int NodeX = 0, int NodeY = 0, int TransferVersion = 0, string? TransferKind = null,
     string? PreviousSha256 = null, float[]? AnchorFrame = null, string[]? RequiredScripts = null, string[]? RequiredMeshes = null,
-    string? DisplayName = null, MaterialEdit? MaterialEdit = null, int FileIndex = 0, Guid DownloadId = default);
+    string? DisplayName = null, MaterialEdit? MaterialEdit = null, int FileIndex = 0, Guid DownloadId = default, bool Height = false,
+    int RawSize = 0);
 
-internal sealed class Room
+internal sealed partial class Room
 {
     private const int MaxLineBytes = 32768;
     private const int MaxEntities = 5000;
@@ -231,6 +232,7 @@ internal sealed class Room
                     if (peers.Remove(peer))
                     {
                         CancelTerrainForPeer(peer);
+                        RemoveNavigationPeer(peer);
                         RemoveObjectBarrierPeer(peer);
                         Broadcast(new { type = "presence", peerId = peer.Id, id = (string?)null, mode = (string?)null });
                         Broadcast(new { type = "camera_remove", peerId = peer.Id });
@@ -337,6 +339,12 @@ internal sealed class Room
             Console.WriteLine("Map transfer: all messages queued");
             return true;
         }
+        catch (IncompleteFloraException)
+        {
+            Console.WriteLine("Map transfer: incomplete FLR2 data");
+            await peer.SendAsync(new { type = "map_error", code = "incomplete_flora" }, cancel);
+            return false;
+        }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
         {
             Console.WriteLine("Map transfer: failed " + ex.GetType().Name);
@@ -373,6 +381,8 @@ internal sealed class Room
                 return;
             }
             if (!peer.Ready) { Error(peer, msg, "not_ready"); return; }
+            if (msg.Type is not null && msg.Type.StartsWith("nav_", StringComparison.Ordinal))
+            { HandleNavigation(peer, msg); return; }
             if (msg.Type is not null && msg.Type.StartsWith("terrain_", StringComparison.Ordinal))
             { HandleTerrain(peer, msg); return; }
             if (msg.Type is "sync_barrier" or "sync_barrier_ack" or "sync_barrier_cancel")
@@ -489,11 +499,12 @@ internal sealed class Room
     // One unacknowledged chunk per transfer bounds backpressure all the way
     // through the local TCP/Steam bridge. This route only transports data; it
     // does not claim that the editor has applied or saved the terrain.
-    private sealed class TerrainPull(Peer owner, Peer guest, string requestId, string baselineHash, string? previousHash)
+    private sealed class TerrainPull(Peer owner, Peer guest, string requestId, string baselineHash, string? previousHash, bool height)
     {
         public Peer Owner { get; } = owner;
         public Peer Guest { get; } = guest;
         public string RequestId { get; } = requestId;
+        public bool Height { get; } = height;
         public string BaselineHash { get; } = baselineHash;
         public string? PreviousHash { get; } = previousHash;
         public bool BaselineSelected { get; set; }
@@ -506,7 +517,7 @@ internal sealed class Room
         public long Updated { get; set; } = Stopwatch.GetTimestamp();
     }
     private enum TerrainRelayPhase { WaitingReady, Ready, WaitingChunkAck, WaitingFinish }
-    private sealed record TerrainFlush(Peer Owner, Peer Guest, string RequestId, long Created);
+    private sealed record TerrainFlush(Peer Owner, Peer Guest, string RequestId, long Created, bool Height);
     private sealed class ObjectBarrier(Peer sender, string requestId, IEnumerable<Peer> targets)
     {
         public Peer Sender { get; } = sender;
@@ -567,35 +578,35 @@ internal sealed class Room
         if (msg.Type == "terrain_flush_request")
         {
             var owner = peers.FirstOrDefault(p => p.IsOwner && p.Ready);
-            if (peer.IsOwner || owner is null || !IsCanonicalId(msg.RequestId) || terrainFlushes.Count >= MaxClients - 1 ||
-                terrainFlushes.ContainsKey(msg.RequestId!) || terrainFlushes.Values.Any(f => f.Guest == peer))
+            if (peer.IsOwner || owner is null || !IsCanonicalId(msg.RequestId) || terrainFlushes.Values.Count(f => f.Height == msg.Height) >= MaxClients - 1 ||
+                terrainFlushes.ContainsKey(msg.RequestId!) || terrainFlushes.Values.Any(f => f.Guest == peer && f.Height == msg.Height))
             { TerrainError(peer, msg, "invalid_flush_request"); return; }
-            var flush = new TerrainFlush(owner, peer, msg.RequestId!, Stopwatch.GetTimestamp());
+            var flush = new TerrainFlush(owner, peer, msg.RequestId!, Stopwatch.GetTimestamp(), msg.Height);
             terrainFlushes.Add(flush.RequestId, flush);
-            owner.Send(new { type = "terrain_flush_request", requestId = flush.RequestId, fromPeerId = peer.Id });
+            owner.Send(new { type = "terrain_flush_request", height = flush.Height, requestId = flush.RequestId, fromPeerId = peer.Id });
             return;
         }
         if (msg.Type == "terrain_flush_started")
         {
-            if (!peer.IsOwner || !IsCanonicalId(msg.RequestId) || !terrainFlushes.TryGetValue(msg.RequestId!, out var flush) ||
+            if (!peer.IsOwner || !IsCanonicalId(msg.RequestId) || !terrainFlushes.TryGetValue(msg.RequestId!, out var flush) || flush.Height != msg.Height ||
                 flush.Owner != peer || flush.Guest.Id != msg.TargetPeerId || !peers.Contains(flush.Guest))
             { TerrainError(peer, msg, "invalid_flush_request"); return; }
             terrainFlushes.Remove(flush.RequestId);
-            flush.Guest.Send(new { type = "terrain_flush_started", requestId = flush.RequestId, fromPeerId = peer.Id });
+            flush.Guest.Send(new { type = "terrain_flush_started", height = flush.Height, requestId = flush.RequestId, fromPeerId = peer.Id });
             return;
         }
         if (msg.Type == "terrain_flush_cancel")
         {
-            if (!IsCanonicalId(msg.RequestId) || !terrainFlushes.TryGetValue(msg.RequestId!, out var flush) || flush.Guest != peer)
+            if (!IsCanonicalId(msg.RequestId) || !terrainFlushes.TryGetValue(msg.RequestId!, out var flush) || flush.Height != msg.Height || flush.Guest != peer)
             { TerrainError(peer, msg, "invalid_flush_request"); return; }
             terrainFlushes.Remove(flush.RequestId);
-            if (peers.Contains(flush.Owner)) flush.Owner.Send(new { type = "terrain_flush_cancelled", requestId = flush.RequestId });
+            if (peers.Contains(flush.Owner)) flush.Owner.Send(new { type = "terrain_flush_cancelled", height = flush.Height, requestId = flush.RequestId });
             return;
         }
         if (msg.Type == "terrain_peers")
         {
             if (!peer.IsOwner) { TerrainError(peer, msg, "not_owner"); return; }
-            peer.Send(new { type = "terrain_peers", peers = peers.Where(p => p != peer && !p.IsOwner && p.Ready).Select(p => p.Id).ToArray() });
+            peer.Send(new { type = "terrain_peers", height = msg.Height, peers = peers.Where(p => p != peer && !p.IsOwner && p.Ready).Select(p => p.Id).ToArray() });
             return;
         }
         if (msg.Type == "terrain_request")
@@ -605,17 +616,17 @@ internal sealed class Room
             { TerrainError(peer, msg, "peer_unavailable"); return; }
             if (!peer.IsOwner || guest is null || guest == peer || guest.IsOwner || !IsCanonicalId(msg.RequestId) ||
                 !ValidTerrainHash(msg.Sha256) || (msg.PreviousSha256 is not null && !ValidTerrainHash(msg.PreviousSha256)) ||
-                terrainPulls.Count >= MaxClients - 1 || terrainPulls.ContainsKey(msg.RequestId!) ||
-                terrainPulls.Values.Any(p => p.Guest == guest))
+                terrainPulls.Values.Count(p => p.Height == msg.Height) >= MaxClients - 1 || terrainPulls.ContainsKey(msg.RequestId!) ||
+                terrainPulls.Values.Any(p => p.Guest == guest && p.Height == msg.Height))
             { TerrainError(peer, msg, "invalid_request"); return; }
-            var pull = new TerrainPull(peer, guest, msg.RequestId!, msg.Sha256!, msg.PreviousSha256);
+            var pull = new TerrainPull(peer, guest, msg.RequestId!, msg.Sha256!, msg.PreviousSha256, msg.Height);
             terrainPulls.Add(pull.RequestId, pull);
-            peer.Send(new { type = "terrain_request_started", requestId = pull.RequestId, peerId = guest.Id });
-            guest.Send(new { type = "terrain_request", requestId = pull.RequestId, fromPeerId = peer.Id,
+            peer.Send(new { type = "terrain_request_started", height = pull.Height, requestId = pull.RequestId, peerId = guest.Id });
+            guest.Send(new { type = "terrain_request", height = pull.Height, requestId = pull.RequestId, fromPeerId = peer.Id,
                 baselineSha256 = pull.BaselineHash, previousSha256 = pull.PreviousHash });
             return;
         }
-        if (!IsCanonicalId(msg.RequestId) || !terrainPulls.TryGetValue(msg.RequestId!, out var current) ||
+        if (!IsCanonicalId(msg.RequestId) || !terrainPulls.TryGetValue(msg.RequestId!, out var current) || current.Height != msg.Height ||
             (current.Owner != peer && current.Guest != peer))
         { TerrainError(peer, msg, "unknown_request"); return; }
         current.Updated = Stopwatch.GetTimestamp();
@@ -630,7 +641,7 @@ internal sealed class Room
             { TerrainError(peer, msg, "invalid_baseline"); return; }
             current.GuestOfferedHash = msg.Sha256;
             current.GuestOfferedPrevious = msg.PreviousSha256;
-            other.Send(new { type = "terrain_baseline_offer", requestId = current.RequestId, fromPeerId = peer.Id,
+            other.Send(new { type = "terrain_baseline_offer", height = current.Height, requestId = current.RequestId, fromPeerId = peer.Id,
                 sha256 = msg.Sha256, previousSha256 = msg.PreviousSha256 });
             return;
         }
@@ -642,7 +653,7 @@ internal sealed class Room
             { TerrainError(peer, msg, "invalid_baseline"); return; }
             current.GuestOfferAccepted = true;
             current.GuestAcceptedHash = msg.Sha256;
-            other.Send(new { type = "terrain_baseline_use", requestId = current.RequestId, fromPeerId = peer.Id, sha256 = msg.Sha256 });
+            other.Send(new { type = "terrain_baseline_use", height = current.Height, requestId = current.RequestId, fromPeerId = peer.Id, sha256 = msg.Sha256 });
             return;
         }
         if (msg.Type == "terrain_baseline")
@@ -653,7 +664,7 @@ internal sealed class Room
                     (!current.GuestOfferAccepted || msg.Sha256 != current.GuestAcceptedHash)))
             { TerrainError(peer, msg, "invalid_baseline"); return; }
             current.BaselineSelected = true;
-            other.Send(new { type = "terrain_baseline", requestId = current.RequestId, fromPeerId = peer.Id, sha256 = msg.Sha256 });
+            other.Send(new { type = "terrain_baseline", height = current.Height, requestId = current.RequestId, fromPeerId = peer.Id, sha256 = msg.Sha256 });
             return;
         }
         if (msg.Type == "terrain_keepalive")
@@ -666,7 +677,7 @@ internal sealed class Room
             if (peer != current.Guest || current.GuestDone || terrainTransfers.Values.Any(t => t.Pull == current))
             { TerrainError(peer, msg, "invalid_state"); return; }
             current.GuestDone = true;
-            other.Send(new { type = "terrain_done", requestId = current.RequestId, fromPeerId = peer.Id });
+            other.Send(new { type = "terrain_done", height = current.Height, requestId = current.RequestId, fromPeerId = peer.Id });
             return;
         }
         if (msg.Type == "terrain_finish")
@@ -674,14 +685,14 @@ internal sealed class Room
             if (peer != current.Owner || !current.GuestDone || current.FinishSent || terrainTransfers.Values.Any(t => t.Pull == current))
             { TerrainError(peer, msg, "invalid_state"); return; }
             current.FinishSent = true;
-            other.Send(new { type = "terrain_finish", requestId = current.RequestId, fromPeerId = peer.Id });
+            other.Send(new { type = "terrain_finish", height = current.Height, requestId = current.RequestId, fromPeerId = peer.Id });
             return;
         }
         if (msg.Type == "terrain_finish_ack")
         {
             if (peer != current.Guest || !current.FinishSent || terrainTransfers.Values.Any(t => t.Pull == current))
             { TerrainError(peer, msg, "invalid_state"); return; }
-            other.Send(new { type = "terrain_finish_ack", requestId = current.RequestId, fromPeerId = peer.Id });
+            other.Send(new { type = "terrain_finish_ack", height = current.Height, requestId = current.RequestId, fromPeerId = peer.Id });
             terrainPulls.Remove(current.RequestId);
             return;
         }
@@ -694,8 +705,8 @@ internal sealed class Room
             int minBytes = paint ? 64 : 24;
             int maxBytes = paint ? 8 * 1024 * 1024 : 24 + 12 * TerrainPatch.MaxSamples;
             if (!allowedDirection || !IsCanonicalId(msg.TransferId) || terrainTransfers.ContainsKey(msg.TransferId!) ||
-                terrainTransfers.Count >= MaxClients - 1 || terrainTransfers.Values.Any(t => t.Pull == current) ||
-                msg.TransferVersion is not (0 or 1 or 2) || (!paint && msg.TransferKind is not null) ||
+                terrainTransfers.Values.Count(t => t.Pull.Height == msg.Height) >= MaxClients - 1 || terrainTransfers.Values.Any(t => t.Pull == current) ||
+                (msg.Height && !paint) || msg.TransferVersion is not (0 or 1 or 2) || (!paint && msg.TransferKind is not null) ||
                 (paint && msg.TransferKind is not (null or "paint_delta" or "paint_ack")) ||
                 (paint && peer == current.Guest && !current.GuestDone && msg.TransferKind == "paint_ack") ||
                 msg.Size < minBytes || msg.Size > maxBytes || msg.NodeX < 0 || msg.NodeX > TerrainPatch.MaxNodeIndex ||
@@ -703,7 +714,7 @@ internal sealed class Room
             { TerrainError(peer, msg, "invalid_transfer"); return; }
             var relay = new TerrainRelay(current, peer, other, msg.TransferId!, msg.Size);
             terrainTransfers.Add(relay.Id, relay);
-            other.Send(new { type = "terrain_begin", requestId = current.RequestId, transferId = relay.Id, fromPeerId = peer.Id,
+            other.Send(new { type = "terrain_begin", height = current.Height, requestId = current.RequestId, transferId = relay.Id, fromPeerId = peer.Id,
                 nodeX = msg.NodeX, nodeY = msg.NodeY, size = msg.Size, sha256 = msg.Sha256, transferVersion = paint ? 2 : 1, transferKind = msg.TransferKind });
             return;
         }
@@ -714,7 +725,7 @@ internal sealed class Room
             if (t.Receiver != peer || t.Phase != TerrainRelayPhase.WaitingReady)
             { TerrainError(peer, msg, "invalid_state"); return; }
             t.Phase = TerrainRelayPhase.Ready;
-            other.Send(new { type = "terrain_ready", requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id });
+            other.Send(new { type = "terrain_ready", height = current.Height, requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id });
             return;
         }
         if (msg.Type == "terrain_chunk")
@@ -723,7 +734,7 @@ internal sealed class Room
             { TerrainError(peer, msg, "invalid_chunk"); return; }
             t.PendingEnd = t.Offset + count;
             t.Phase = TerrainRelayPhase.WaitingChunkAck;
-            other.Send(new { type = "terrain_chunk", requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id, offset = t.Offset, data = msg.Data });
+            other.Send(new { type = "terrain_chunk", height = current.Height, requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id, offset = t.Offset, data = msg.Data });
             return;
         }
         if (msg.Type == "terrain_chunk_ack")
@@ -732,7 +743,7 @@ internal sealed class Room
             { TerrainError(peer, msg, "invalid_ack"); return; }
             t.Offset = t.PendingEnd;
             t.Phase = TerrainRelayPhase.Ready;
-            other.Send(new { type = "terrain_chunk_ack", requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id, offset = t.Offset });
+            other.Send(new { type = "terrain_chunk_ack", height = current.Height, requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id, offset = t.Offset });
             return;
         }
         if (msg.Type == "terrain_end")
@@ -740,14 +751,14 @@ internal sealed class Room
             if (t.Sender != peer || t.Phase != TerrainRelayPhase.Ready || t.Offset != t.Size)
             { TerrainError(peer, msg, "invalid_state"); return; }
             t.Phase = TerrainRelayPhase.WaitingFinish;
-            other.Send(new { type = "terrain_end", requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id });
+            other.Send(new { type = "terrain_end", height = current.Height, requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id });
             return;
         }
         if (msg.Type == "terrain_complete")
         {
             if (t.Receiver != peer || t.Phase != TerrainRelayPhase.WaitingFinish)
             { TerrainError(peer, msg, "invalid_state"); return; }
-            other.Send(new { type = "terrain_complete", requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id });
+            other.Send(new { type = "terrain_complete", height = current.Height, requestId = current.RequestId, transferId = t.Id, fromPeerId = peer.Id });
             terrainTransfers.Remove(t.Id);
             return;
         }
@@ -760,8 +771,8 @@ internal sealed class Room
         foreach (var flush in terrainFlushes.Values.Where(f => now - f.Created > 120L * Stopwatch.Frequency).ToArray())
         {
             terrainFlushes.Remove(flush.RequestId);
-            if (peers.Contains(flush.Guest)) flush.Guest.Send(new { type = "terrain_error", requestId = flush.RequestId, code = "flush_timeout" });
-            if (peers.Contains(flush.Owner)) flush.Owner.Send(new { type = "terrain_flush_cancelled", requestId = flush.RequestId });
+            if (peers.Contains(flush.Guest)) flush.Guest.Send(new { type = "terrain_error", height = flush.Height, requestId = flush.RequestId, code = "flush_timeout" });
+            if (peers.Contains(flush.Owner)) flush.Owner.Send(new { type = "terrain_flush_cancelled", height = flush.Height, requestId = flush.RequestId });
         }
         foreach (var pull in terrainPulls.Values.Where(p => now - p.Updated > 120L * Stopwatch.Frequency).ToArray())
             CancelTerrainPull(pull, "timeout");
@@ -771,8 +782,8 @@ internal sealed class Room
         foreach (var flush in terrainFlushes.Values.Where(f => f.Owner == peer || f.Guest == peer).ToArray())
         {
             terrainFlushes.Remove(flush.RequestId);
-            if (peer != flush.Guest && peers.Contains(flush.Guest)) flush.Guest.Send(new { type = "terrain_error", requestId = flush.RequestId, code = "peer_disconnected" });
-            if (peer != flush.Owner && peers.Contains(flush.Owner)) flush.Owner.Send(new { type = "terrain_flush_cancelled", requestId = flush.RequestId });
+            if (peer != flush.Guest && peers.Contains(flush.Guest)) flush.Guest.Send(new { type = "terrain_error", height = flush.Height, requestId = flush.RequestId, code = "peer_disconnected" });
+            if (peer != flush.Owner && peers.Contains(flush.Owner)) flush.Owner.Send(new { type = "terrain_flush_cancelled", height = flush.Height, requestId = flush.RequestId });
         }
         foreach (var pull in terrainPulls.Values.Where(p => p.Owner == peer || p.Guest == peer).ToArray())
             CancelTerrainPull(pull, "peer_disconnected");
@@ -781,11 +792,11 @@ internal sealed class Room
     {
         foreach (string id in terrainTransfers.Values.Where(t => t.Pull == pull).Select(t => t.Id).ToArray()) terrainTransfers.Remove(id);
         terrainPulls.Remove(pull.RequestId);
-        if (peers.Contains(pull.Owner)) pull.Owner.Send(new { type = "terrain_cancelled", requestId = pull.RequestId, code = reason });
-        if (peers.Contains(pull.Guest)) pull.Guest.Send(new { type = "terrain_cancelled", requestId = pull.RequestId, code = reason });
+        if (peers.Contains(pull.Owner)) pull.Owner.Send(new { type = "terrain_cancelled", height = pull.Height, requestId = pull.RequestId, code = reason });
+        if (peers.Contains(pull.Guest)) pull.Guest.Send(new { type = "terrain_cancelled", height = pull.Height, requestId = pull.RequestId, code = reason });
     }
     private static void TerrainError(Peer peer, Message msg, string code) =>
-        peer.Send(new { type = "terrain_error", code, requestId = msg.RequestId, transferId = msg.TransferId });
+        peer.Send(new { type = "terrain_error", height = msg.Height, code, requestId = msg.RequestId, transferId = msg.TransferId });
     private static bool ValidTerrainHash(string? hash) => hash is { Length: 64 } && hash.All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
     private static bool ValidTerrainChunk(string? data, out int length)
     {

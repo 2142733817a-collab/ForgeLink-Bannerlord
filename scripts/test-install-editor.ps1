@@ -37,7 +37,7 @@ foreach ($language in @('ForgeTools','ru','ja','ko','fr','de','es')) {
     if ((Get-FileHash -LiteralPath (Join-Path $taskGood $relative)).Hash -ne
         (Get-FileHash -LiteralPath (Join-Path $taskPackage $relative)).Hash) { throw "Language install failed: $language" }
 }
-if (([xml](Get-Content -LiteralPath (Join-Path $taskGood 'SubModule.xml') -Raw)).Module.Version.value -ne 'v0.5.69' -or
+if (([xml](Get-Content -LiteralPath (Join-Path $taskGood 'SubModule.xml') -Raw)).Module.Version.value -ne 'v0.5.72' -or
     (Get-Content -LiteralPath (Join-Path $taskGood 'AutoSave\Settings.xml') -Raw) -ne 'keep original settings' -or
     (Get-Content -LiteralPath (Join-Path $taskGood 'AutoSave\Backups\my_map.zip') -Raw) -ne 'keep map archive' -or
     (Get-FileHash -LiteralPath (Join-Path $taskGood 'bin\Win64_Shipping_wEditor\EditorChinese.Native.dll')).Hash -ne

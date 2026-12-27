@@ -9,6 +9,8 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../ForgeLink.Protocol/NavigationMeshData.cs" Link="NavigationMeshData.cs" />
+    <Compile Include="../ForgeLink.Protocol/NavigationTransfer.cs" Link="NavigationTransfer.cs" />
     <Compile Include="../ForgeLink.Shared/PrtJob.cs" Link="PrtJob.cs" />
     <Compile Include="../ForgeLink.Protocol/PlayerNames.cs" Link="PlayerNames.cs" />
     <Compile Include="../ForgeLink.Protocol/ManagedScriptCatalogWire.cs" Link="ManagedScriptCatalogWire.cs" />

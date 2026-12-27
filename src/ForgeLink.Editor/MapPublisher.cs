@@ -50,6 +50,7 @@ namespace ForgeLink.Editor
             string sourceScene = Under(stage, "SceneObj", original);
             string sourceEdit = Under(stage, "SceneEditData", original);
             EnsureDirectory(sourceScene);
+            MapTransfer.CheckFloraFile(sourceScene);
             if (Directory.Exists(sourceEdit)) EnsureDirectory(sourceEdit);
             string sceneParent = Under(module, "SceneObj"), editParent = Under(module, "SceneEditData");
             Directory.CreateDirectory(sceneParent); EnsureDirectory(sceneParent);

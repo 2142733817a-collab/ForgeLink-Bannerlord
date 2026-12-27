@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+    <Compile Include="../../src/ForgeLink.Editor/Network.cs" Link="Network.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PaintSyncClient.cs" Link="PaintSyncClient.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/PaintSessionRuntime.cs" Link="PaintSessionRuntime.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/SavedPaintBaselines.cs" Link="SavedPaintBaselines.cs" />
+    <Compile Include="../../src/ForgeLink.Editor/TerrainSyncSchedule.cs" Link="TerrainSyncSchedule.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/VersionInfo.cs" Link="VersionInfo.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainDelta.cs" Link="TerrainDelta.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainTransfer.cs" Link="TerrainTransfer.cs" />
+    <Compile Include="../../src/ForgeLink.Protocol/TerrainPaint*.cs" Link="%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,5 @@
 <Module>
-  <Name value="ForgeTools"/><Id value="ForgeTools"/><Version value="v0.5.69"/>
+  <Name value="ForgeTools"/><Id value="ForgeTools"/><Version value="v0.5.72"/>
   <SingleplayerModule value="true"/><MultiplayerModule value="false"/>
   <DependedModules><DependedModule Id="Native"/></DependedModules>
   <SubModules><SubModule><Name value="ForgeTools"/><DLLName value="ForgeTools.Editor.dll"/>

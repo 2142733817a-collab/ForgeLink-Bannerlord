@@ -320,6 +320,27 @@ try
         Native.Click(downloadedButton);
         NativeRoomWindow.Tick(window, room);
         if (room.OpenDownloaded != 1) throw new Exception("Downloaded map button did not call its handler.");
+        var navToggle = Child(dialog, "navigation", "QPushButton");
+        if (navToggle == IntPtr.Zero || !Native.NavHidden(navToggle))
+            throw new Exception("Navigation control should be hidden offline.");
+        room.ShowNavigation = true;
+        room.CanToggleNavigation = false;
+        NativeRoomWindow.Tick(window, room);
+        if (Native.NavHidden(navToggle) || Native.Enabled(navToggle))
+            throw new Exception("Navigation control must be visible and disabled while occupied.");
+        Native.Click(navToggle);
+        NativeRoomWindow.Tick(window, room);
+        if (room.NavToggles != 0) throw new Exception("Disabled navigation control sent a request.");
+        room.CanToggleNavigation = true;
+        NativeRoomWindow.Tick(window, room);
+        Native.Click(navToggle);
+        NativeRoomWindow.Tick(window, room);
+        Native.Click(navToggle);
+        NativeRoomWindow.Tick(window, room);
+        if (room.NavToggles != 2) throw new Exception("Navigation acquire/release buttons did not call the model.");
+        room.ShowNavigation = false;
+        NativeRoomWindow.Tick(window, room);
+        if (!Native.NavHidden(navToggle)) throw new Exception("Navigation control remained after disconnect.");
         IntPtr qtText;
         Native.FromUtf16(out qtText, "测试-room-123", "测试-room-123".Length);
         try { Native.SetLineText(input, ref qtText); }
@@ -420,6 +441,73 @@ try
             NativeToolbarGuard.Update(window, layoutPath, false, false);
             if (Native.Enabled(fileButtons[1])) throw new Exception("Previously disabled save button was enabled on disconnect.");
             Native.SetEnabled(fileButtons[1], true);
+            int claims = 0, leaves = 0;
+            var nav = terrainButtons[1];
+            var navAction = Native.DefaultNavAction(nav);
+            Native.MakeNavCheckable(navAction, true);
+            Native.Resize(window, 2500, 820);
+            Native.Show(terrainBar); Native.Show(nav); Native.ProcessEvents(0);
+            void Nav(NavigationMode mode, bool guest)
+            {
+                NativeToolbarGuard.ConfigureNavigation(mode, () => claims++, () => leaves++);
+                NativeToolbarGuard.Update(window, layoutPath, true, guest);
+            }
+            Nav(NavigationMode.Available, true);
+            var request = (IntPtr)typeof(NativeToolbarGuard).GetMethod("FindRequest", BindingFlags.NonPublic | BindingFlags.Static)
+                .Invoke(null, new object[]{ nav });
+            if (request == IntPtr.Zero || !Native.Enabled(request) || Native.NavHidden(request) ||
+                Native.Enabled(nav) || Native.NavActionEnabled(navAction))
+                throw new Exception("Idle navigation must request ownership before entering the tool. originalHidden=" +
+                    Native.NavHidden(nav) + ", originalEnabled=" + Native.Enabled(nav) + ", actionEnabled=" + Native.NavActionEnabled(navAction) +
+                    ", request=" + (request == IntPtr.Zero ? "missing" : ("hidden:" + Native.NavHidden(request) + ", enabled:" + Native.Enabled(request))));
+            Native.Resize(window, 180, 400); Native.ProcessEvents(0);
+            Nav(NavigationMode.Available, true);
+            if (Native.NavHidden(nav) && !Native.NavHidden(request)) throw new Exception("Navigation request outlived a collapsed button.");
+            Native.Resize(window, 2500, 820); Native.ProcessEvents(0);
+            Nav(NavigationMode.Available, true);
+            if (Native.NavHidden(nav) || Native.NavHidden(request)) throw new Exception("Navigation failed to recover from resize.");
+            Native.Click(request);
+            Nav(NavigationMode.Available, true);
+            if (claims != 1 || !Native.NavHidden(request) || Native.NavChecked(nav)) throw new Exception("Request entered native mode before permission.");
+            Nav(NavigationMode.Locked, false);
+            Native.Click(nav);
+            if (Native.Enabled(nav) || Native.NavActionEnabled(navAction) || !Native.NavHidden(request) ||
+                Native.NavChecked(nav) || !Native.Enabled(fileButtons[1])) throw new Exception("Host was not locked while a guest edits.");
+            Nav(NavigationMode.Editing, true);
+            Nav(NavigationMode.Editing, true);
+            if (!Native.Enabled(nav) || !Native.NavActionEnabled(navAction) || !Native.NavChecked(nav) || Native.Enabled(fileButtons[1]))
+                throw new Exception("Guest grant failed to select the navigation tool or enabled Save.");
+            Native.Click(nav); Nav(NavigationMode.Editing, true);
+            if (leaves != 1) throw new Exception("Leaving the navigation tool did not start handoff.");
+            Nav(NavigationMode.Locked, true);
+            if (Native.Enabled(nav) || Native.NavActionEnabled(navAction) || !Native.NavHidden(request))
+                throw new Exception("Guest tool should be disabled while another person edits.");
+            // Build 26566104 sends a toolbar command without ever checking
+            // its QAction. The engine mode, not the check state, owns the lease.
+            Native.MakeNavCheckable(navAction, false);
+            bool engineMode = false;
+            void CommandNav()
+            {
+                NativeToolbarGuard.ConfigureNavigation(NavigationMode.Editing, () => claims++, () => leaves++, () => engineMode);
+                NativeToolbarGuard.Update(window, layoutPath, true, false);
+            }
+            CommandNav();
+            engineMode = true;
+            CommandNav();
+            Thread.Sleep(1050);
+            CommandNav();
+            if (Native.NavChecked(nav) || !Native.Enabled(nav) || leaves != 1)
+                throw new Exception("A non-checkable navigation command lost its active lease.");
+            engineMode = false;
+            CommandNav();
+            if (leaves != 2) throw new Exception("A non-checkable navigation command did not release on mode change.");
+            Nav(NavigationMode.Available, false);
+            if (Native.NavHidden(request)) throw new Exception("Host could not request a free tool.");
+            NativeToolbarGuard.ConfigureNavigation(NavigationMode.Default, null, null);
+            NativeToolbarGuard.Update(window, layoutPath, false, false);
+            if (!Native.Enabled(nav) || !Native.NavActionEnabled(navAction) || !Native.NavHidden(request))
+                throw new Exception("Native navigation button was not restored after leaving.");
+            Console.WriteLine("PASS navigation request, exclusive owner and guest modes, release and restore");
             File.WriteAllText(layoutPath, "<toolbar_buttons><button name=\"start_mission_button\"/></toolbar_buttons>");
             bool rejected = false;
             try { NativeToolbarGuard.Update(window, layoutPath, true, true); } catch (InvalidOperationException) { rejected = true; }
@@ -506,6 +594,11 @@ static class Native
     [DllImport("Qt5Widgets.dll", EntryPoint = "?resize@QWidget@@QEAAXHH@Z", CallingConvention = CallingConvention.Cdecl)] public static extern void Resize(IntPtr widget, int width, int height);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?width@QWidget@@QEBAHXZ", CallingConvention = CallingConvention.Cdecl)] public static extern int WidgetWidth(IntPtr widget);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?click@QAbstractButton@@QEAAXXZ", CallingConvention = CallingConvention.Cdecl)] public static extern void Click(IntPtr button);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?defaultAction@QToolButton@@QEBAPEAVQAction@@XZ")] public static extern IntPtr DefaultNavAction(IntPtr button);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?setCheckable@QAction@@QEAAX_N@Z")] public static extern void MakeNavCheckable(IntPtr action, [MarshalAs(UnmanagedType.I1)] bool value);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?isChecked@QAbstractButton@@QEBA_NXZ")] [return:MarshalAs(UnmanagedType.I1)] public static extern bool NavChecked(IntPtr button);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?isHidden@QWidget@@QEBA_NXZ")] [return:MarshalAs(UnmanagedType.I1)] public static extern bool NavHidden(IntPtr button);
+    [DllImport("Qt5Widgets.dll", EntryPoint = "?isEnabled@QAction@@QEBA_NXZ")] [return:MarshalAs(UnmanagedType.I1)] public static extern bool NavActionEnabled(IntPtr action);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?show@QWidget@@QEAAXXZ", CallingConvention = CallingConvention.Cdecl)] public static extern void Show(IntPtr widget);
     [DllImport("Qt5Widgets.dll", EntryPoint = "??0QDockWidget@@QEAA@PEAVQWidget@@V?$QFlags@W4WindowType@Qt@@@@@Z", CallingConvention = CallingConvention.Cdecl)] public static extern IntPtr NewDock(IntPtr dock, IntPtr parent, int flags);
     [DllImport("Qt5Widgets.dll", EntryPoint = "?addDockWidget@QMainWindow@@QEAAXW4DockWidgetArea@Qt@@PEAVQDockWidget@@@Z", CallingConvention = CallingConvention.Cdecl)] public static extern void AddDock(IntPtr window, int area, IntPtr dock);
@@ -602,8 +695,13 @@ sealed class FakeAi : INativeAiModel
     public void ActivateAction() { if (ActionButtonText == "暂停") Pause(); else Send(); }
 }
 
-sealed class FakeRoom : INativeRoomModel
+sealed class FakeRoom : INativeRoomModel, INavigationRoomModel
 {
+    public bool ShowNavigation { get; set; }
+    public bool CanToggleNavigation { get; set; }
+    public int NavToggles;
+    public string NavigationLabel => NavToggles == 1 ? "结束编辑并同步导航网格" : "申请编辑导航网格";
+    public void ToggleNavigation() => NavToggles++;
     public string CloseWaitLabel => "继续等待同步";
     public string CloseSaveLabel => "保存后关闭";
     public string CloseCancelLabel => "取消关闭";

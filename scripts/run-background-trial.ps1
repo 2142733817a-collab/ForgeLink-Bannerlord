@@ -1,7 +1,10 @@
-param([Parameter(Mandatory=$true)][string]$RuntimeRoot,[ValidateRange(30,300)][int]$TimeoutSeconds=150,[switch]$WithTerrainRoom,[string]$SecondRuntimeRoot,[switch]$WithProductModule,[switch]$Visible,[switch]$NoDialogAutomation=$true,[Parameter(Mandatory=$true)][ValidateNotNullOrEmpty()][string]$ProfileRoot)
+param([Parameter(Mandatory=$true)][string]$RuntimeRoot,[ValidateRange(30,300)][int]$TimeoutSeconds=150,[switch]$WithTerrainRoom,[string]$SecondRuntimeRoot,[switch]$WithProductModule,[switch]$Visible,[switch]$NoDialogAutomation=$true,[Parameter(Mandatory=$true)][ValidateNotNullOrEmpty()][string]$ProfileRoot,
+      [string]$GameRoot='F:\steam\steamapps\common\Mount & Blade II Bannerlord',[switch]$LanSurface)
 $ErrorActionPreference = 'Stop'
 $taskWorkspace = Split-Path -Parent $PSScriptRoot
-$taskParent = [IO.Path]::GetFullPath((Join-Path $taskWorkspace 'work\isolated-terrain-trial')).TrimEnd('\')
+$GameRoot = [IO.Path]::GetFullPath($GameRoot).TrimEnd('\')
+$taskFolder = if ($LanSurface) { 'work\s' } else { 'work\isolated-terrain-trial' }
+$taskParent = [IO.Path]::GetFullPath((Join-Path $taskWorkspace $taskFolder)).TrimEnd('\')
 $taskRoot = [IO.Path]::GetFullPath($RuntimeRoot).TrimEnd('\')
 if ([IO.Path]::GetDirectoryName($taskRoot) -ne $taskParent -or [IO.Path]::GetFileName($taskRoot) -notmatch '^trial-[0-9a-f]{32}$') { throw 'Unexpected trial directory.' }
 if ((Get-Item -LiteralPath $taskRoot).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Trial root cannot be a link.' }
@@ -56,7 +59,7 @@ if (@(Get-ChildItem -LiteralPath $taskNewSceneDir -Force).Count -ne 2 -or
     @(Get-ChildItem -LiteralPath $taskNewEditDir -Force).Count -ne 0 -or
     [IO.File]::ReadAllText((Join-Path $taskNewSceneDir 'scene.xscene')) -cne $taskFreshXml) { throw 'The test map must be a newly generated empty scene.' }
 if ((Get-FileHash -LiteralPath (Join-Path $taskNewSceneDir 'atmosphere.xml') -Algorithm SHA256).Hash -ne
-    (Get-FileHash -LiteralPath 'F:\steam\steamapps\common\Mount & Blade II Bannerlord\Modules\Native\Atmospheres\conv_desert_noon_0.xml' -Algorithm SHA256).Hash) { throw 'Unexpected test atmosphere resource.' }
+    (Get-FileHash -LiteralPath (Join-Path $GameRoot 'Modules\Native\Atmospheres\conv_desert_noon_0.xml') -Algorithm SHA256).Hash) { throw 'Unexpected test atmosphere resource.' }
 foreach ($taskFreshDirectory in @('Modules\Native','Modules\Native\SceneObj','Modules\Native\SceneEditData')) {
     $taskItem=Get-Item -LiteralPath (Join-Path $taskRoot $taskFreshDirectory) -Force
     if (-not $taskItem.PSIsContainer -or ($taskItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'The trial Native scene directories must be local and isolated.' }
@@ -69,18 +72,19 @@ foreach ($taskPreview in $taskPreviews) {
     if (-not $taskPreview.PSIsContainer -or $taskPreview.Name -notin $taskPreviewNames -or ($taskPreview.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Unexpected startup preview.' }
     $taskFiles=@(Get-ChildItem -LiteralPath $taskPreview.FullName -Force)
     if ($taskFiles.Count -ne 2 -or @($taskFiles | Where-Object { $_.Name -notin @('scene.xscene','atmosphere.xml') -or $_.PSIsContainer -or ($_.Attributes -band [IO.FileAttributes]::ReparsePoint) }).Count -ne 0) { throw 'Unexpected startup preview data.' }
-    $taskSource=Join-Path 'F:\steam\steamapps\common\Mount & Blade II Bannerlord\Modules\Native\SceneObj' $taskPreview.Name
+    $taskSource=Join-Path (Join-Path $GameRoot 'Modules\Native\SceneObj') $taskPreview.Name
     foreach ($taskFileName in @('scene.xscene','atmosphere.xml')) {
         if ((Get-FileHash -LiteralPath (Join-Path $taskPreview.FullName $taskFileName) -Algorithm SHA256).Hash -ne
             (Get-FileHash -LiteralPath (Join-Path $taskSource $taskFileName) -Algorithm SHA256).Hash) { throw 'Unexpected startup preview content.' }
     }
     $taskXml=[Xml.XmlDocument]::new(); $taskXml.XmlResolver=$null; $taskXml.Load((Join-Path $taskPreview.FullName 'scene.xscene'))
     if ($taskXml.DocumentElement.GetAttribute('name') -cne $taskPreview.Name -or
-        $taskXml.DocumentElement.SelectSingleNode('terrain')?.GetAttribute('enabled') -cne 'false') { throw 'A startup preview unexpectedly contains terrain.' }
+        $null -eq $taskXml.DocumentElement.SelectSingleNode('terrain') -or
+        $taskXml.DocumentElement.SelectSingleNode('terrain').GetAttribute('enabled') -cne 'false') { throw 'A startup preview unexpectedly contains terrain.' }
 }
 if (Get-Process | Where-Object { $_.ProcessName -match '^(Bannerlord|Bannerlord\.Native|TaleWorlds\.MountAndBlade\.Launcher)$' }) { throw 'Bannerlord or its launcher is running; background trial not started.' }
 $taskBin = Join-Path $taskRoot 'bin\Win64_Shipping_wEditor'
-$taskExpectedBin = 'F:\steam\steamapps\common\Mount & Blade II Bannerlord\bin\Win64_Shipping_wEditor'
+$taskExpectedBin = Join-Path $GameRoot 'bin\Win64_Shipping_wEditor'
 function Assert-TaskTrialBin([string]$Root,[string]$Bin) {
     $taskLink=Get-Item -LiteralPath $Bin -Force
     if ($taskLink.LinkType -eq 'Junction' -and [IO.Path]::GetFullPath([string]($taskLink.Target | Select-Object -First 1)) -eq $taskExpectedBin) { return }
@@ -125,9 +129,19 @@ if ($SecondRuntimeRoot) {
     if ((Get-Item -LiteralPath $taskSecondModule).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Second trial module cannot be a link.' }
     $taskSecondExecutable=Join-Path $taskSecondBin 'Bannerlord.exe'
 }
-Add-Type -Path (Join-Path $PSScriptRoot 'TrialProcess.cs')
+$taskLauncher = Join-Path $PSScriptRoot 'TrialProcess.cs'
+if ($PSVersionTable.PSVersion.Major -lt 7) {
+    Add-Type -TypeDefinition ([IO.File]::ReadAllText($taskLauncher).Replace('#nullable disable',''))
+} else { Add-Type -Path $taskLauncher }
+$taskLanSurface = Test-Path -LiteralPath (Join-Path $taskRoot 'lan-surface-trial') -PathType Leaf
+if ($taskLanSurface -ne [bool]$LanSurface) { throw 'Unexpected LAN marker.' }
+if ($taskLanSurface -and (-not $WithProductModule -or $WithTerrainRoom -or $SecondRuntimeRoot)) { throw 'Invalid LAN trial options.' }
 . (Join-Path $PSScriptRoot 'restore-trial-clean-exit.ps1')
 function Get-TaskCompletionMarker([string]$Root) {
+    if ($taskLanSurface -and (Test-Path -LiteralPath (Join-Path $Root 'steam-host-check'))) { return 'PASS: Steam host ready and closed' }
+    if ($taskLanSurface -and (Test-Path -LiteralPath (Join-Path $Root 'steam-terrain-guest'))) { return 'PASS: Steam guest verified live terrain and disconnected' }
+    if ($taskLanSurface -and (Test-Path -LiteralPath (Join-Path $Root 'steam-terrain-trial'))) { return 'PASS: Steam host departure save and reopen' }
+    if ($taskLanSurface) { return 'PASS: LAN surface save and reopen' }
     foreach ($taskCase in @(
         @('new-blank-mock-observe-box','PASS: two mock Codex chats independently received Box data and four images through the real tool protocol'),
         @('new-blank-box-observation-product','PASS: product returned four Box views per chat, restored visibility and preserved a concurrent edit'),
@@ -221,7 +235,7 @@ try {
         if (-not $taskSoloResourceProbe -and (-not $taskSecondRoot -or -not $WithTerrainRoom)) { throw 'Product trial requires two isolated editors and a loopback room.' }
         $taskProductRoots = if ($taskSecondRoot) { @($taskRoot,$taskSecondRoot) } else { @($taskRoot) }
         foreach ($taskProductRoot in $taskProductRoots) {
-            $taskProduct=Join-Path $taskProductRoot 'Modules\ForgeLinkProductTrial'
+            $taskProduct=if ($taskLanSurface) { Join-Path $taskProductRoot 'Modules\ForgeTools' } else { Join-Path $taskProductRoot 'Modules\ForgeLinkProductTrial' }
             if (-not (Test-Path -LiteralPath (Join-Path $taskProductRoot 'paint-product-paired-trial') -PathType Leaf) -or
                 -not (Test-Path -LiteralPath (Join-Path $taskProduct 'SubModule.xml') -PathType Leaf) -or
                 ((Get-Item -LiteralPath $taskProduct).Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'Product trial module is missing or linked.' }
@@ -265,8 +279,13 @@ try {
         [Environment]::SetEnvironmentVariable('FORGELINK_TRIAL_PAIR_ROLE','guest','Process')
     }
     if (Get-Process | Where-Object { $_.ProcessName -match '^(Bannerlord|Bannerlord\.Native|TaleWorlds\.MountAndBlade\.Launcher)$' }) { throw 'Bannerlord or its launcher started during preparation; background trial not started.' }
-    $taskModules = if ($WithProductModule) { 'Native*ForgeLinkProductTrial*ForgeLinkTerrainTrial' } else { 'Native*ForgeLinkTerrainTrial' }
+    $taskModules = if ($taskLanSurface) { 'Native*ForgeTools*ForgeLinkTerrainTrial' } elseif ($WithProductModule) { 'Native*ForgeLinkProductTrial*ForgeLinkTerrainTrial' } else { 'Native*ForgeLinkTerrainTrial' }
     $taskTrial = [ForgeLinkHiddenDesktopTrial]::StartGame($taskExecutable,$taskBin,$taskModules)
+    if ($taskLanSurface) {
+        $taskChild = Get-Process -Id $taskTrial.ProcessId
+        $taskChild.PriorityClass = [Diagnostics.ProcessPriorityClass]::BelowNormal
+        $taskTrial.LimitTrialCpu(25)
+    }
     $taskOwnedTrials += @{Trial=$taskTrial;Root=$taskRoot}
     Write-Output "Background trial process: $($taskTrial.ProcessId) on $($taskTrial.DesktopPath)"
     if ($taskSecondRoot) {
@@ -291,6 +310,10 @@ try {
     $taskStopAfterEvidence = $false
     do {
         $taskDone=$taskTrial.Wait(0)
+        if ($taskLanSurface -and ((Get-Process -Name 'Bannerlord','Bannerlord.Native','TaleWorlds.MountAndBlade.Launcher' -ErrorAction SilentlyContinue |
+            Where-Object { $_.Id -ne $taskTrial.ProcessId }) -or (Test-Path -LiteralPath (Join-Path $taskWorkspace 'cancel-test')))) {
+            throw 'Trial stopped because the user opened the editor or requested a stop.'
+        }
         $taskSecondDone=if ($taskSecondTrial) { $taskSecondTrial.Wait(0) } else { $true }
         $taskFailedEarly=$false
         foreach ($taskPair in $taskOwnedTrials) {
@@ -301,7 +324,7 @@ try {
         if ($taskFailedEarly) { break }
         if (-not $taskDone -and -not $taskSecondTrial -and
             -not (Test-Path -LiteralPath (Join-Path $taskRoot 'new-blank-flora-normal-exit') -PathType Leaf) -and
-            ((Test-Path -LiteralPath (Join-Path $taskRoot 'new-blank-box-observation-product') -PathType Leaf) -or
+            ($taskLanSurface -or (Test-Path -LiteralPath (Join-Path $taskRoot 'new-blank-box-observation-product') -PathType Leaf) -or
              (Test-Path -LiteralPath (Join-Path $taskRoot 'new-blank-independent-view') -PathType Leaf) -or
              (Test-Path -LiteralPath (Join-Path $taskRoot 'new-blank-layer-settings-probe') -PathType Leaf) -or
              (Test-Path -LiteralPath (Join-Path $taskRoot 'new-blank-flora-ui-guard') -PathType Leaf) -or
@@ -319,7 +342,9 @@ try {
         elseif (-not $taskSecondDone) { [void]$taskSecondTrial.Wait(400) }
     } while ((-not $taskDone -or -not $taskSecondDone) -and [DateTime]::UtcNow -lt $taskDeadline)
     $taskTimedOut=(-not $taskFailedEarly -and -not $taskStopAfterEvidence -and (-not $taskDone -or -not $taskSecondDone))
-    if ($taskTimedOut) { Write-Output 'Background trial timed out; only its isolated process groups were stopped.' }
+    if ($taskTimedOut) {
+        Write-Output 'Background trial timed out; only its isolated process groups were stopped.'
+    }
     elseif ($taskFailedEarly) { Write-Output 'A background trial reported failure; its isolated process groups will be stopped.' }
     elseif ($taskStopAfterEvidence) {
         Write-Output 'Feature assertions finished; the isolated editor will be stopped by the test harness. Normal editor shutdown is not tested.'

@@ -172,6 +172,7 @@ namespace ForgeLink.Editor
             if (type == "error") throw new InvalidOperationException(code == "handshake_rejected" ? "地图下载被拒绝：请检查房间码和版本。" : "房间拒绝地图下载。");
             if (type != "map_error") return;
             if (code == "map_busy") throw new RoomBusyException();
+            if (code == "incomplete_flora") throw new InvalidOperationException(IncompleteFloraException.Text);
             throw new InvalidOperationException(code == "map_not_saved" ? "房主尚未保存地图，请房主先手动保存并重新创建房间。" :
                 "房主地图不可用或传输期间发生变化，请保存后重试。");
         }

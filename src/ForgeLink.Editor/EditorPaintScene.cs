@@ -10,21 +10,22 @@ using Path = System.IO.Path;
 
 namespace ForgeLink.Editor
 {
-    // Experimental adapter; the source session integration remains unreleased
-    // while bootstrap, reconnect and real editing are being tested.
-    internal sealed class EditorPaintScene : IPaintSyncScene
+    internal sealed class EditorPaintScene : IIncrementalPaintScene
     {
         private readonly Func<Scene> currentScene;
         private readonly UIntPtr pointer;
         private readonly string sceneFile, schema;
         private readonly string[] names;
+        private readonly bool height;
+        private float[] sampleBuffer;
         private long fileLength, fileTime, lastBusy;
         [DllImport("user32.dll")] private static extern short GetAsyncKeyState(int key);
         [DllImport("Qt5Widgets.dll", EntryPoint = "?activeModalWidget@QApplication@@SAPEAVQWidget@@XZ", CallingConvention = CallingConvention.Cdecl)]
         private static extern IntPtr ActiveModalWidget();
 
-        public EditorPaintScene(Func<Scene> currentScene, string sceneFile)
+        public EditorPaintScene(Func<Scene> currentScene, string sceneFile, bool height = false)
         {
+            this.height = height;
             this.currentScene = currentScene ?? throw new ArgumentNullException(nameof(currentScene));
             this.sceneFile = Path.GetFullPath(sceneFile ?? throw new ArgumentNullException(nameof(sceneFile)));
             var scene = Scene(); pointer = scene.Pointer;
@@ -38,20 +39,29 @@ namespace ForgeLink.Editor
         public bool CanAccess()
         {
             var scene = Scene(); NativePaintSurface.AssertSceneAndThread(scene);
-            if (MBEditor.IsEditorMissionOn() || ActiveModalWidget() != IntPtr.Zero ||
-                (GetAsyncKeyState(1) & 0x8000) != 0 || (GetAsyncKeyState(2) & 0x8000) != 0 || (GetAsyncKeyState(4) & 0x8000) != 0)
+            if (Interacting())
             { lastBusy = Stopwatch.GetTimestamp(); return false; }
             return Stopwatch.GetTimestamp() - lastBusy >= Stopwatch.Frequency / 4;
         }
+        internal static bool Interacting() => MBEditor.IsEditorMissionOn() || ActiveModalWidget() != IntPtr.Zero ||
+            (GetAsyncKeyState(1) & 0x8000) != 0 || (GetAsyncKeyState(2) & 0x8000) != 0 || (GetAsyncKeyState(4) & 0x8000) != 0;
         public TerrainPaintSnapshot Capture()
         {
             var scene = Scene(); ValidateLive(scene);
-            return NativePaintSurface.Capture(scene, schema);
+            return height ? NativePaintSurface.CaptureHeights(scene, schema, null, ref sampleBuffer) :
+                NativePaintSurface.Capture(scene, schema);
+        }
+        public TerrainPaintSnapshot CaptureAgainst(TerrainPaintSnapshot baseline)
+        {
+            var scene = Scene(); ValidateLive(scene);
+            return height ? NativePaintSurface.CaptureHeights(scene, schema, baseline, ref sampleBuffer) :
+                NativePaintSurface.CaptureAgainst(scene, schema, baseline, ref sampleBuffer);
         }
         public void Apply(TerrainPaintSnapshot before, TerrainPaintSnapshot proposed)
         {
             var scene = Scene(); ValidateLive(scene);
-            NativePaintSurface.ApplySnapshot(scene, before, proposed);
+            if (height) NativePaintSurface.ApplyHeights(scene, before, proposed);
+            else NativePaintSurface.ApplySnapshot(scene, before, proposed);
         }
         private Scene Scene()
         {

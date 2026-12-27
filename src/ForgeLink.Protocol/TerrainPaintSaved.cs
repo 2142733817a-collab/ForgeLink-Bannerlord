@@ -6,10 +6,9 @@ using K4os.Compression.LZ4;
 
 namespace ForgeLink.Protocol
 {
-    // Read-only experiment for the observed version-2 terrain_ed.bin format.
+    // Read-only parser for the observed version-2 terrain_ed.bin format.
     // The scene supplies a separately verified live layout and schema; bytes
     // from a map are never allowed to define a writable native target.
-    // This reader is not yet included in the released editor module.
     internal static class TerrainPaintSaved
     {
         private const int MaxBytes = 512 * 1024 * 1024;
@@ -55,6 +54,31 @@ namespace ForgeLink.Protocol
                     int width = reader.ReadInt32(), height = reader.ReadInt32(), count = Samples(width, height);
                     var expected = layout.BorrowNode(x, y);
                     if (width != expected.Width || height != expected.Height) throw new InvalidDataException("Saved terrain layer resolution differs from the active scene.");
+                    if (expected.IsHeight)
+                    {
+                        // Auxiliary grid, then 16 dimension pairs. Slot 0
+                        // holds the editable float heights ahead of paint.
+                        Skip(reader, checked((long)count * 4));
+                        if (reader.ReadInt32() != width || reader.ReadInt32() != height)
+                            throw new InvalidDataException("Saved height resolution differs from the active scene.");
+                        Skip(reader, 15 * 8);
+                        int bytes = checked(count * sizeof(float));
+                        byte[] raw = reader.ReadBytes(bytes);
+                        if (raw.Length != bytes) throw new InvalidDataException("Saved terrain heights are truncated.");
+                        var heights = new float[count];
+                        Buffer.BlockCopy(raw, 0, heights, 0, bytes);
+                        frames.Add(TerrainPaintFrame.TakeHeights(x, y, width, height, layout.Schema, heights));
+                        int layers = reader.ReadInt32();
+                        if (layers < 0 || layers > 15) throw new InvalidDataException("Unsupported terrain material count.");
+                        var slots = new HashSet<int>();
+                        for (int i = 0; i < layers; i++)
+                        {
+                            int slot = reader.ReadInt32();
+                            if (slot < 1 || slot > 15 || !slots.Add(slot)) throw new InvalidDataException("Invalid terrain material slot.");
+                            Skip(reader, bytes);
+                        }
+                        continue;
+                    }
                     Skip(reader, checked((long)count * 8 + 128));
                     int[] ids = expected.LayerIds(); int recorded = reader.ReadInt32();
                     if (recorded < 0 || recorded > ids.Length) throw new InvalidDataException("Saved terrain has an unsupported layer count.");

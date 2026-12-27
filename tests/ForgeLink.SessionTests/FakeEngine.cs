@@ -62,7 +62,8 @@ namespace TaleWorlds.Engine
         public string GetName() => "test_scene";
         public string GetModulePath() => "test_module";
         public int Scans;
-        public void GetEntities(ref List<GameEntity> all) { Scans++; all.AddRange(Entities); }
+        public Action DuringScan;
+        public void GetEntities(ref List<GameEntity> all) { Scans++; DuringScan?.Invoke(); all.AddRange(Entities); }
     }
     public class GameEntity
     {
@@ -146,7 +147,12 @@ namespace ForgeLink.Editor
         public static bool Exists(string name) => !Missing.Contains(name);
         public static string[] Requirements(TaleWorlds.Engine.GameEntity entity) => entity.ResourceMeshes.OrderBy(value => value, StringComparer.Ordinal).ToArray();
     }
-    internal static class AutoBackup { public static bool TryResolve(string name, string path, out string module, out string id) { module=null; id=null; return false; } }
+    internal static class AutoBackup
+    {
+        public static bool WaitingForTerrain => false;
+        public static bool IsSaving => false;
+        public static bool TryResolve(string name, string path, out string module, out string id) { module=null; id=null; return false; }
+    }
     internal static class DepartureCheckpoint { public static bool IsPending => false; public static void Request() { } public static void Reset() { } }
     internal static class DisconnectSave { public static bool IsWriteInProgress => false; }
     internal sealed class RecoveryOperation
@@ -159,7 +165,9 @@ namespace ForgeLink.Editor
     {
         public static bool IsPending { get; set; }
         public static bool SaveConfirmed { get; set; }
-        public static bool Request(string module, string name, UIntPtr pointer, string room, ulong host, List<RecoveryOperation> operations) => true;
+        public static int Requests;
+        public static bool Request(string module, string name, UIntPtr pointer, string room, ulong host, List<RecoveryOperation> operations)
+        { Requests++; return true; }
     }
     internal static class GuestRecoveryJournal
     {
@@ -172,13 +180,18 @@ namespace ForgeLink.Editor
         public static void Start(string module, string scene, string room, ulong host, Func<RecoveryOperationRef,ulong,bool> apply) { }
     }
     internal static class MaterialInput { internal static bool Busy => false; }
-    internal sealed class EditorPaintScene { public EditorPaintScene(Func<TaleWorlds.Engine.Scene> current, string file) { } }
+    internal sealed class EditorPaintScene { public EditorPaintScene(Func<TaleWorlds.Engine.Scene> current, string file, bool height = false) { } }
+    internal static class EditorNavigation
+    {
+        internal static NavigationSynchronizer Create(TaleWorlds.Engine.Scene scene, bool owner, string peer, RoomConnection connection, string prior) => null;
+    }
     internal sealed class SavedPaintBaselines { public SavedPaintBaselines(string scene, string terrain) { } }
     internal sealed class PaintResumeState { }
     internal sealed class PaintSessionRuntime : IDisposable
     {
-        public PaintSessionRuntime(bool owner, string peer, EditorPaintScene scene, SavedPaintBaselines saved, Func<object,bool> send, Action<string> status, bool automatic = true, PaintResumeState resume = null) { }
+        public PaintSessionRuntime(bool owner, string peer, EditorPaintScene scene, SavedPaintBaselines saved, Func<object,bool> send, Action<string> status, bool automatic = true, PaintResumeState resume = null, bool height = false) { }
         public bool Busy => false; public bool IsReady => true; public int CompletedRounds => 0; public bool DepartureSyncPending => false;
+        public bool HasPending => false;
         public void RequestDepartureSync() { }
         public void RequestFinalSync() { }
         public bool TryCompleteFinalSync() => true;

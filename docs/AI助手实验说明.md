@@ -1,6 +1,6 @@
 # ForgeTools AI 助手：开发预览
 
-这一版是 ForgeTools 0.5.69 开发预览，针对 Bannerlord v1.5.7 / Modding Kit 构建 26566104，请先在独立的测试地图中使用。与旧版 ForgeTools 的多人房间不能混用。Codex 直连需要本机安装并登录 Codex，使用会产生相应的账号用量。
+这一版是 ForgeTools 0.5.72 开发预览，针对 Bannerlord v1.5.7 / Modding Kit 构建 26566104，请先在独立的测试地图中使用。与旧版 ForgeTools 的多人房间不能混用。Codex 直连需要本机安装并登录 Codex，使用会产生相应的账号用量。
 
 ## 让 AI 理解当前地图
 

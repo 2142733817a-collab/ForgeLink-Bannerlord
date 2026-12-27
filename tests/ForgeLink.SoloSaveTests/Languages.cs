@@ -16,7 +16,7 @@ namespace ForgeLink.Editor.SoloSave
             public string Status => "创建房间前请先保存当前地图；加入者将下载临时地图。";
             public string Scene => "场景：castle_01";
             public string Members => "房间成员：0 / 6（未连接）";
-            public string Capability => "物件及地表材质：未连接，不同步。\n地形高低：暂不同步。";
+            public string Capability { get; set; } = "物件及地表材质：未连接，不同步。\n地形高度：未连接，不同步。";
             public string CloseProgress => "";
             public string CloseWaitLabel => "继续等待同步";
             public string CloseSaveLabel => "保存后关闭";
@@ -45,6 +45,9 @@ namespace ForgeLink.Editor.SoloSave
             var entries = File.ReadAllLines(Path.Combine(data, "ForgeTools.tsv")).Where(l => !l.StartsWith("#")).Select(l => l.Split('\t')).ToArray();
             Assert(entries.Length >= 200 && entries.All(f => f.Length == 8 && f.All(t => !string.IsNullOrWhiteSpace(t))) &&
                 entries.Select(f => f[0]).Distinct().Count() == entries.Length, "complete and unique UI catalog");
+            foreach (var caption in new[] { "申请编辑导航网格", "结束编辑并同步导航网格", "导航网格：正在交接", "导航网格：其他成员正在编辑",
+                "导航网格：可编辑", "导航网格：暂停同步，请保留本地地图" })
+                Assert(entries.Any(e => e[0] == caption), "missing navigation caption " + caption);
             var counts = entries.Where(e => e[0].Contains("{0}")).ToArray();
             Assert(counts.Length >= 7, "room counters and download templates present");
             foreach (var row in counts)
@@ -149,6 +152,17 @@ namespace ForgeLink.Editor.SoloSave
                 NativeRoomWindow.Tick(window, room);
                 Events();
                 Screenshot(panel, Path.Combine(output, code + "-room.png"));
+                room.Capability = "物件材质：已就绪\n地表材质：约每秒同步一次\n地形高度：约每秒同步一次";
+                NativeRoomWindow.Tick(window, room); Events();
+                var translated = UiLanguage.T(room.Capability);
+                Assert(Width(panel) == 420 && translated.Split('\n').Length == 3 &&
+                    (code == "zh-CN" || (!translated.Contains("地表材质") && !translated.Contains("地形高度"))),
+                    code + " height and material progress lines");
+                Screenshot(panel, Path.Combine(output, code + "-terrain.png"));
+                room.Capability = "物件材质：已就绪\n地表材质：有未同步的修改\n地形高度：有未同步的修改";
+                NativeRoomWindow.Tick(window, room); Events();
+                Assert(Width(panel) == 420 && (code == "zh-CN" || !UiLanguage.T(room.Capability).Contains("未同步的修改")),
+                    code + " height and paint conflict labels");
                 NativeRoomWindow.Close(window); Posted(Zero, 52); Events();
             }
         }

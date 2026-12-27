@@ -8,7 +8,7 @@ using TaleWorlds.ScreenSystem;
 
 namespace ForgeLink.Editor
 {
-    internal sealed class RoomViewModel : INativeRoomModel
+    internal sealed class RoomViewModel : INativeRoomModel, INavigationRoomModel
     {
         private string code = "", status = "创建房间前请先保存当前地图；加入者将下载临时地图。";
         private string scene = "";
@@ -16,7 +16,7 @@ namespace ForgeLink.Editor
         private DisconnectSave disconnectSave = new DisconnectSave();
         public RoomViewModel()
         {
-            disconnect = new GracefulDisconnect(() => Session.IsActive, Session.RequestFinalSync, () => !DepartureCheckpoint.IsPending && Session.TryCompleteFinalSync(),
+            disconnect = new GracefulDisconnect(() => Session.IsActive, Session.RequestFinalSync, () => !DepartureCheckpoint.IsPending && Session.TryCompleteRoomDisconnect(),
                 Session.CancelFinalSync, DisconnectNow, () => EditorTick.ClosePending, value => Status = value,
                 isHost: () => HostedRoom.IsRunning, save: () => disconnectSave.Poll(),
                 resetSave: () => disconnectSave = new DisconnectSave(), saveInProgress: () => DisconnectSave.IsWriteInProgress,
@@ -31,10 +31,18 @@ namespace ForgeLink.Editor
             "\n本次有 " + Session.UnsyncedPlacements + " 个新增物件名称未识别，请保留本机地图。") + (string.IsNullOrEmpty(SteamRelay.NetworkStatus)
             ? "" : "\n" + SteamRelay.NetworkStatus);
         public string Capability => !Session.IsActive
-            ? "物件及地表材质：未连接，不同步。\n地形高低：暂不同步。"
+            ? "物件及地表材质：未连接，不同步。\n地形高度：未连接，不同步。"
             : Session.HostAlone
-                ? "房间保持开放，等待协作者加入。\n周期自动保存已暂停。"
-                : Session.MaterialProgress + "\n地表材质：约每 1 秒发起同步；地形高低：暂不同步。";
+                ? "房间保持开放，等待协作者加入。\n周期自动保存已暂停。\n" + Session.NavigationProgress
+                : Session.MaterialProgress + "\n" + Session.TerrainProgress + "\n" + Session.NavigationProgress;
+        public bool ShowNavigation => Session.IsReady;
+        public bool CanToggleNavigation => Session.NavigationEditing || Session.NavigationAvailable;
+        public string NavigationLabel => Session.NavigationEditing ? "结束编辑并同步导航网格" : "申请编辑导航网格";
+        public void ToggleNavigation()
+        {
+            if (Session.NavigationEditing) Session.EndNavigation();
+            else if (Session.NavigationAvailable) Session.RequestNavigation();
+        }
         public string CloseProgress => EditorTick.ClosePending ? EditorTick.CloseProgress : disconnect.ProgressText;
         public bool ClosePending => EditorTick.ClosePending || disconnect.IsPending;
         public bool CloseNeedsDecision => EditorTick.ClosePending ? EditorTick.CloseNeedsDecision : disconnect.NeedsDecision;

@@ -193,6 +193,16 @@ public sealed class ForgeLinkHiddenDesktopTrial : IDisposable {
             finally { CloseHandle(pi.thread); }
         } catch { Dispose(); throw; }
     }
+    public void LimitTrialCpu(int percent) {
+        if (percent < 1 || percent > 100) throw new ArgumentOutOfRangeException("percent");
+        if (job == IntPtr.Zero) throw new ObjectDisposedException(GetType().Name);
+        IntPtr memory = Marshal.AllocHGlobal(8);
+        try {
+            Marshal.WriteInt32(memory, 0, 0x1 | 0x4); // ENABLE | HARD_CAP, whole job
+            Marshal.WriteInt32(memory, 4, percent * 100);
+            Check(SetInformationJobObject(job, 15, memory, 8), "Limit background CPU usage");
+        } finally { Marshal.FreeHGlobal(memory); }
+    }
     public bool Wait(int milliseconds) {
         if (milliseconds < -1) throw new ArgumentOutOfRangeException("milliseconds");
         if (process == IntPtr.Zero) throw new ObjectDisposedException(GetType().Name);

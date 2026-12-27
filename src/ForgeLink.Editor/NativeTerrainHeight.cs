@@ -17,8 +17,6 @@ namespace ForgeLink.Editor
             float radius, IntPtr unused7, IntPtr unused8, IntPtr unused9, IntPtr unused10, IntPtr unused11,
             ref int mode, [MarshalAs(UnmanagedType.I1)] bool allLayers);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void FinishBrush(IntPtr controller, int layer);
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-        private delegate void CopyEditableTerrain(IntPtr terrain, IntPtr sceneTerrain, [MarshalAs(UnmanagedType.I1)] bool includeLayers);
 
         public static AiHeightSnapshot Capture(Scene scene)
         {
@@ -82,7 +80,6 @@ namespace ForgeLink.Editor
             byte[] previousBrush = new byte[0x68]; Marshal.Copy(brush, previousBrush, 0, previousBrush.Length);
             var paint = (GroundBrush)Marshal.GetDelegateForFunctionPointer(IntPtr.Add(c.Image, 0x590070), typeof(GroundBrush));
             var finish = (FinishBrush)Marshal.GetDelegateForFunctionPointer(IntPtr.Add(c.Image, 0x47e2a0), typeof(FinishBrush));
-            var copy = (CopyEditableTerrain)Marshal.GetDelegateForFunctionPointer(IntPtr.Add(c.Image, 0x597510), typeof(CopyEditableTerrain));
             float x = (float)centerX, y = (float)centerY, radius = (float)brushRadius;
             float z = scene.GetTerrainHeight(new Vec2(x, y));
             if (float.IsNaN(z) || float.IsInfinity(z) || !box.ContainsPoint(x, y, z))
@@ -101,7 +98,7 @@ namespace ForgeLink.Editor
                         IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, ref mode, false);
                 finish(IntPtr.Add(manager, 0x460), 0);
                 Marshal.WriteInt32(c.NativeScene, 0x2c0c, dirty + 1);
-                copy(c.Terrain, sceneTerrain, false);
+                NativePaintSurface.FinishHeights(c, sceneTerrain);
             }
             finally
             {

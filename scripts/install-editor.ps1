@@ -17,7 +17,7 @@ foreach ($taskDirectory in @($taskTarget,$taskPackage)) {
     if ($taskXml.Module.Id.value -ne 'ForgeTools') { throw 'Unexpected module identity.' }
 }
 $taskVersion = ([xml](Get-Content -LiteralPath (Join-Path $taskPackage 'SubModule.xml') -Raw)).Module.Version.value
-if ($taskVersion -ne 'v0.5.69') { throw 'Unexpected package version.' }
+if ($taskVersion -ne 'v0.5.72') { throw 'Unexpected package version.' }
 $taskFiles = [Collections.Generic.List[string]]::new()
 foreach ($taskName in @('BannerlordSage-LICENSE.txt',
     'Gpu\ForgeTools.GpuBake.exe','Gpu\README.zh-CN.md','Licenses\GPU-ThirdParty.txt',
